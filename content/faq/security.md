@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -66,11 +66,11 @@ item_link: "https://rousseau-agent.com/faq/security/index.html"
 item_pub_date: "Mon, 13 Jul 2026 00:00:00 GMT"
 item_title: "FAQ: Security"
 last_build_date: "Mon, 13 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Mon, 13 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 apple_mobile_web_app_orientations: "portrait"
 apple_touch_icon_sizes: "192x192"
@@ -106,7 +106,7 @@ site_software: "SSG, Rust"
 
 Fifteen questions about rousseau's security posture, supply chain, trust boundaries, and disclosure process.
 
-<aside class="admonition" data-type="warning"><span class="admonition-title">Disclose privately</span><p>Do not open a public issue for a suspected vulnerability. Email <code>sebastian.rousseau@gmail.com</code> with details. Acknowledgement within 72 hours.</p></aside>
+<aside class="admonition" data-type="warning"><span class="admonition-title">Disclose privately</span><p>Do not open a public issue for a suspected vulnerability. Report it through <a href="https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new">GitHub private reporting</a> with details. Acknowledgement within 72 hours.</p></aside>
 
 ## Questions
 

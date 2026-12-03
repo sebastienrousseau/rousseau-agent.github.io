@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/developer-guide/contributing/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "Contribuer"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -198,11 +198,11 @@ Rousseau suit [Semantic Versioning](/fr/getting-started/updating/) : patch corri
 
 ## Gouvernance
 
-`rousseau-agent` est un projet à mainteneur unique. L'autorité décisionnelle appartient au mainteneur officiel listé dans `go.mod` et `LICENSE`. Les contributeurs proposent des changements de direction via discussion de PR ou par courriel à `sebastian.rousseau@gmail.com`.
+`rousseau-agent` est un projet à mainteneur unique. L'autorité décisionnelle appartient au mainteneur officiel listé dans `go.mod` et `LICENSE`. Les contributeurs proposent des changements de direction via discussion de PR.
 
 ## Divulgations de sécurité
 
-**N'ouvrez pas de ticket public pour un rapport de sécurité.** Écrivez à `sebastian.rousseau@gmail.com` selon la [Politique de sécurité](/fr/security/). Accusé de réception sous 72 heures.
+**N'ouvrez pas de ticket public pour un rapport de sécurité.** Signalez-le via [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) selon la [Politique de sécurité](/fr/security/). Accusé de réception sous 72 heures.
 
 ## Suite
 

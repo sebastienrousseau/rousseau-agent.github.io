@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/developer-guide/contributing/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "参与贡献"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -198,11 +198,11 @@ Rousseau 遵循 [语义化版本](/zh-Hans/getting-started/updating/)：patch �
 
 ## 治理
 
-`rousseau-agent` 是单一维护者项目。决策权归 `go.mod` 与 `LICENSE` 中登记的维护者。贡献者可通过 PR 讨论或发送邮件到 `sebastian.rousseau@gmail.com` 提出方向变更。
+`rousseau-agent` 是单一维护者项目。决策权归 `go.mod` 与 `LICENSE` 中登记的维护者。贡献者可通过 PR 讨论提出方向变更。
 
 ## 安全披露
 
-**请勿为安全报告提交公开 issue。** 请按 [安全策略](/zh-Hans/security/) 发送邮件到 `sebastian.rousseau@gmail.com`。72 小时内确认。
+**请勿为安全报告提交公开 issue。** 请按 [安全策略](/zh-Hans/security/) 通过 [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) 报告。72 小时内确认。
 
 ## 下一步
 

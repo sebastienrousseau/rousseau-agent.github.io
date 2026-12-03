@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/developer-guide/contributing/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "コントリビュート"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -198,11 +198,11 @@ rousseau は [セマンティックバージョニング](/ja/getting-started/up
 
 ## ガバナンス
 
-`rousseau-agent` はシングルメンテナプロジェクトです。決定権限は `go.mod` と `LICENSE` に記載されている記録上のメンテナに帰属します。コントリビュータは PR ディスカッションまたは `sebastian.rousseau@gmail.com` へのメールで方向変更を提案します。
+`rousseau-agent` はシングルメンテナプロジェクトです。決定権限は `go.mod` と `LICENSE` に記載されている記録上のメンテナに帰属します。コントリビュータは PR ディスカッションで方向変更を提案します。
 
 ## セキュリティ開示
 
-**セキュリティレポートについて公開 Issue を開かないでください。** [セキュリティポリシー](/ja/security/) に従って `sebastian.rousseau@gmail.com` にメールしてください。72 時間以内に受領します。
+**セキュリティレポートについて公開 Issue を開かないでください。** [セキュリティポリシー](/ja/security/) に従って [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) から報告してください。72 時間以内に受領します。
 
 ## 次に
 
