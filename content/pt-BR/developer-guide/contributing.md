@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/developer-guide/contributing/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "Contribuir"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -198,11 +198,11 @@ O rousseau segue [Semantic Versioning](/pt-BR/getting-started/updating/): patch 
 
 ## Governança
 
-`rousseau-agent` é um projeto de mantenedor único. A autoridade de decisão fica com o mantenedor registrado em `go.mod` e `LICENSE`. Contribuidores propõem mudanças de direção via discussão de PR ou por email para `sebastian.rousseau@gmail.com`.
+`rousseau-agent` é um projeto de mantenedor único. A autoridade de decisão fica com o mantenedor registrado em `go.mod` e `LICENSE`. Contribuidores propõem mudanças de direção via discussão de PR.
 
 ## Disclosures de segurança
 
-**Não abra uma issue pública para um report de segurança.** Envie email para `sebastian.rousseau@gmail.com` conforme a [Política de segurança](/pt-BR/security/). Reconhecimento em até 72 horas.
+**Não abra uma issue pública para um report de segurança.** Reporte por meio do [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) conforme a [Política de segurança](/pt-BR/security/). Reconhecimento em até 72 horas.
 
 ## Próximo
 

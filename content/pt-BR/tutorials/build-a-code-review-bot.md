@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/tutorials/build-a-code-review-bot/index.h
 item_pub_date: "Mon, 13 Jul 2026 00:00:00 GMT"
 item_title: "Tutorial: construir um bot de revisão de código"
 last_build_date: "Mon, 13 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Mon, 13 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"

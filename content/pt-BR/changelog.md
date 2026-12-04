@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/changelog/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "Registro de alterações"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -135,4 +135,4 @@ Cada commit usa [Conventional Commits](https://www.conventionalcommits.org/). A 
 ## Onde registrar feedback
 
 - Bugs e pedidos de feature: issues no GitHub.
-- Segurança: `sebastian.rousseau@gmail.com` (veja [/security/](/pt-BR/security/)).
+- Segurança: [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) (veja [/security/](/pt-BR/security/)).

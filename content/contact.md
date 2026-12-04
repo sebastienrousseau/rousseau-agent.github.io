@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Support routing for rousseau-agent. GitHub issues for bugs and features. sebastian.rousseau@gmail.com for security reports."
+description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
 keywords: "contact, support, GitHub issues, security disclosure, email"
 layout: "page"
 permalink: "https://rousseau-agent.com/contact/"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/contact/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "Contact"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. sebastian.rousseau@gmail.com for security reports."
+twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -121,7 +121,7 @@ Open an issue at https://github.com/sebastienrousseau/rousseau-agent/issues. Inc
 
 **Do not** open a public issue for security-affecting reports. Email:
 
-**sebastian.rousseau@gmail.com**
+[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new)
 
 Acknowledgment SLA: 72 hours. Full disclosure SLA table lives on the [Security page](/security/).
 

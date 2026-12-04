@@ -1,5 +1,5 @@
 ---
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -62,11 +62,11 @@ item_link: "https://rousseau-agent.com/"
 item_pub_date: "Mon, 14 Jul 2026 00:00:00 GMT"
 item_title: "Versions & diffs"
 last_build_date: "Mon, 14 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Mon, 14 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 apple_mobile_web_app_orientations: "portrait"
 apple_touch_icon_sizes: "192x192"

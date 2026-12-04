@@ -2,7 +2,7 @@
 
 # Front Matter (YAML)
 
-author: "sebastian.rousseau@gmail.com (Sebastien Rousseau)"
+author: "sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)"
 banner_alt: "rousseau-agent banner"
 banner_height: "398"
 banner_width: "1440"
@@ -68,11 +68,11 @@ item_link: "https://rousseau-agent.com/security/index.html"
 item_pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 item_title: "セキュリティ"
 last_build_date: "Sun, 12 Jul 2026 00:00:00 GMT"
-managing_editor: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+managing_editor: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 pub_date: "Sun, 12 Jul 2026 00:00:00 GMT"
 ttl: "60"
 type: "website"
-webmaster: sebastian.rousseau@gmail.com (Sebastien Rousseau)
+webmaster: sebastienrousseau@users.noreply.github.com (Sebastien Rousseau)
 
 # Apple - The Apple front matter (YAML).
 apple_mobile_web_app_orientations: "portrait"
@@ -270,7 +270,7 @@ Sigstore の透明性ログエントリは https://search.sigstore.dev/ で個�
 
 ## 脆弱性開示
 
-**sebastian.rousseau@gmail.com** まで非公開で報告してください。セキュリティ影響のある報告について、公開 issue を開かないでください。
+[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) まで非公開で報告してください。セキュリティ影響のある報告について、公開 issue を開かないでください。
 
 含めるべき内容:
 

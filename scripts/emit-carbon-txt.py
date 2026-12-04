@@ -34,7 +34,7 @@ def main() -> None:
 # The docs site itself has no analytics, no third-party scripts, no CDN
 # beyond fonts served same-origin, and no tracking pixels.
 name = "rousseau-agent"
-maintainer = "sebastian.rousseau@gmail.com"
+maintainer = "sebastienrousseau@users.noreply.github.com"
 repository = "https://github.com/sebastienrousseau/rousseau-agent"
 
 [metrics]
