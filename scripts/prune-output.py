@@ -30,7 +30,7 @@ from pathlib import Path
 
 NESTED_COPIES = ("sitemap.xml", "rss.xml", "news-sitemap.xml", "robots.txt", "manifest.json")
 DROPPED_FILES = ("news-sitemap.xml", "CNAME", ".ssg-plugin-cache.json")
-DROPPED_DIRS = (".meta", ".ssg-cache")
+DROPPED_DIRS = (".meta", ".ssg-cache", "partials")
 NOT_FOUND = "404"
 LOCALES = ("fr", "de", "es", "ja", "pt-BR", "zh-Hans")
 ROBOTS_META = re.compile(r'<meta name="robots" content="[^"]*"\s*/?>')

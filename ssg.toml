@@ -1,7 +1,9 @@
 # Site configuration for rousseau-agent.com, built with `make build`.
 # The paths are relative to the repository root. The layouts in
-# _layouts/ come from themes/rousseau-agent in ssg-themes.github.io
-# (`make theme-sync`).
+# _layouts/ come from themes/assistant in ssg-themes.github.io
+# (`make theme-sync`); the brand, links, sidebar and interface labels are
+# front matter, written into every page from chrome/chrome.toml by
+# scripts/sync-chrome.py.
 
 site_name = "rousseau-agent"
 site_title = "rousseau-agent: the self-hosted, container-native coding agent"
