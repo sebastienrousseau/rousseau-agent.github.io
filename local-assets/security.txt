@@ -1,0 +1,6 @@
+# RFC 9116 Coordinated Vulnerability Disclosure Metadata
+Contact: https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://rousseau-agent.com/.well-known/security.txt
+Policy: https://github.com/sebastienrousseau/rousseau-agent/security/policy

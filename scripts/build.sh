@@ -67,6 +67,9 @@ python3 scripts/apply-base-path.py
 echo "==> Emitting carbon.txt"
 python3 scripts/emit-carbon-txt.py
 
+echo "==> Pruning unpublished outputs; 404.html; security.txt"
+python3 scripts/prune-output.py public
+
 echo "==> Build complete"
 find public -name "index.html" | wc -l | xargs -I{} echo "  pages: {}"
 du -sh public | awk '{print "  size:  "$1}'
