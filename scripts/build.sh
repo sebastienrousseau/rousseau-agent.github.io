@@ -14,8 +14,9 @@ echo "==> Cleaning public/"
 rm -rf public
 
 echo "==> Running ssg build"
-ssg build -c content -o public -t templates > /tmp/rousseau-docs-build.log 2>&1
-grep -E "Site built|failed" /tmp/rousseau-docs-build.log | tail -3
+BUILD_LOG="${BUILD_LOG:-/tmp/rousseau-docs-build.log}"
+ssg build -f ssg.toml > "$BUILD_LOG" 2>&1
+grep -E "Site built|failed" "$BUILD_LOG" | tail -3
 
 # --- Post-processing ---
 echo "==> Stripping data-ssg-livereload injections"
