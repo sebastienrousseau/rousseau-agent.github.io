@@ -9,6 +9,10 @@
      every built HTML page (mirroring the SLSA-3 discipline on the
      binary). Emits `provenance.json` at the root: `{path: sha256}`.
   3. Ensure `<link rel="stylesheet" href="/highlight.css">` alias holds.
+  4. og:url — set to the page's canonical URL; the front matter's `url`
+     names the home page on every page.
+  5. Internal links in directory form: ssg's tag pages link the locale
+     home pages as /<lang>/index.html; they become /<lang>/.
 """
 from __future__ import annotations
 import hashlib
@@ -113,6 +117,9 @@ def inject_meta(html: str, key: str, content: str) -> str:
     return html.replace("</head>", tag + "</head>", 1)
 
 
+INDEX_HREF = re.compile(r'href="(/(?:[^"]*/)?)index\.html"')
+
+
 def main() -> None:
     provenance: dict[str, str] = {}
     enriched = 0
@@ -133,6 +140,10 @@ def main() -> None:
         text = inject_meta(text, "og:image:type", "image/svg+xml")
         text = inject_meta(text, "twitter:image", og_url)
         text = inject_meta(text, "twitter:image:alt", title)
+        canon_m = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+        if canon_m:
+            text = inject_meta(text, "og:url", canon_m.group(1))
+        text = INDEX_HREF.sub(r'href="\1"', text)
         html_file.write_text(text)
 
         # Provenance: sha256 of the enriched HTML

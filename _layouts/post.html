@@ -12,13 +12,12 @@
   <meta name="accessibility" content="fullKeyboardControl" />
   <meta name="accessibility" content="noFlashingHazard" />
   {{!apple}}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:*; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self';" />
   {{!microsoft}}
   {{!twitter}}
   <meta property="og:image" content="{{cdn}}/{{short_name}}/v1/banner.png" />
   <meta property="og:image:width" content="{{image_width}}" />
   <meta property="og:image:height" content="{{image_height}}" />
-  <link rel="alternate" href="{{url}}" hreflang="{{hreflang}}" />
   <link rel="canonical" href="{{url}}" />
   <link rel="icon" type="image/x-icon" href="{{cdn}}/{{short_name}}/v1/favicon.ico" />
   <link rel="apple-touch-icon" href="{{cdn}}/{{short_name}}/v1/icons/{{apple_touch_icon_sizes}}.png" sizes="{{apple_touch_icon_sizes}}" />
@@ -170,7 +169,7 @@ pre code{background:none;padding:0}
   </div>
   <main id="main" class="content-wrap" aria-label="Main content">
     <div class="breadcrumb">
-      <a href="/">Home</a><span>&gt;</span><a href="/posts/index.html">Blog</a><span>&gt;</span><span>{{title}}</span>
+      <a href="/">Home</a><span>&gt;</span><a href="/posts/">Blog</a><span>&gt;</span><span>{{title}}</span>
     </div>
     <article class="content">
       <div class="article-meta">
@@ -187,16 +186,16 @@ pre code{background:none;padding:0}
           <p class="footer-heading">About</p>
           <a href="/">Home</a>
           
-          <a href="/contact/index.html">Contact</a>
+          <a href="/contact/">Contact</a>
         </div>
         <div class="footer-col">
           <p class="footer-heading">Resources</p>
-          <a href="/posts/index.html">Blog</a>
+          <a href="/posts/">Blog</a>
           <a href="/rss.xml">RSS Feed</a>
         </div>
         <div class="footer-col">
           <p class="footer-heading">Legal</p>
-          <a href="/privacy/index.html">Privacy</a>
+          <a href="/privacy/">Privacy</a>
         </div>
       </div>
       <div class="footer-bottom">{{copyright}}</div>
