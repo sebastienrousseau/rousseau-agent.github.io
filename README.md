@@ -90,7 +90,8 @@ budget, and a Pa11y WCAG 2.2 AA browser sweep.
 | :--- | :--- |
 | `content/` | Source markdown per page + locale subdirs (`de/`, `es/`, `fr/`, `ja/`, `pt-BR/`, `zh-Hans/`) |
 | `content.schema.toml` | Front-matter schema (title, description, category, order) |
-| `_layouts/` | ssg layouts, from `themes/rousseau-agent` in ssg-themes.github.io (`make theme-sync`) |
+| `_layouts/` | ssg layouts, from `themes/assistant` in ssg-themes.github.io (`make theme-sync`); they name no site |
+| `chrome/` | `chrome.toml` and `sidebar.html`: the brand, links, menus, sidebar and every interface label per locale, written into each page's front matter by `scripts/sync-chrome.py` |
 | `ssg.toml`, `mise.toml` | ssg configuration; the pinned ssg release |
 | `local-assets/` | Fonts, service worker, PWA manifest, video sources |
 | `scripts/` | Build + verification pipeline (bash + Python) |
@@ -157,9 +158,10 @@ flowchart TB
 
 1. **Render** — `ssg build -f ssg.toml` (content/, _layouts/, public/).
 2. **Strip livereload** — remove ssg's dev-only reload script tags.
-3. **CSP fix** — ssg strips `unsafe-inline` from CSP directives; the
-   post-pass restores them where the templates need inline scripts /
-   styles.
+3. **Chrome check** — before the render, `sync-chrome.py --check`
+   fails the build when a page's theme chrome is out of date with
+   `chrome/chrome.toml`. The layouts need no inline script or style, so
+   the CSP keeps `script-src 'self'` and `style-src 'self'`.
 4. **Highlight alias** — rename the hashed `highlight.<hash>.css` to
    the stable filename referenced by templates.
 5. **Copy fonts** — mirror `local-assets/fonts/` into `public/fonts/`.
@@ -167,8 +169,9 @@ flowchart TB
 7. **Search index** — `build-search-index.py` emits a BM25 corpus for
    client-side search.
 8. **Q&A index** — `build-qa-pairs.py` powers the Ask-AI panel.
-9. **HTML enrichment** — `enrich-html.py` writes OG cards and a
-   SHA-256 provenance hash per page.
+9. **HTML enrichment** — `enrich-html.py` sets `og:url` and writes a
+   SHA-256 provenance hash per page (the Open Graph card is one image on
+   cloudcdn.pro, from `og_image` in `chrome/chrome.toml`).
 10. **Hreflang injection** — `inject-hreflang.py` (ssg does not emit
     hreflang alternates).
 11. **WCAG passes** — strip deprecated `align=` (H49); uniquify
@@ -222,9 +225,13 @@ BASE_URL=http://127.0.0.1:8000 bash scripts/verify.sh
 ```
 
 Iterate: edit `content/<page>.md`, re-run `make build`, refresh the
-browser. A change to `_layouts/` is made in `themes/rousseau-agent`
-in ssg-themes.github.io first, then copied with
-`make theme-sync THEME_DIR=<ssg-themes>/themes/rousseau-agent`, and
+browser. The site's own words in the layouts (brand, top links, version
+and language menus, sidebar, footer, every interface label) live in
+`chrome/chrome.toml` and `chrome/sidebar.html`: edit there, then run
+`python3 scripts/sync-chrome.py` and commit the pages it rewrites
+(`make build` fails while any page is out of date). A change to
+`_layouts/` is made in `themes/assistant` in ssg-themes.github.io first,
+then copied with `make theme-sync THEME_DIR=<ssg-themes>/themes/assistant`, and
 `THEME_SHA` in `.github/workflows/quality-gate.yml` is bumped in the
 same pull request.
 
@@ -240,7 +247,7 @@ same pull request.
 3. **Verify** — serve `public/` and run `scripts/verify.sh` (the five
    monitors above, Pa11y included).
 4. **Layouts match the theme** — `_layouts/` must equal
-   `themes/rousseau-agent` at the pinned `THEME_SHA`.
+   `themes/assistant` at the pinned `THEME_SHA`.
 
 `.github/workflows/deploy-cloudflare.yml` dry-runs the wrangler config
 on pull requests.

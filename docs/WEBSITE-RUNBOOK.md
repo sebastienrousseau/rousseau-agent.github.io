@@ -107,10 +107,11 @@ zone script, `/tmp/rousseau-agent.github.io/zone-rousseau-agent.sh`.
   1,817 external links, skipped by `ssg audit --skip-network`. The site
   has no form.
 - [ ] Image alt, width and height; social cards. The pages have no
-  `img` elements. Pending: the favicon and touch icons point at
-  `https://cloudcdn.pro/rousseau/v1/` paths that answer 404; the Open
-  Graph cards (`/og/*.svg`) and the video poster are served from the
-  site's own origin, not cloudcdn.pro, until they are uploaded there.
+  `img` elements. Every image, icon and the Open Graph card now
+  points at cloudcdn.pro (`rousseau/v1/`: favicon.ico, logo.svg,
+  icons/180x180, 192x192 and 512x512 PNG, og/card.png,
+  images/rousseau-chat-poster.png). Pending: owner uploads those files
+  to cloudcdn.pro; until then they answer 404.
 
 ## 5. Search consoles
 - [ ] Google Search Console verified; sitemap submitted; old ones
