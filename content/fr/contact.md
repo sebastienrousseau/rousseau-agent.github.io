@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 keywords: "contact, support, GitHub issues, security disclosure, email"
 layout: "page"
 permalink: "https://rousseau-agent.com/fr/contact/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -131,4 +131,4 @@ La politique complète est dans `SECURITY.md` dans le dépôt source.
 
 ## Commercial / conseil
 
-`rousseau-agent` est un projet open source sous licence MIT. Il n'y a pas de niveau de support commercial. Les prestations de conseil sont ponctuelles — contactez le mainteneur à l'adresse ci-dessus.
+`rousseau-agent` est disponible en source sous la [Functional Source License (FSL-1.1-Apache-2.0)](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE) ; chaque version passe sous Apache-2.0 deux ans après sa publication. Le cœur est complet à lui seul. Une édition payante Enterprise / Team (SSO, export des journaux d'audit, gouvernance avancée des approbations) tourne dans le même binaire statique et s'active avec une clé de licence signée, vérifiée hors ligne : pas de serveur de licences, aucun appel sortant. Le [modèle commercial](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md) détaille ce que la licence débloque et ce qui reste gratuit.

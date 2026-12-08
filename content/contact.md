@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 keywords: "contact, support, GitHub issues, security disclosure, email"
 layout: "page"
 permalink: "https://rousseau-agent.com/contact/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -131,4 +131,4 @@ The full policy is in `SECURITY.md` in the source repository.
 
 ## Commercial / consulting
 
-`rousseau-agent` is an MIT-licensed open-source project. There is no commercial support tier. Consulting engagements are ad-hoc — reach the maintainer at the email above.
+`rousseau-agent` is source-available under the [Functional Source License (FSL-1.1-Apache-2.0)](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE); each version becomes Apache-2.0 two years after its release. The core is complete on its own. A paid Enterprise / Team Edition (SSO, audit-log egress, advanced approval governance) runs in the same static binary and is switched on by an offline, signed licence key: no licence server, no phone home. The [commercial model](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md) lists what the licence unlocks and what stays free.

@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 keywords: "contact, support, GitHub issues, security disclosure, email"
 layout: "page"
 permalink: "https://rousseau-agent.com/zh-Hans/contact/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -131,4 +131,4 @@ site_software: "SSG, Rust"
 
 ## 商业 / 咨询
 
-`rousseau-agent` 是一个 MIT 许可的开源项目。不存在商业支持层级。咨询合作按需进行 —— 请通过上方邮箱联系维护者。
+`rousseau-agent` 以 [Functional Source License (FSL-1.1-Apache-2.0)](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE) 公开源代码；每个版本在发布两年后转为 Apache-2.0。核心功能本身即完整可用。付费的 Enterprise / Team Edition（SSO、审计日志外发、高级审批治理）运行在同一个静态二进制文件中，通过离线验证的签名许可证密钥启用：没有许可证服务器，不回传任何数据。[商业模式](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md)列出了许可证解锁的功能以及保持免费的部分。

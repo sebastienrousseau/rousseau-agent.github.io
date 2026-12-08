@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 keywords: "contact, support, GitHub issues, security disclosure, email"
 layout: "page"
 permalink: "https://rousseau-agent.com/ja/contact/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -131,4 +131,4 @@ https://github.com/sebastienrousseau/rousseau-agent/issues で Issue を作成�
 
 ## 商用 / コンサルティング
 
-`rousseau-agent` は MIT ライセンスのオープンソースプロジェクトです。商用サポート階層は存在しません。コンサルティング業務はアドホックです — 上記のメールでメンテナに連絡してください。
+`rousseau-agent` は [Functional Source License (FSL-1.1-Apache-2.0)](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE) のもとでソースを公開しており、各バージョンはリリースから 2 年後に Apache-2.0 になります。コアだけで機能は完結しています。有償の Enterprise / Team Edition（SSO、監査ログの外部送信、高度な承認ガバナンス）は同じ静的バイナリで動作し、オフラインで検証される署名付きライセンスキーで有効になります。ライセンスサーバーも外部への通信もありません。ライセンスで有効になる機能と無償のままの機能は[商用モデル](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md)にまとめています。

@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 keywords: "contact, support, GitHub issues, security disclosure, email"
 layout: "page"
 permalink: "https://rousseau-agent.com/de/contact/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) for security reports."
+twitter_description: "Support routing for rousseau-agent. GitHub issues for bugs and features. GitHub private vulnerability reporting for security reports."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -131,4 +131,4 @@ Die vollständige Richtlinie steht in `SECURITY.md` im Quell-Repository.
 
 ## Kommerziell / Beratung
 
-`rousseau-agent` ist ein MIT-lizenziertes Open-Source-Projekt. Es gibt keine kommerzielle Support-Stufe. Beratungsengagements erfolgen ad hoc – erreichen Sie den Maintainer über die oben genannte E-Mail.
+`rousseau-agent` ist quelloffen verfügbar unter der [Functional Source License (FSL-1.1-Apache-2.0)](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE); jede Version wird zwei Jahre nach ihrer Veröffentlichung Apache-2.0. Der Kern ist für sich vollständig. Eine kostenpflichtige Enterprise / Team Edition (SSO, Audit-Log-Export, erweiterte Freigabe-Governance) läuft im selben statischen Binary und wird mit einem offline geprüften, signierten Lizenzschlüssel freigeschaltet: kein Lizenzserver, kein Nach-Hause-Telefonieren. Das [kommerzielle Modell](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md) listet, was die Lizenz freischaltet und was kostenlos bleibt.
