@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: MIT
+name: Quality gate
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SSG_VERSION: "0.0.77"
+  # SHA-256 of ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz, as published
+  # with the release; the job stops if the download differs.
+  SSG_SHA256: "4e2633b0eb55bdfeac9f585e1b1f32a8f5d4b12fcf6eaaa36593982db5a55452"
+
+jobs:
+  build:
+    name: Build, audit and verify the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install ssg
+        run: |
+          archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+          echo "${SSG_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # Fails on: any `ssg audit` gate (WCAG, JSON-LD, hreflang, CSP/SRI,
+      # links, metadata, feeds, images...) or scripts/check-seo.py
+      # (canonical, og:url, hreflang targets, sitemap, 404 noindex).
+      - name: Build and audit
+        run: make build
+
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Install Pa11y (Chromium bundled)
+        working-directory: a11y-tooling
+        run: npm install --no-save pa11y
+
+      - name: Serve public/ for the monitors
+        run: |
+          (cd public && python3 -m http.server 8000 --bind 127.0.0.1 &> /tmp/httpd.log &)
+          for _ in $(seq 1 20); do
+            curl -sf http://127.0.0.1:8000/ >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          curl -sI http://127.0.0.1:8000/ | head -1
+
+      # Broken internal links, WCAG static audit, content truthiness,
+      # page-weight budget and a sampled Pa11y WCAG 2.2 AA run.
+      - name: Run the verification monitors
+        env:
+          BASE_URL: http://127.0.0.1:8000
+        run: bash scripts/verify.sh
+
+  # The layouts come from the Assistant theme in ssg-themes.github.io.
+  # Check the theme out at a pinned commit and fail when the committed
+  # _layouts/ differ from it, so a layout change made here without the
+  # theme change (or the reverse) is caught in review. Bump THEME_SHA in
+  # the same pull request that runs make theme-sync.
+  layouts-theme:
+    name: Layouts match the theme
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the theme at its pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sebastienrousseau/ssg-themes.github.io
+          ref: ${{ env.THEME_SHA }}
+          path: .theme
+          persist-credentials: false
+
+      - name: Diff _layouts/ against the theme
+        run: |
+          make theme-sync THEME_DIR=.theme/themes/assistant
+          if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
+            echo "::error::_layouts/ differs from themes/assistant at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            exit 1
+          fi

@@ -16,3 +16,7 @@ Thumbs.db
 *.log
 /tmp/
 /_serve/
+
+# Wrangler state and Python bytecode
+.wrangler/
+__pycache__/

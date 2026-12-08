@@ -1,111 +1,61 @@
-# Operations playbook — docs.rousseau-agent.com
+# Operations playbook: rousseau-agent.com
 
-Recovery runbook for the docs site when something is on fire. Kept
-short and specific so a call at 3 a.m. isn't the wrong time to learn
-how the pipeline works.
+Recovery runbook for the site when something is on fire. Kept short
+and specific so a call at 3 a.m. isn't the wrong time to learn how the
+pipeline works. The standard the site is held to, and the evidence for
+each check, is in [WEBSITE-RUNBOOK.md](WEBSITE-RUNBOOK.md).
 
 ## Live health check
 
 ```bash
-# Should return HTTP 200 from a GitHub Pages IP (185.199.108–111.153).
-curl -sI https://rousseau-agent.com/ | head -3
+# 200, served by the Worker: no x-github-request-id header.
+curl -q -4 -sI https://rousseau-agent.com/ | grep -iE '^HTTP|x-github-request-id'
 
-# Should return HTTP 200 and content-type: text/css.
-curl -sI https://rousseau-agent.com/_csp/52e1d65d13dabc2f.css | head -3
+# 404 with the site's own 404 page.
+curl -q -4 -s -o /dev/null -w '%{http_code}\n' https://rousseau-agent.com/no-such-page
+
+# The preview Worker (last feat/** push).
+curl -q -4 -sI https://rousseau-agent-preview.team-rousseau-account.workers.dev/ | head -1
 ```
 
-If either returns 4xx/5xx, jump to the matching section below.
+If any of these is wrong, jump to the matching section below.
 
-## The DNS + TLS chain
+## The serving chain
 
 ```
-rousseau-agent.com (A record)
+rousseau-agent.com (proxied DNS record in the Cloudflare zone)
         ↓
-185.199.{108-111}.153   ← GitHub Pages static IPs
+Worker route rousseau-agent.com/*  → Worker `rousseau-agent`
         ↓
-GitHub Pages serves the site with a Let's Encrypt cert issued to
-rousseau-agent.com AND www.rousseau-agent.com.
+Workers static assets: public/ as built by `make build` on main
 ```
 
-The GitHub Pages cert state is queryable:
-
-```bash
-gh api repos/sebastienrousseau/rousseau-agent.github.io/pages \
-  --jq '{cname, https_certificate, https_enforced}'
-```
-
-`https_certificate.state` must be `"approved"` and `expires_at` at
-least 30 days out.
+There is no origin server: the Worker answers every request on the
+route. The deploy is `.github/workflows/deploy-cloudflare.yml`; its
+token and account id are the repository secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Symptom → likely cause map
 
 | Symptom | Likely cause | First-line fix |
 | :--- | :--- | :--- |
-| `HTTP 526` (Cloudflare origin SSL) | Cloudflare proxy is on and cert is missing on origin | Grey-cloud (DNS-only) the `A` records for rousseau-agent.com; wait 60 s. |
-| `HTTP 404` on `/` | GH Pages CNAME lost | Re-run the `deploy` workflow; the `public/CNAME` step re-writes the file every build. |
-| `HTTP 404` on CSS/JS but 200 on HTML | `BASE_PATH` env accidentally set at build time | Confirm `.github/workflows/deploy.yml` build step has **no** `BASE_PATH` env — the apply-base-path pass no-ops on empty. |
-| Site loads but only landing page — every other route 404 | GH Pages fell back to root only | Check the artefact upload step succeeded; look at the `deploy` action's Pages summary. |
-| Custom domain de-configured in Pages settings | Auto-reconfigure on domain change | Re-run deploy; the `public/CNAME` write restores the binding. |
+| Old content after a merge | The main deploy run failed or is still running | Read the latest `Deploy Cloudflare` run on `main`; re-run it once the cause is fixed. |
+| `x-github-request-id` header on the apex | The Worker route is missing, so the request reached the old GitHub Pages origin | Check the route `rousseau-agent.com/*` on the `rousseau-agent` Worker; re-run the main deploy. |
+| Cloudflare `522`/`523` on the apex | No route and an origin record that points nowhere | Same as above: the route must exist. |
+| `200` on `/no-such-page` | `not_found_handling` changed in `wrangler.jsonc`, or `404.html` missing from the build | Restore `"404-page"`; `make build` must leave `public/404.html`. |
+| Deploy fails at authentication | The API token expired or lost a permission | Owner: issue a new token scoped to the account's Workers and the zone's routes, store it as `CLOUDFLARE_API_TOKEN`. |
 
-## Recovery: HTTP 526
+## Rolling back
 
-The failure mode is Cloudflare-to-origin TLS handshake. Two ways out:
-
-1. **Grey-cloud the DNS records** (safest — no cert dance):
-   In Cloudflare → DNS → `rousseau-agent.com` → click the orange
-   cloud on the `A` records to turn it grey. Traffic now goes
-   directly to GH Pages IPs; the GH Pages Let's Encrypt cert is
-   used end-to-end.
-
-2. **Full (strict) SSL on Cloudflare**:
-   If the proxy must stay orange (e.g. to keep a Worker in the
-   path), Cloudflare → SSL/TLS → Overview must be **Full (strict)**.
-   That way CF's origin fetch validates the GH Pages cert.
-
-## Recovery: CSS / assets 404
-
-Root cause is almost always a stale `BASE_PATH` prefix. Verify:
-
-```bash
-curl -s https://rousseau-agent.com/ | grep -oE 'href="[^"]*\.css"' | head
-```
-
-Every path must start with `/`, not `/rousseau-agent.github.io/`.
-If the prefix is present, someone put `BASE_PATH` back in
-`.github/workflows/deploy.yml`. Remove it, push, wait ~2 min.
-
-## Recovery: CNAME lost
-
-If the custom domain gets un-set in GH Pages (Settings → Pages), the
-CI-side fix ensures it's set on the next deploy:
-
-```yaml
-- name: Write CNAME for the custom domain
-  run: echo 'rousseau-agent.com' > public/CNAME
-```
-
-Runs on every push to `main`. To force it now, push an empty commit:
-
-```bash
-git commit --allow-empty -m "chore: re-trigger deploy for CNAME"
-git push origin main
-```
-
-## Cert renewal
-
-Let's Encrypt certs issued to GH Pages custom domains are
-auto-renewed. You'll see it flip in the API response's
-`https_certificate.expires_at`. Nothing to do until it stops
-happening.
+Revert the bad commit on `main` (`git revert <commit>`) through a pull
+request; the main deploy then publishes the previous tree. A Worker
+version can also be rolled back from the Cloudflare dashboard
+(Workers, `rousseau-agent`, Deployments) while the revert lands.
 
 ## Escalation
 
-If nothing above helps:
-
-1. Check <https://www.githubstatus.com> — the Pages service can go
-   down.
-2. Roll back to the last-known-good commit on `main` and force a
-   deploy: `git revert <bad-commit> && git push origin main`.
-3. As a last resort, temporarily grey-cloud in Cloudflare so
-   Cloudflare drops out of the path entirely — the site will still
-   resolve at rousseau-agent.com via the direct GH Pages A records.
+1. Check <https://www.cloudflarestatus.com> for a Workers or zone
+   incident.
+2. Re-run the last green `Deploy Cloudflare` run on `main`.
+3. Zone-level changes (DNS, redirects, headers) are the owner's; the
+   runbook lists the current state and the script that applies them.

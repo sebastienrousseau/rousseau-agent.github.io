@@ -106,6 +106,87 @@ site_standards: "HTML5, CSS3, RSS, Atom, JSON, XML, YAML, Markdown, TOML"
 site_components: "SSG, rousseau-agent documentation"
 site_software: "SSG, Rust"
 
+# Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
+brand_mark: "r"
+brand_strong: "rousseau"
+brand_rest: "-agent · docs"
+title_suffix: " · rousseau-agent docs"
+theme_color: "#1a3a8a"
+fonts_css: "/fonts/fonts.css"
+img_origin: "https://cloudcdn.pro"
+media_origin: ""
+favicon_ico: "https://cloudcdn.pro/rousseau/v1/favicon.ico"
+favicon_svg: "https://cloudcdn.pro/rousseau/v1/logo.svg"
+apple_touch_icon: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+og_image: "https://cloudcdn.pro/rousseau/v1/og/card.png"
+og_image_width: "1200"
+og_image_height: "630"
+og_image_alt: "rousseau-agent: the self-hosted, container-native coding agent"
+org_name: "rousseau-agent"
+org_url: "https://rousseau-agent.com/"
+search_index: "/search.json"
+qa_index: "/qa.json"
+sw_url: "/sw.js"
+jsonld_kind: ""
+top_1_label: "GitHub"
+top_1_url: "https://github.com/sebastienrousseau/rousseau-agent"
+ver_current: "latest"
+sidebar: "<details> <summary>Getting started</summary> <ul><li><a href=\"/\">Overview</a></li><li><a href=\"/quickstart/\"><strong>Quickstart</strong></a></li><li><a href=\"/getting-started/\">Introduction</a></li><li><a href=\"/getting-started/installation/\">Installation</a></li><li><a href=\"/getting-started/learning-path/\">Learning path</a></li><li><a href=\"/getting-started/platform-support/\">Platform support</a></li><li><a href=\"/getting-started/first-transport/\">First transport</a></li><li><a href=\"/getting-started/updating/\">Updating</a></li><li><a href=\"/concepts/\">Concepts</a></li></ul> </details> <details> <summary>Tutorials</summary> <ul><li><a href=\"/tutorials/\">All tutorials</a></li><li><a href=\"/tutorials/build-a-code-review-bot/\">Code review bot</a></li><li><a href=\"/tutorials/nightly-changelog/\">Nightly changelog</a></li><li><a href=\"/tutorials/deploy-to-a-vps/\">Deploy to a VPS</a></li><li><a href=\"/tutorials/expose-tools-via-mcp/\">Expose tools via MCP</a></li><li><a href=\"/tutorials/harden-approver-policy/\">Harden approver policy</a></li></ul> </details> <details> <summary>Guides</summary> <ul><li><a href=\"/guides/\">All guides</a></li><li><a href=\"/guides/scheduled-tasks/\">Scheduled tasks</a></li><li><a href=\"/guides/self-hosted-vllm/\">Self-hosted vLLM</a></li><li><a href=\"/guides/kubernetes-deployment/\">Kubernetes deployment</a></li><li><a href=\"/guides/audit-approval-policies/\">Audit approval policies</a></li><li><a href=\"/guides/observability/\">Observability</a></li><li><a href=\"/guides/read-only-mode/\">Read-only mode</a></li><li><a href=\"/guides/multi-provider/\">Multi-provider</a></li><li><a href=\"/guides/rate-limits/\">Rate limits</a></li><li><a href=\"/guides/file-management/\">File management</a></li><li><a href=\"/guides/managing-workspaces/\">Managing workspaces</a></li><li><a href=\"/guides/prompt-injection/\">Prompt injection</a></li><li><a href=\"/guides/telemetry/\">Telemetry (there is none)</a></li><li><a href=\"/guides/rate-model-swap/\">Hot-swap models</a></li><li><a href=\"/guides/session-management/\">Session management</a></li><li><a href=\"/guides/context-management/\">Context management</a></li><li><a href=\"/guides/production-deployment/\">Production deployment</a></li><li><a href=\"/guides/enterprise-onboarding/\">Enterprise onboarding</a></li></ul> </details> <details> <summary>Providers</summary> <ul><li><a href=\"/providers/\">Overview</a></li><li><a href=\"/providers/claudecli/\">claudecli (default)</a></li><li><a href=\"/providers/anthropic/\">Anthropic API</a></li><li><a href=\"/providers/bedrock/\">AWS Bedrock</a></li><li><a href=\"/providers/vertex/\">Google Vertex AI</a></li><li><a href=\"/providers/openai-compatible/\">OpenAI-compatible</a></li></ul> </details> <details> <summary>Transports</summary> <ul><li><a href=\"/transports/\">Overview</a></li><li><a href=\"/transports/whatsapp/\">WhatsApp</a></li><li><a href=\"/transports/signal/\">Signal</a></li><li><a href=\"/transports/telegram/\">Telegram</a></li><li><a href=\"/transports/matrix/\">Matrix</a></li><li><a href=\"/transports/slack/\">Slack</a></li><li><a href=\"/transports/discord/\">Discord</a></li><li><a href=\"/transports/imessage/\">iMessage</a></li><li><a href=\"/transports/email/\">Email</a></li><li><a href=\"/transports/sms/\">SMS</a></li></ul> </details> <details> <summary>User guide</summary> <ul><li><a href=\"/user-guide/cli/\">CLI</a></li><li><a href=\"/user-guide/tui/\">TUI</a></li><li><a href=\"/user-guide/tools/\">Tools</a></li><li><a href=\"/user-guide/approval-policies/\">Approval policies</a></li><li><a href=\"/user-guide/voice-mode/\">Voice mode</a></li><li><a href=\"/user-guide/compression-recall/\">Compression &amp; recall</a></li></ul> </details> <details> <summary>Reference</summary> <ul><li><a href=\"/configuration/\">Configuration</a></li><li><a href=\"/reference/config-schema/\">Config schema</a></li><li><a href=\"/reference/config/provider/\">Config: provider</a></li><li><a href=\"/reference/config/agent/\">Config: agent</a></li><li><a href=\"/reference/config/state/\">Config: state</a></li><li><a href=\"/reference/config/log/\">Config: log</a></li><li><a href=\"/reference/config/transports/\">Config: transports</a></li><li><a href=\"/reference/environment-variables/\">Environment variables</a></li><li><a href=\"/reference/cli-commands/\">CLI commands (index)</a></li><li><a href=\"/reference/commands/chat/\">rousseau chat</a></li><li><a href=\"/reference/commands/whatsapp/\">rousseau whatsapp</a></li><li><a href=\"/reference/commands/signal/\">rousseau signal</a></li><li><a href=\"/reference/commands/telegram/\">rousseau telegram</a></li><li><a href=\"/reference/commands/matrix/\">rousseau matrix</a></li><li><a href=\"/reference/commands/slack/\">rousseau slack</a></li><li><a href=\"/reference/commands/discord/\">rousseau discord</a></li><li><a href=\"/reference/commands/email/\">rousseau email</a></li><li><a href=\"/reference/commands/imessage/\">rousseau imessage</a></li><li><a href=\"/reference/commands/sms/\">rousseau sms</a></li><li><a href=\"/reference/commands/mcp/\">rousseau mcp</a></li><li><a href=\"/reference/commands/cron/\">rousseau cron</a></li><li><a href=\"/reference/exit-codes/\">Exit codes</a></li><li><a href=\"/reference/logs/\">Log messages</a></li><li><a href=\"/reference/session-store/\">Session store</a></li><li><a href=\"/reference/tool-schemas/\">Tool schemas</a></li><li><a href=\"/agent-loop/\">Agent loop &amp; library</a></li><li><a href=\"/skills/\">Skills</a></li><li><a href=\"/cron/\">Cron scheduler</a></li></ul> </details> <details> <summary>MCP</summary> <ul><li><a href=\"/mcp/\">MCP server</a></li><li><a href=\"/mcp/compatibility/\">Client compatibility</a></li><li><a href=\"/mcp/exposed-tools/\">Exposed tools</a></li><li><a href=\"/mcp/exposed-resources/\">Exposed resources</a></li></ul> </details> <details> <summary>Recipes</summary> <ul><li><a href=\"/recipes/\">All recipes</a></li><li><a href=\"/recipes/oncall-slack-triage/\">Oncall Slack triage</a></li><li><a href=\"/recipes/nightly-git-summary/\">Nightly git summary</a></li><li><a href=\"/recipes/email-triage/\">Email triage</a></li><li><a href=\"/recipes/code-review-bot/\">Code-review bot</a></li><li><a href=\"/recipes/security-audit-cron/\">Security audit cron</a></li><li><a href=\"/recipes/whatsapp-pair-programming/\">WhatsApp pair programming</a></li><li><a href=\"/recipes/matrix-room-monitor/\">Matrix room monitor</a></li><li><a href=\"/recipes/discord-community-bot/\">Discord community bot</a></li><li><a href=\"/recipes/mcp-desktop-integration/\">MCP + Claude Desktop</a></li><li><a href=\"/recipes/bedrock-multi-account/\">Bedrock multi-account</a></li><li><a href=\"/recipes/airgapped-deployment/\">Air-gapped deployment</a></li></ul> </details> <details> <summary>Best practices</summary> <ul><li><a href=\"/best-practices/\">Overview</a></li><li><a href=\"/best-practices/secret-management/\">Secret management</a></li><li><a href=\"/best-practices/network-egress/\">Network egress</a></li><li><a href=\"/best-practices/session-hygiene/\">Session hygiene</a></li><li><a href=\"/best-practices/approval-rules/\">Approval rules</a></li><li><a href=\"/best-practices/multi-tenant/\">Multi-tenant</a></li><li><a href=\"/best-practices/disaster-recovery/\">Disaster recovery</a></li><li><a href=\"/best-practices/cost-control/\">Cost control</a></li></ul> </details> <details> <summary>FAQ</summary> <ul><li><a href=\"/faq/general/\">General</a></li><li><a href=\"/faq/security/\">Security</a></li><li><a href=\"/faq/providers/\">Providers</a></li><li><a href=\"/faq/transports/\">Transports</a></li></ul> </details> <details> <summary>Migrations</summary> <ul><li><a href=\"/migrations/overview/\">Overview</a></li><li><a href=\"/migrations/0.4-to-0.5/\">0.4 → 0.5</a></li><li><a href=\"/migrations/0.5-to-0.6/\">0.5 → 0.6</a></li><li><a href=\"/migrations/container-migration/\">Bare-metal → container</a></li><li><a href=\"/migrations/provider-migration/\">Switching providers</a></li></ul> </details> <details> <summary>Community</summary> <ul><li><a href=\"/community/\">Overview</a></li><li><a href=\"/community/showcase/\">Showcase</a></li><li><a href=\"/community/contributing/\">Contributing</a></li><li><a href=\"/community/code-of-conduct/\">Code of conduct</a></li></ul> </details> <details> <summary>Operations</summary> <ul><li><a href=\"/deployment/\">Deployment</a></li><li><a href=\"/security/\">Security</a></li><li><a href=\"/troubleshooting/\">Troubleshooting</a></li></ul> </details> <details> <summary>Developer guide</summary> <ul><li><a href=\"/developer-guide/\">Overview</a></li><li><a href=\"/developer-guide/architecture/\">Architecture</a></li><li><a href=\"/developer-guide/add-a-transport/\">Add a transport</a></li><li><a href=\"/developer-guide/add-a-provider/\">Add a provider</a></li><li><a href=\"/developer-guide/add-a-tool/\">Add a tool</a></li><li><a href=\"/developer-guide/testing/\">Testing</a></li><li><a href=\"/developer-guide/contributing/\">Contributing</a></li></ul> </details> <details> <summary>Use cases</summary> <ul><li><a href=\"/use-cases/\">Overview</a></li><li><a href=\"/use-cases/oncall-buddy/\">Oncall buddy</a></li><li><a href=\"/use-cases/mobile-review/\">Mobile review</a></li><li><a href=\"/use-cases/regulated-industry/\">Regulated industry</a></li></ul> </details> <details> <summary>Experimental</summary> <ul><li><a href=\"/experimental/\">All experimental</a></li></ul> </details> <details> <summary>Meta</summary> <ul><li><a href=\"/changelog/\">Changelog</a></li><li><a href=\"/contact/\">Contact &amp; support</a></li><li><a href=\"/privacy/\">Privacy</a></li></ul> </details>"
+home_url: "/zh-Hans/"
+lang_code: "ZH"
+lang_links: "<li><a href=\"/\" hreflang=\"en-GB\" lang=\"en-GB\">English (GB)</a></li><li><a href=\"/fr/\" hreflang=\"fr\" lang=\"fr\">Français</a></li><li><a href=\"/de/\" hreflang=\"de\" lang=\"de\">Deutsch</a></li><li><a href=\"/es/\" hreflang=\"es\" lang=\"es\">Español</a></li><li><a href=\"/ja/\" hreflang=\"ja\" lang=\"ja\">日本語</a></li><li><a href=\"/pt-BR/\" hreflang=\"pt-BR\" lang=\"pt-BR\">Português (BR)</a></li><li><a href=\"/zh-Hans/\" hreflang=\"zh-Hans\" lang=\"zh-Hans\" aria-current=\"true\">中文 (简体)</a></li>"
+top_2_label: "更新日志"
+top_2_url: "/zh-Hans/changelog/"
+ver_links: "<li><a href=\"/\" aria-current=\"true\">latest (main)</a></li><li><a href=\"/v0.6/\">v0.6</a></li><li><a href=\"https://github.com/sebastienrousseau/rousseau-agent/releases\">所有版本</a></li>"
+foot_1_label: "帮助"
+foot_1_url: "/zh-Hans/troubleshooting/"
+foot_2_label: "向文档提问"
+foot_2_url: "/zh-Hans/?open=ask"
+foot_3_label: "联系我们"
+foot_3_url: "/zh-Hans/contact/"
+footer_note: "轻量页面 · 单一来源字体 · 无遥测 · <a href=\"/reference/carbon/\">碳足迹说明</a>"
+t_skip: "跳到正文"
+t_menu: "栏目"
+t_search: "搜索文档"
+t_links: "项目链接"
+t_version: "文档版本"
+t_language: "语言"
+t_mode: "配色主题:"
+t_mode_system: "跟随系统"
+t_mode_light: "浅色"
+t_mode_dark: "深色"
+t_sections: "文档栏目"
+t_breadcrumb: "面包屑导航"
+t_home: "文档"
+t_toc: "本页内容"
+t_pagination: "页面导航"
+t_prev: "上一页"
+t_next: "下一页"
+t_dialog: "搜索和提问"
+t_tab_search: "搜索"
+t_tab_ask: "向 AI 提问"
+t_close: "关闭"
+t_search_query: "搜索词"
+t_search_placeholder: "搜索所有页面…"
+t_search_hint: "输入即可搜索所有页面。结果在浏览器中离线排序。"
+t_no_match: "没有匹配结果。请换个说法试试。"
+t_ask_label: "就文档提出问题"
+t_ask_placeholder: "例如:如何连接聊天应用?"
+t_ask_button: "提问"
+t_answer_direct: "直接回答"
+t_answer_sources: "答案来源"
+t_answer_sources_lead: "没有完全匹配的回答。以下页面最可能有帮助:"
+t_answer_none: "未找到相关页面"
+t_answer_none_lead: "请换个方式提问。"
+t_source: "来源"
+t_match: "匹配度"
+t_copy: "复制"
+t_copy_label: "复制代码"
+t_copied: "已复制"
+t_copied_status: "代码已复制到剪贴板"
+t_install: "安装文档应用"
+t_built_with: "构建工具:"
+# End of theme chrome.
 ---
 
 <aside class="admonition" data-type="tip"><span class="admonition-title">你将学到</span><p>rousseau 支持的三种部署拓扑——无 root 权限 Podman + Quadlet（参考）、纯 Docker 与 Kubernetes——以及通过 Vault、AWS Secrets Manager 和 GCP Secret Manager 管理机密。参考 Quadlet 的权威来源：<code>docker/rousseau-agent.container</code>。</p></aside>
@@ -119,12 +200,12 @@ site_software: "SSG, Rust"
 ## 选择拓扑
 
 <div class="tabs" data-tabs="deployment-topology">
-  <div class="tab-list" role="tablist" aria-label="Deployment topology">
-    <button role="tab" aria-selected="true">Podman + Quadlet</button>
-    <button role="tab" aria-selected="false">Docker Compose</button>
-    <button role="tab" aria-selected="false">Kubernetes</button>
+  <div class="tab-list" data-label="Deployment topology">
+    <button type="button" data-selected>Podman + Quadlet</button>
+    <button type="button">Docker Compose</button>
+    <button type="button">Kubernetes</button>
   </div>
-  <div class="tab-panel" role="tabpanel">
+  <div class="tab-panel">
 
 参考部署。无 root 权限、已加固、可跨重启存活、无需编排器。
 
@@ -139,7 +220,7 @@ systemctl --user enable --now rousseau-agent.service
 完整的 Quadlet 单元及其原理见本页后续内容。
 
   </div>
-  <div class="tab-panel" role="tabpanel" hidden>
+  <div class="tab-panel">
 
 Docker Compose 形式熟悉，但并不像 Quadlet 那样强制安全姿态——你必须手动设置每一个加固选项：
 
@@ -168,7 +249,7 @@ services:
 <aside class="admonition" data-type="warning"><span class="admonition-title">root 权限的 Docker</span><p>经典 Docker 守护进程以 root 身份运行。即使指定 <code>user: "1000:1000"</code>，守护进程仍拥有 Docker socket 拥有者的能力。请优先使用无 root 权限的 Docker 或 Podman。</p></aside>
 
   </div>
-  <div class="tab-panel" role="tabpanel" hidden>
+  <div class="tab-panel">
 
 Kubernetes 需要一个 Deployment + PVC。参见下方清单，以及 [指南：Kubernetes 部署](/zh-Hans/guides/kubernetes-deployment/) 中的完整 Helm chart 示例。
 
@@ -211,13 +292,13 @@ spec:
 切勿将 API 密钥或令牌写入 `config.yaml`。请在运行时从机密后端加载：
 
 <div class="tabs" data-tabs="deployment-secrets">
-  <div class="tab-list" role="tablist" aria-label="Secrets backend">
-    <button role="tab" aria-selected="true">HashiCorp Vault</button>
-    <button role="tab" aria-selected="false">AWS Secrets Manager</button>
-    <button role="tab" aria-selected="false">GCP Secret Manager</button>
-    <button role="tab" aria-selected="false">systemd credentials</button>
+  <div class="tab-list" data-label="Secrets backend">
+    <button type="button" data-selected>HashiCorp Vault</button>
+    <button type="button">AWS Secrets Manager</button>
+    <button type="button">GCP Secret Manager</button>
+    <button type="button">systemd credentials</button>
   </div>
-  <div class="tab-panel" role="tabpanel">
+  <div class="tab-panel">
 
 使用 `vault agent` 将环境变量渲染到 rousseau 读取的文件中。示例模板：
 
@@ -236,7 +317,7 @@ ExecStartPre=/usr/local/bin/vault-agent -config=/etc/vault/agent.hcl
 ```
 
   </div>
-  <div class="tab-panel" role="tabpanel" hidden>
+  <div class="tab-panel">
 
 启动时使用 `aws secretsmanager` 将密钥获取到一个环境变量文件中：
 
@@ -258,7 +339,7 @@ ExecStartPre=/usr/local/bin/fetch-secrets.sh
 在 EKS 上与 IRSA 结合，SDK 会透明地解析凭证——主机无需静态 AWS 密钥。
 
   </div>
-  <div class="tab-panel" role="tabpanel" hidden>
+  <div class="tab-panel">
 
 使用 `gcloud secrets versions access`：
 
@@ -269,7 +350,7 @@ gcloud secrets versions access latest --secret=rousseau-anthropic > /run/roussea
 或者在 Kubernetes 中使用 [Secret Manager CSI 驱动](https://cloud.google.com/secret-manager/docs/secret-manager-managed-csi-component) 将机密挂载为文件。
 
   </div>
-  <div class="tab-panel" role="tabpanel" hidden>
+  <div class="tab-panel">
 
 Systemd 凭证（systemd 250+ 可用）在单元启动时将机密加载到内存：
 

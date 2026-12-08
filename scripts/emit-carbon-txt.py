@@ -27,7 +27,8 @@ def main() -> None:
 
 [upstream]
 # The hosting provider(s) upstream of this domain.
-# Any static host — Cloudflare Pages, Netlify, S3+CloudFront, or self-hosted.
+# Cloudflare Workers static assets (Workers `rousseau-agent`, route
+# rousseau-agent.com/*).
 
 [org]
 # rousseau-agent is an open-source project maintained by Sebastien Rousseau.

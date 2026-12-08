@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# The workflows pin every action to a commit SHA; Dependabot proposes
+# the new SHA when an action releases, grouped into one weekly PR.
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "ci"
