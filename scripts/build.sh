@@ -29,6 +29,9 @@ echo "==> Aliasing highlight.<hash>.css -> highlight.css"
 HL=$(ls public/highlight.*.css 2>/dev/null | head -1)
 [ -n "$HL" ] && cp "$HL" public/highlight.css
 
+echo "==> Slimming syntax-highlight spans to the styled scope names"
+python3 scripts/slim-highlight.py public
+
 echo "==> Copying local fonts to public/fonts/"
 mkdir -p public/fonts
 cp -u local-assets/fonts/* public/fonts/
