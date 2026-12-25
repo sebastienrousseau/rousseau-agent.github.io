@@ -372,19 +372,42 @@ No flags today; extend via `--config` at the global level.
 
 ## `rousseau status`
 
-Print a compact daemon-status summary — provider, session count, cron jobs. Read-only.
+Print a compact daemon-status summary — provider, session count, cron jobs. Read-only. Pass `--json` for machine-readable output.
 
-## `rousseau init`
+## `rousseau setup`
 
-Write a default `config.yaml` to `~/.config/rousseau/`. Refuses to overwrite an existing file unless `--force` is passed.
+First-run wizard writing `$XDG_CONFIG_HOME/rousseau/config.yaml` (defaulting to `~/.config/rousseau/config.yaml`) with `permission_mode: dontAsk` and API keys stored in `0600` `api_key_file` files or `${ENV}` references. Refuses to overwrite an existing file without confirmation.
 
 | Flag | Type | Default | Notes |
 |---|---|---|---|
-| `--force` | bool | false | Overwrite an existing config. |
+| `--non-interactive`, `--yes`, `-y` | bool | false | Accept defaults or flag values without prompting. |
+| `--provider` | string | `claudecli` | Pre-select LLM provider (`claudecli`, `anthropic`, `openai`, `ollama`). |
+| `--transport` | string | `whatsapp` | Pre-select primary transport (`whatsapp`, `telegram`, `signal`, `discord`, `matrix`, `slack`, `email`, `cli`). |
+| `--config` | string | XDG path | Target config path to write. |
+
+## `rousseau init`
+
+Deprecated alias of `rousseau setup` (retained for one release; see `DEPRECATIONS.md`).
+
+## `rousseau health <transport>`
+
+Container liveness probe verifying the transport heartbeat file is fresh and connected. Pass `--json` for machine-readable output.
+
+## `rousseau backup` / `rousseau restore`
+
+Atomic SQLite backup via `VACUUM INTO` (`rousseau backup [--out FILE]`) and restore (`rousseau restore FILE`); prints `pg_dump` / `pg_restore` commands when configured for PostgreSQL.
+
+## `rousseau evidence`
+
+Emit a single secret-free JSON compliance evidence pack mapped to EU AI Act, GDPR, DORA, SOC 2, and HIPAA articles.
+
+## `rousseau reliability`
+
+Print four-dimension reliability metrics (`consistency`, `robustness`, `predictability`, `safety`) plus per-decision-type Brier and ECE calibration scores (`--json`, `--window`, `--synthetic`).
 
 ## `rousseau version`
 
-Print version, commit hash, and build date. Stamped at build time via `-ldflags`.
+Print version, commit hash, and build date. Stamped at build time via `-ldflags`. Pass `--json` for machine-readable output.
 
 ## Exit codes
 
@@ -392,6 +415,7 @@ Print version, commit hash, and build date. Stamped at build time via `-ldflags`
 |---|---|
 | 0 | Command completed successfully. |
 | 1 | Command failed. Error is printed to stderr. |
+| 78 | Operator-fixable configuration or migration error (`EX_CONFIG`; stops systemd restart loops). |
 
 See [Reference: Exit Codes](/reference/exit-codes/) for the daemon signal semantics.
 
