@@ -279,10 +279,17 @@ The postbuild passes are generic — search index, hreflang, WCAG
 uniquify-id, carbon.txt — and work unchanged on any ssg-rendered
 tree.
 
+## Implementation Plan
+
+This repository is part of the `rousseau-agent` product family. The
+shared implementation plan lives in the lead repository at
+[`rousseau-agent/docs/IMPLEMENTATION-PLAN.md`](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/IMPLEMENTATION-PLAN.md).
+
 ## License
 
 Documentation and site source are released under the
 [MIT License](LICENSE). The [rousseau-agent](https://github.com/sebastienrousseau/rousseau-agent)
-project it documents has its own licence (FSL-1.1-Apache-2.0).
+project it documents is dual-licensed under Apache-2.0 OR MIT from
+`v0.0.18` (releases `v0.0.4` to `v0.0.17` remain under FSL-1.1-Apache-2.0).
 
 <p align="right"><a href="#contents">Back to Top</a></p>
