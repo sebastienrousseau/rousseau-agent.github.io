@@ -1,7 +1,7 @@
 {
   "name": "rousseau-agent docs",
   "short_name": "rousseau docs",
-  "description": "The self-hosted, container-native coding agent. 9 chat transports, 5 LLM providers, MCP server, SLSA-3, cosign, SBOM.",
+  "description": "Self-hosted Go AI agent daemon: 9 chat transports, 6 LLM providers, 51 Lean 4 proofs, 96.5% coverage, OPA policy, SLSA L3, cosign, SBOM.",
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "id": "/",
@@ -9,7 +9,7 @@
   "display_override": ["window-controls-overlay", "standalone", "browser"],
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#1a3a8a",
+  "theme_color": "#1C1C1E",
   "lang": "en-GB",
   "dir": "ltr",
   "categories": ["developer", "productivity", "utilities"],
@@ -31,6 +31,7 @@
   "share_target": {
     "action": "/share/",
     "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
     "params": {
       "title": "title",
       "text": "text",

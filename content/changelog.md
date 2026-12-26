@@ -10,8 +10,8 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
-date: "July 12, 2026"
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
+date: "2026-12-26"
 download: ""
 format-detection: "telephone=no"
 hreflang: "en"
@@ -37,8 +37,8 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
-keywords: "changelog, release notes, versions, snapshot"
+description: "Release notes for rousseau-agent through v0.0.24: 51 Lean 4 proofs, 96.55% coverage, OpenSSF Passing badge (18737), Scorecard 8.8/10, and SLSA L3."
+keywords: "changelog, release notes, versions, v0.0.24"
 layout: "page"
 permalink: "https://rousseau-agent.com/changelog/"
 subtitle: "Chronological release notes for rousseau-agent."
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+twitter_description: "Chronological release notes for rousseau-agent through v0.0.24: 51 Lean 4 formal proofs, 96.55% coverage, OpenSSF Passing badge (18737), Scorecard 8.8/10."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -101,119 +101,126 @@ author_website: "https://rousseau-agent.com"
 author_twitter: "@rousseauagent"
 author_location: "London, UK"
 thanks: "Thanks to every operator running their own coding agent."
-site_last_updated: "2026-07-12"
+site_last_updated: "2026-12-26"
 site_standards: "HTML5, CSS3, RSS, Atom, JSON, XML, YAML, Markdown, TOML"
 site_components: "SSG, rousseau-agent documentation"
 site_software: "SSG, Rust"
 
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
-brand_mark: "r"
-brand_strong: "rousseau"
-brand_rest: "-agent · docs"
-title_suffix: " · rousseau-agent docs"
-theme_color: "#1a3a8a"
-fonts_css: "/fonts/fonts.css"
-img_origin: "https://cloudcdn.pro"
-media_origin: ""
-favicon_ico: "https://cloudcdn.pro/rousseau/v1/favicon.ico"
-favicon_svg: "https://cloudcdn.pro/rousseau/v1/logo.svg"
-apple_touch_icon: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+eyebrow: "Reference"
+headline: "Changelog"
+lead: "Chronological release notes for rousseau-agent."
+crumb_label: "Changelog"
+edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/changelog.md"
+issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20changelog.md"
+site_path: "/"
+site_url: "https://rousseau-agent.com/"
+brand_name: "rousseau-agent"
+docs_repo_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io"
 og_image: "https://cloudcdn.pro/rousseau/v1/og/card.png"
 og_image_width: "1200"
 og_image_height: "630"
-og_image_alt: "rousseau-agent: the self-hosted, container-native coding agent"
-org_name: "rousseau-agent"
-org_url: "https://rousseau-agent.com/"
-search_index: "/search.json"
-qa_index: "/qa.json"
-sw_url: "/sw.js"
-jsonld_kind: ""
-top_1_label: "GitHub"
-top_1_url: "https://github.com/sebastienrousseau/rousseau-agent"
-ver_current: "latest"
-sidebar: "<details> <summary>Getting started</summary> <ul><li><a href=\"/\">Overview</a></li><li><a href=\"/quickstart/\"><strong>Quickstart</strong></a></li><li><a href=\"/getting-started/\">Introduction</a></li><li><a href=\"/getting-started/installation/\">Installation</a></li><li><a href=\"/getting-started/learning-path/\">Learning path</a></li><li><a href=\"/getting-started/platform-support/\">Platform support</a></li><li><a href=\"/getting-started/first-transport/\">First transport</a></li><li><a href=\"/getting-started/updating/\">Updating</a></li><li><a href=\"/concepts/\">Concepts</a></li></ul> </details> <details> <summary>Tutorials</summary> <ul><li><a href=\"/tutorials/\">All tutorials</a></li><li><a href=\"/tutorials/build-a-code-review-bot/\">Code review bot</a></li><li><a href=\"/tutorials/nightly-changelog/\">Nightly changelog</a></li><li><a href=\"/tutorials/deploy-to-a-vps/\">Deploy to a VPS</a></li><li><a href=\"/tutorials/expose-tools-via-mcp/\">Expose tools via MCP</a></li><li><a href=\"/tutorials/harden-approver-policy/\">Harden approver policy</a></li></ul> </details> <details> <summary>Guides</summary> <ul><li><a href=\"/guides/\">All guides</a></li><li><a href=\"/guides/scheduled-tasks/\">Scheduled tasks</a></li><li><a href=\"/guides/self-hosted-vllm/\">Self-hosted vLLM</a></li><li><a href=\"/guides/kubernetes-deployment/\">Kubernetes deployment</a></li><li><a href=\"/guides/audit-approval-policies/\">Audit approval policies</a></li><li><a href=\"/guides/observability/\">Observability</a></li><li><a href=\"/guides/read-only-mode/\">Read-only mode</a></li><li><a href=\"/guides/multi-provider/\">Multi-provider</a></li><li><a href=\"/guides/rate-limits/\">Rate limits</a></li><li><a href=\"/guides/file-management/\">File management</a></li><li><a href=\"/guides/managing-workspaces/\">Managing workspaces</a></li><li><a href=\"/guides/prompt-injection/\">Prompt injection</a></li><li><a href=\"/guides/telemetry/\">Telemetry (there is none)</a></li><li><a href=\"/guides/rate-model-swap/\">Hot-swap models</a></li><li><a href=\"/guides/session-management/\">Session management</a></li><li><a href=\"/guides/context-management/\">Context management</a></li><li><a href=\"/guides/production-deployment/\">Production deployment</a></li><li><a href=\"/guides/enterprise-onboarding/\">Enterprise onboarding</a></li></ul> </details> <details> <summary>Providers</summary> <ul><li><a href=\"/providers/\">Overview</a></li><li><a href=\"/providers/claudecli/\">claudecli (default)</a></li><li><a href=\"/providers/anthropic/\">Anthropic API</a></li><li><a href=\"/providers/bedrock/\">AWS Bedrock</a></li><li><a href=\"/providers/vertex/\">Google Vertex AI</a></li><li><a href=\"/providers/openai-compatible/\">OpenAI-compatible</a></li></ul> </details> <details> <summary>Transports</summary> <ul><li><a href=\"/transports/\">Overview</a></li><li><a href=\"/transports/whatsapp/\">WhatsApp</a></li><li><a href=\"/transports/signal/\">Signal</a></li><li><a href=\"/transports/telegram/\">Telegram</a></li><li><a href=\"/transports/matrix/\">Matrix</a></li><li><a href=\"/transports/slack/\">Slack</a></li><li><a href=\"/transports/discord/\">Discord</a></li><li><a href=\"/transports/imessage/\">iMessage</a></li><li><a href=\"/transports/email/\">Email</a></li><li><a href=\"/transports/sms/\">SMS</a></li></ul> </details> <details> <summary>User guide</summary> <ul><li><a href=\"/user-guide/cli/\">CLI</a></li><li><a href=\"/user-guide/tui/\">TUI</a></li><li><a href=\"/user-guide/tools/\">Tools</a></li><li><a href=\"/user-guide/approval-policies/\">Approval policies</a></li><li><a href=\"/user-guide/voice-mode/\">Voice mode</a></li><li><a href=\"/user-guide/compression-recall/\">Compression &amp; recall</a></li></ul> </details> <details> <summary>Reference</summary> <ul><li><a href=\"/configuration/\">Configuration</a></li><li><a href=\"/reference/config-schema/\">Config schema</a></li><li><a href=\"/reference/config/provider/\">Config: provider</a></li><li><a href=\"/reference/config/agent/\">Config: agent</a></li><li><a href=\"/reference/config/state/\">Config: state</a></li><li><a href=\"/reference/config/log/\">Config: log</a></li><li><a href=\"/reference/config/transports/\">Config: transports</a></li><li><a href=\"/reference/environment-variables/\">Environment variables</a></li><li><a href=\"/reference/cli-commands/\">CLI commands (index)</a></li><li><a href=\"/reference/commands/chat/\">rousseau chat</a></li><li><a href=\"/reference/commands/whatsapp/\">rousseau whatsapp</a></li><li><a href=\"/reference/commands/signal/\">rousseau signal</a></li><li><a href=\"/reference/commands/telegram/\">rousseau telegram</a></li><li><a href=\"/reference/commands/matrix/\">rousseau matrix</a></li><li><a href=\"/reference/commands/slack/\">rousseau slack</a></li><li><a href=\"/reference/commands/discord/\">rousseau discord</a></li><li><a href=\"/reference/commands/email/\">rousseau email</a></li><li><a href=\"/reference/commands/imessage/\">rousseau imessage</a></li><li><a href=\"/reference/commands/sms/\">rousseau sms</a></li><li><a href=\"/reference/commands/mcp/\">rousseau mcp</a></li><li><a href=\"/reference/commands/cron/\">rousseau cron</a></li><li><a href=\"/reference/exit-codes/\">Exit codes</a></li><li><a href=\"/reference/logs/\">Log messages</a></li><li><a href=\"/reference/session-store/\">Session store</a></li><li><a href=\"/reference/tool-schemas/\">Tool schemas</a></li><li><a href=\"/agent-loop/\">Agent loop &amp; library</a></li><li><a href=\"/skills/\">Skills</a></li><li><a href=\"/cron/\">Cron scheduler</a></li></ul> </details> <details> <summary>MCP</summary> <ul><li><a href=\"/mcp/\">MCP server</a></li><li><a href=\"/mcp/compatibility/\">Client compatibility</a></li><li><a href=\"/mcp/exposed-tools/\">Exposed tools</a></li><li><a href=\"/mcp/exposed-resources/\">Exposed resources</a></li></ul> </details> <details> <summary>Recipes</summary> <ul><li><a href=\"/recipes/\">All recipes</a></li><li><a href=\"/recipes/oncall-slack-triage/\">Oncall Slack triage</a></li><li><a href=\"/recipes/nightly-git-summary/\">Nightly git summary</a></li><li><a href=\"/recipes/email-triage/\">Email triage</a></li><li><a href=\"/recipes/code-review-bot/\">Code-review bot</a></li><li><a href=\"/recipes/security-audit-cron/\">Security audit cron</a></li><li><a href=\"/recipes/whatsapp-pair-programming/\">WhatsApp pair programming</a></li><li><a href=\"/recipes/matrix-room-monitor/\">Matrix room monitor</a></li><li><a href=\"/recipes/discord-community-bot/\">Discord community bot</a></li><li><a href=\"/recipes/mcp-desktop-integration/\">MCP + Claude Desktop</a></li><li><a href=\"/recipes/bedrock-multi-account/\">Bedrock multi-account</a></li><li><a href=\"/recipes/airgapped-deployment/\">Air-gapped deployment</a></li></ul> </details> <details> <summary>Best practices</summary> <ul><li><a href=\"/best-practices/\">Overview</a></li><li><a href=\"/best-practices/secret-management/\">Secret management</a></li><li><a href=\"/best-practices/network-egress/\">Network egress</a></li><li><a href=\"/best-practices/session-hygiene/\">Session hygiene</a></li><li><a href=\"/best-practices/approval-rules/\">Approval rules</a></li><li><a href=\"/best-practices/multi-tenant/\">Multi-tenant</a></li><li><a href=\"/best-practices/disaster-recovery/\">Disaster recovery</a></li><li><a href=\"/best-practices/cost-control/\">Cost control</a></li></ul> </details> <details> <summary>FAQ</summary> <ul><li><a href=\"/faq/general/\">General</a></li><li><a href=\"/faq/security/\">Security</a></li><li><a href=\"/faq/providers/\">Providers</a></li><li><a href=\"/faq/transports/\">Transports</a></li></ul> </details> <details> <summary>Migrations</summary> <ul><li><a href=\"/migrations/overview/\">Overview</a></li><li><a href=\"/migrations/0.4-to-0.5/\">0.4 → 0.5</a></li><li><a href=\"/migrations/0.5-to-0.6/\">0.5 → 0.6</a></li><li><a href=\"/migrations/container-migration/\">Bare-metal → container</a></li><li><a href=\"/migrations/provider-migration/\">Switching providers</a></li></ul> </details> <details> <summary>Community</summary> <ul><li><a href=\"/community/\">Overview</a></li><li><a href=\"/community/showcase/\">Showcase</a></li><li><a href=\"/community/contributing/\">Contributing</a></li><li><a href=\"/community/code-of-conduct/\">Code of conduct</a></li></ul> </details> <details> <summary>Operations</summary> <ul><li><a href=\"/deployment/\">Deployment</a></li><li><a href=\"/security/\">Security</a></li><li><a href=\"/troubleshooting/\">Troubleshooting</a></li></ul> </details> <details> <summary>Developer guide</summary> <ul><li><a href=\"/developer-guide/\">Overview</a></li><li><a href=\"/developer-guide/architecture/\">Architecture</a></li><li><a href=\"/developer-guide/add-a-transport/\">Add a transport</a></li><li><a href=\"/developer-guide/add-a-provider/\">Add a provider</a></li><li><a href=\"/developer-guide/add-a-tool/\">Add a tool</a></li><li><a href=\"/developer-guide/testing/\">Testing</a></li><li><a href=\"/developer-guide/contributing/\">Contributing</a></li></ul> </details> <details> <summary>Use cases</summary> <ul><li><a href=\"/use-cases/\">Overview</a></li><li><a href=\"/use-cases/oncall-buddy/\">Oncall buddy</a></li><li><a href=\"/use-cases/mobile-review/\">Mobile review</a></li><li><a href=\"/use-cases/regulated-industry/\">Regulated industry</a></li></ul> </details> <details> <summary>Experimental</summary> <ul><li><a href=\"/experimental/\">All experimental</a></li></ul> </details> <details> <summary>Meta</summary> <ul><li><a href=\"/changelog/\">Changelog</a></li><li><a href=\"/contact/\">Contact &amp; support</a></li><li><a href=\"/privacy/\">Privacy</a></li></ul> </details>"
-home_url: "/"
+favicon_url: "https://cloudcdn.pro/rousseau/v1/logo.svg"
+touch_icon_url: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+form_origin: "https://rousseau-agent.com"
+app_id: "rousseau-agent"
+app_name: "rousseau-agent"
+app_alternate_name: "rousseau"
+app_description: "Single-binary, self-hosted Go AI agent daemon for regulated environments with fail-closed sandboxing, OPA policy, HMAC-chained audit logging, 51 Lean 4 formal proofs, and compliance evidence packs."
+app_os: "Linux, macOS, Windows"
+app_language: "Go"
+app_license: "[\"https://opensource.org/licenses/Apache-2.0\",\"https://opensource.org/licenses/MIT\"]"
+app_price_currency: "USD"
+repo_url: "https://github.com/sebastienrousseau/rousseau-agent"
+repo_label: "GitHub"
+package_url: "https://github.com/sebastienrousseau/rousseau-agent/releases/tag/v0.0.24"
+package_label: "Releases (v0.0.24)"
+api_url: "https://pkg.go.dev/github.com/sebastienrousseau/rousseau-agent"
+author_name: "Sebastien Rousseau"
+author_url: "https://sebastienrousseau.com"
+author_same_as: "https://github.com/sebastienrousseau"
+copyright_year: "2026"
+copyright_url: "https://sebastienrousseau.com"
+copyright_holder: "Sebastien Rousseau"
+licence_note: "Dual-licensed under Apache-2.0 OR MIT. OpenSSF Best Practices Passing (18737)."
+footer_tagline: "Single-binary, self-hosted Go AI agent daemon for regulated environments. Apache-2.0 OR MIT open core, zero telemetry, 51 Lean 4 proofs."
+nav_install_label: "Install v0.0.24"
+nav_install_href: "getting-started/"
+nav_repo_label: "rousseau-agent source code on GitHub"
+nav_extra_label: "Security"
+nav_extra_url: "/security/"
+slug_features: "concepts/"
+slug_getting_started: "getting-started/"
+slug_documentation: "configuration/"
+slug_migration: "deployment/"
+slug_contribute: "developer-guide/"
+slug_faqs: "faq/general/"
+slug_changelog: "changelog/"
+slug_about: "use-cases/"
+slug_contact: "contact/"
+slug_security: "security/"
+slug_privacy: "privacy/"
+slug_accessibility: "privacy/"
+slug_made_with: "changelog/"
+licence_href: "security/"
+migration_label: "Deployment"
+docs_nav: "true"
+date_label: "26 December 2026"
+label_features: "Concepts"
+label_docs: "Docs"
+label_community: "Develop"
+label_faq: "FAQ"
+label_verifying: "Security & Verification"
+label_command_reference: "Configuration"
+label_api_reference: "Go API Reference"
+label_colophon: "Changelog"
+label_accessibility: "Privacy & Terms"
+locale_path: "/"
 lang_code: "EN"
-lang_links: "<li><a href=\"/\" hreflang=\"en-GB\" lang=\"en-GB\" aria-current=\"true\">English (GB)</a></li><li><a href=\"/fr/\" hreflang=\"fr\" lang=\"fr\">Français</a></li><li><a href=\"/de/\" hreflang=\"de\" lang=\"de\">Deutsch</a></li><li><a href=\"/es/\" hreflang=\"es\" lang=\"es\">Español</a></li><li><a href=\"/ja/\" hreflang=\"ja\" lang=\"ja\">日本語</a></li><li><a href=\"/pt-BR/\" hreflang=\"pt-BR\" lang=\"pt-BR\">Português (BR)</a></li><li><a href=\"/zh-Hans/\" hreflang=\"zh-Hans\" lang=\"zh-Hans\">中文 (简体)</a></li>"
-top_2_label: "Changelog"
-top_2_url: "/changelog/"
-ver_links: "<li><a href=\"/\" aria-current=\"true\">latest (main)</a></li><li><a href=\"/v0.6/\">v0.6</a></li><li><a href=\"https://github.com/sebastienrousseau/rousseau-agent/releases\">All releases</a></li>"
-foot_1_label: "Help"
-foot_1_url: "/troubleshooting/"
-foot_2_label: "Ask the docs"
-foot_2_url: "/?open=ask"
-foot_3_label: "Contact"
-foot_3_url: "/contact/"
-footer_note: "Small pages · single-origin fonts · no telemetry · <a href=\"/reference/carbon/\">carbon posture</a>"
-t_skip: "Skip to content"
-t_menu: "Sections"
-t_search: "Search docs"
-t_links: "Project links"
-t_version: "Docs version"
-t_language: "Language"
-t_mode: "Colour theme:"
-t_mode_system: "System"
-t_mode_light: "Light"
-t_mode_dark: "Dark"
-t_sections: "Documentation sections"
-t_breadcrumb: "Breadcrumb"
-t_home: "Docs"
-t_toc: "On this page"
-t_pagination: "Page navigation"
-t_prev: "Previous"
-t_next: "Next"
-t_dialog: "Search and ask"
-t_tab_search: "Search docs"
-t_tab_ask: "Ask AI"
-t_close: "Close"
-t_search_query: "Search query"
-t_search_placeholder: "Search every page…"
-t_search_hint: "Type to search every page. Results are ranked offline, in your browser."
-t_no_match: "No matches. Try a different phrase."
-t_ask_label: "Ask a question about the documentation"
-t_ask_placeholder: "For example: how do I connect a chat app?"
-t_ask_button: "Ask"
-t_answer_direct: "Direct answer"
-t_answer_sources: "Answer sources"
-t_answer_sources_lead: "No exact answer. These pages are most likely to help:"
-t_answer_none: "No relevant pages found"
-t_answer_none_lead: "Try rephrasing the question."
-t_source: "Source"
-t_match: "match"
-t_copy: "Copy"
-t_copy_label: "Copy code"
-t_copied: "Copied"
-t_copied_status: "Code copied to clipboard"
-t_install: "Install the docs app"
-t_built_with: "Built with"
+lang_change: "Change language"
+label_langs: "Language"
+en_current: " aria-current=\"true\""
+fr_current: ""
 # End of theme chrome.
 ---
 
-## Current state — July 2026
+## v0.0.24: 26 December 2026
 
-First public snapshot. Highlights of what ships today:
+- **OpenSSF Best Practices (CII) Passing Badge & Scorecard `8.8 / 10`:** Earned 100% Passing level ([badge 18737](https://www.bestpractices.dev/projects/18737)), lifting OpenSSF Scorecard to **8.8 / 10** (`CII-Best-Practices` `5/10`), and embedded the badge in `README.md`.
+- **Builder image hardening (`docker/Dockerfile.builder`):** Added `libffi-dev` and `libyaml-dev` so `mise ruby@3.3` source builds (`fiddle` and `psych` extensions) succeed cleanly on Ubuntu 26.04.
+- **Release notes hardening (`scripts/release-notes.sh`):** Normalises any em dashes (`U+2014`) in auto-generated PR titles to ASCII hyphens.
 
-- **Nine chat transports.** WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email, SMS.
-- **Five LLM providers.** claudecli, Anthropic direct, AWS Bedrock, Google Vertex AI, OpenAI-compatible.
-- **MCP server.** JSON-RPC 2.0 over stdio, spec revision 2024-11-05.
-- **SLSA Level 3** build provenance, cosign-signed release checksums, CycloneDX SBOM.
-- **76% test coverage** across the module (core packages sit 85–100%).
-- **Zero open Dependabot alerts.**
-- **Full race-mode CI** on `ubuntu-latest` and `macos-latest`.
+## v0.0.23: 26 December 2026
+
+- **Container supply-chain pinning:** Replaced all three unpinned `npm install -g` calls in `docker/Dockerfile` (`npm@12.2.3`, `pnpm@12.15.0`, `@anthropic-ai/claude-code@2.1.285`) with SHA-256-verified registry tarball installs (native `x64`/`arm64` musl tarballs for `claude-code`, zero postinstall script execution), clearing all Scorecard `npmCommand` warnings.
+- **Builder image D6 cleanup:** Removed `semgrep` and its 6 transitive CVE overrides from `docker/requirements-builder.txt` (76 -> 11 SHA-256-locked `pre-commit` packages) and dropped `--no-deps` from `docker/Dockerfile.builder`.
+- **Tightened ratchets:** Removed stale complexity baseline entry and shrunk `internal/agent/agent.go` (`681 -> 672` lines).
+
+## v0.0.22: 26 December 2026
+
+- **Formal verification (Lean 4.37.1):** Shipped 51 pure Lean 4 theorems across 7 pillars (`Functionalities`, `Speed`, `Performance`, `Resilience`, `Stability`, `Security`, `Efficiency`; zero `sorry`, zero custom axioms), 18 Go-to-Lean runtime conformance tests, and required `lean4 formal proofs` check on `main` (34 required checks total).
+- **Zero core coverage exemptions:** Eliminated all 6 remaining core package exemptions (`96.55%` total coverage, `>= 95%` enforced floor across every core package).
+
+## v0.0.21: 26 December 2026
+
+- **Production licensing (D1):** Embedded production `ROUSSEAU_LICENSE_PUBKEYS` Ed25519 verification key into signed release binaries.
+- **Governance closeout:** Recorded decisions `D5`–`D7` with 0 open decisions and backfilled verified `v0.0.19` release notes.
+
+## v0.0.20: 25 December 2026
+
+- **10/10 engineering & repository standard closure:** Wired `agent.budget.per_sender_usd_per_day`, persistent SQLite/Postgres `cron_leases`, MCP 2026-07-28 Streamable HTTP + OAuth 2.1 PKCE, `DecideWithRecorder` Brier/ECE calibration, `test/redteam/` + `eval.yml`, full-graph `TestSoak`, per-push `bench-smoke`, 25.2 MB `:lite` static binary (`< 40 MB` budget), CLI `--json` flags, and `.deb`/`.rpm` install verification in `release.yml`.
 
 ## Detail
 
-For the full commit-by-commit history, see the git log at https://github.com/sebastienrousseau/rousseau-agent.
-
-Every commit uses [Conventional Commits](https://www.conventionalcommits.org/). The changelog page will land structured entries once the first tagged release is cut; until then, `git log --oneline` is the authoritative reference.
+For the complete release history (`v0.0.1` through `v0.0.24`), see [`CHANGELOG.md`](https://github.com/sebastienrousseau/rousseau-agent/blob/main/CHANGELOG.md) and [GitHub Releases](https://github.com/sebastienrousseau/rousseau-agent/releases).
 
 ## Compatibility policy
 
-- **Config file format** is versioned by field additions, not schema breaks. New keys are safe to ignore; renames and removals will land behind a deprecation warning in the release preceding removal.
-- **`agent.Provider`, `agent.Message`, `agent.Session`** are stable exports intended for third-party embedders. Breaking changes will land at a major version bump.
-- **`internal/*` packages** are not stable API — they are internal to the project. Third-party consumers should not import them (Go's `internal` visibility enforces this).
+- **Config file format** is versioned by field additions, not schema breaks. New keys are safe to ignore; renames and removals land behind a deprecation warning in the release preceding removal.
+- **Public `pkg/` API** is checked against the previous signed tag on every pull request (`api-break`).
+- **`internal/*` packages** are internal to the project (enforced by Go's `internal` visibility).
 
 ## Where to file feedback
 
-- Bugs and feature requests: GitHub issues.
-- Security: [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) (see [/security/](/security/)).
+- Bugs and feature requests: [GitHub Issues](https://github.com/sebastienrousseau/rousseau-agent/issues).
+- Security: [GitHub Private Vulnerability Reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) (see [/security/](/security/)).

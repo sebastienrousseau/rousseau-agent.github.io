@@ -10,9 +10,9 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
-date: "July 13, 2026"
-description: "The self-hosted, container-native Go AI agent daemon. 9 chat transports, 6 LLM providers, Lean 4 formal proofs, 96.5% coverage, SLSA-3 provenance, cosign, MCP & A2A. Zero telemetry."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
+date: "2026-12-26"
+description: "Single-binary self-hosted Go AI agent daemon (v0.0.24): 9 transports, 6 providers, 51 Lean 4 proofs, 96.55% coverage, OpenSSF Passing, Scorecard 8.8."
 download: ""
 format-detection: "telephone=no"
 hreflang: "en"
@@ -93,7 +93,7 @@ twitter_description: "Self-hosted Go AI agent daemon: 9 chat transports, 6 LLM p
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
-twitter_title: "rousseau-agent — self-hosted coding agent"
+twitter_title: "rousseau-agent: self-hosted coding agent"
 twitter_url: "https://rousseau-agent.com"
 
 # Humans.txt
@@ -101,176 +101,249 @@ author_website: "https://rousseau-agent.com"
 author_twitter: "@rousseauagent"
 author_location: "London, UK"
 thanks: "Thanks to every operator running their own coding agent."
-site_last_updated: "2026-07-13"
+site_last_updated: "2026-12-26"
 site_standards: "HTML5, CSS3, RSS, Atom, JSON, XML, YAML, Markdown, TOML"
 site_components: "SSG, rousseau-agent documentation"
 site_software: "SSG, Rust"
 
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
-brand_mark: "r"
-brand_strong: "rousseau"
-brand_rest: "-agent · docs"
-title_suffix: " · rousseau-agent docs"
-theme_color: "#1a3a8a"
-fonts_css: "/fonts/fonts.css"
-img_origin: "https://cloudcdn.pro"
-media_origin: ""
-favicon_ico: "https://cloudcdn.pro/rousseau/v1/favicon.ico"
-favicon_svg: "https://cloudcdn.pro/rousseau/v1/logo.svg"
-apple_touch_icon: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+site_path: "/"
+site_url: "https://rousseau-agent.com/"
+brand_name: "rousseau-agent"
+docs_repo_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io"
 og_image: "https://cloudcdn.pro/rousseau/v1/og/card.png"
 og_image_width: "1200"
 og_image_height: "630"
-og_image_alt: "rousseau-agent: the self-hosted, container-native coding agent"
-org_name: "rousseau-agent"
-org_url: "https://rousseau-agent.com/"
-search_index: "/search.json"
-qa_index: "/qa.json"
-sw_url: "/sw.js"
-jsonld_kind: ""
-top_1_label: "GitHub"
-top_1_url: "https://github.com/sebastienrousseau/rousseau-agent"
-ver_current: "latest"
-sidebar: "<details> <summary>Getting started</summary> <ul><li><a href=\"/\">Overview</a></li><li><a href=\"/quickstart/\"><strong>Quickstart</strong></a></li><li><a href=\"/getting-started/\">Introduction</a></li><li><a href=\"/getting-started/installation/\">Installation</a></li><li><a href=\"/getting-started/learning-path/\">Learning path</a></li><li><a href=\"/getting-started/platform-support/\">Platform support</a></li><li><a href=\"/getting-started/first-transport/\">First transport</a></li><li><a href=\"/getting-started/updating/\">Updating</a></li><li><a href=\"/concepts/\">Concepts</a></li></ul> </details> <details> <summary>Tutorials</summary> <ul><li><a href=\"/tutorials/\">All tutorials</a></li><li><a href=\"/tutorials/build-a-code-review-bot/\">Code review bot</a></li><li><a href=\"/tutorials/nightly-changelog/\">Nightly changelog</a></li><li><a href=\"/tutorials/deploy-to-a-vps/\">Deploy to a VPS</a></li><li><a href=\"/tutorials/expose-tools-via-mcp/\">Expose tools via MCP</a></li><li><a href=\"/tutorials/harden-approver-policy/\">Harden approver policy</a></li></ul> </details> <details> <summary>Guides</summary> <ul><li><a href=\"/guides/\">All guides</a></li><li><a href=\"/guides/scheduled-tasks/\">Scheduled tasks</a></li><li><a href=\"/guides/self-hosted-vllm/\">Self-hosted vLLM</a></li><li><a href=\"/guides/kubernetes-deployment/\">Kubernetes deployment</a></li><li><a href=\"/guides/audit-approval-policies/\">Audit approval policies</a></li><li><a href=\"/guides/observability/\">Observability</a></li><li><a href=\"/guides/read-only-mode/\">Read-only mode</a></li><li><a href=\"/guides/multi-provider/\">Multi-provider</a></li><li><a href=\"/guides/rate-limits/\">Rate limits</a></li><li><a href=\"/guides/file-management/\">File management</a></li><li><a href=\"/guides/managing-workspaces/\">Managing workspaces</a></li><li><a href=\"/guides/prompt-injection/\">Prompt injection</a></li><li><a href=\"/guides/telemetry/\">Telemetry (there is none)</a></li><li><a href=\"/guides/rate-model-swap/\">Hot-swap models</a></li><li><a href=\"/guides/session-management/\">Session management</a></li><li><a href=\"/guides/context-management/\">Context management</a></li><li><a href=\"/guides/production-deployment/\">Production deployment</a></li><li><a href=\"/guides/enterprise-onboarding/\">Enterprise onboarding</a></li></ul> </details> <details> <summary>Providers</summary> <ul><li><a href=\"/providers/\">Overview</a></li><li><a href=\"/providers/claudecli/\">claudecli (default)</a></li><li><a href=\"/providers/anthropic/\">Anthropic API</a></li><li><a href=\"/providers/bedrock/\">AWS Bedrock</a></li><li><a href=\"/providers/vertex/\">Google Vertex AI</a></li><li><a href=\"/providers/openai-compatible/\">OpenAI-compatible</a></li></ul> </details> <details> <summary>Transports</summary> <ul><li><a href=\"/transports/\">Overview</a></li><li><a href=\"/transports/whatsapp/\">WhatsApp</a></li><li><a href=\"/transports/signal/\">Signal</a></li><li><a href=\"/transports/telegram/\">Telegram</a></li><li><a href=\"/transports/matrix/\">Matrix</a></li><li><a href=\"/transports/slack/\">Slack</a></li><li><a href=\"/transports/discord/\">Discord</a></li><li><a href=\"/transports/imessage/\">iMessage</a></li><li><a href=\"/transports/email/\">Email</a></li><li><a href=\"/transports/sms/\">SMS</a></li></ul> </details> <details> <summary>User guide</summary> <ul><li><a href=\"/user-guide/cli/\">CLI</a></li><li><a href=\"/user-guide/tui/\">TUI</a></li><li><a href=\"/user-guide/tools/\">Tools</a></li><li><a href=\"/user-guide/approval-policies/\">Approval policies</a></li><li><a href=\"/user-guide/voice-mode/\">Voice mode</a></li><li><a href=\"/user-guide/compression-recall/\">Compression &amp; recall</a></li></ul> </details> <details> <summary>Reference</summary> <ul><li><a href=\"/configuration/\">Configuration</a></li><li><a href=\"/reference/config-schema/\">Config schema</a></li><li><a href=\"/reference/config/provider/\">Config: provider</a></li><li><a href=\"/reference/config/agent/\">Config: agent</a></li><li><a href=\"/reference/config/state/\">Config: state</a></li><li><a href=\"/reference/config/log/\">Config: log</a></li><li><a href=\"/reference/config/transports/\">Config: transports</a></li><li><a href=\"/reference/environment-variables/\">Environment variables</a></li><li><a href=\"/reference/cli-commands/\">CLI commands (index)</a></li><li><a href=\"/reference/commands/chat/\">rousseau chat</a></li><li><a href=\"/reference/commands/whatsapp/\">rousseau whatsapp</a></li><li><a href=\"/reference/commands/signal/\">rousseau signal</a></li><li><a href=\"/reference/commands/telegram/\">rousseau telegram</a></li><li><a href=\"/reference/commands/matrix/\">rousseau matrix</a></li><li><a href=\"/reference/commands/slack/\">rousseau slack</a></li><li><a href=\"/reference/commands/discord/\">rousseau discord</a></li><li><a href=\"/reference/commands/email/\">rousseau email</a></li><li><a href=\"/reference/commands/imessage/\">rousseau imessage</a></li><li><a href=\"/reference/commands/sms/\">rousseau sms</a></li><li><a href=\"/reference/commands/mcp/\">rousseau mcp</a></li><li><a href=\"/reference/commands/cron/\">rousseau cron</a></li><li><a href=\"/reference/exit-codes/\">Exit codes</a></li><li><a href=\"/reference/logs/\">Log messages</a></li><li><a href=\"/reference/session-store/\">Session store</a></li><li><a href=\"/reference/tool-schemas/\">Tool schemas</a></li><li><a href=\"/agent-loop/\">Agent loop &amp; library</a></li><li><a href=\"/skills/\">Skills</a></li><li><a href=\"/cron/\">Cron scheduler</a></li></ul> </details> <details> <summary>MCP</summary> <ul><li><a href=\"/mcp/\">MCP server</a></li><li><a href=\"/mcp/compatibility/\">Client compatibility</a></li><li><a href=\"/mcp/exposed-tools/\">Exposed tools</a></li><li><a href=\"/mcp/exposed-resources/\">Exposed resources</a></li></ul> </details> <details> <summary>Recipes</summary> <ul><li><a href=\"/recipes/\">All recipes</a></li><li><a href=\"/recipes/oncall-slack-triage/\">Oncall Slack triage</a></li><li><a href=\"/recipes/nightly-git-summary/\">Nightly git summary</a></li><li><a href=\"/recipes/email-triage/\">Email triage</a></li><li><a href=\"/recipes/code-review-bot/\">Code-review bot</a></li><li><a href=\"/recipes/security-audit-cron/\">Security audit cron</a></li><li><a href=\"/recipes/whatsapp-pair-programming/\">WhatsApp pair programming</a></li><li><a href=\"/recipes/matrix-room-monitor/\">Matrix room monitor</a></li><li><a href=\"/recipes/discord-community-bot/\">Discord community bot</a></li><li><a href=\"/recipes/mcp-desktop-integration/\">MCP + Claude Desktop</a></li><li><a href=\"/recipes/bedrock-multi-account/\">Bedrock multi-account</a></li><li><a href=\"/recipes/airgapped-deployment/\">Air-gapped deployment</a></li></ul> </details> <details> <summary>Best practices</summary> <ul><li><a href=\"/best-practices/\">Overview</a></li><li><a href=\"/best-practices/secret-management/\">Secret management</a></li><li><a href=\"/best-practices/network-egress/\">Network egress</a></li><li><a href=\"/best-practices/session-hygiene/\">Session hygiene</a></li><li><a href=\"/best-practices/approval-rules/\">Approval rules</a></li><li><a href=\"/best-practices/multi-tenant/\">Multi-tenant</a></li><li><a href=\"/best-practices/disaster-recovery/\">Disaster recovery</a></li><li><a href=\"/best-practices/cost-control/\">Cost control</a></li></ul> </details> <details> <summary>FAQ</summary> <ul><li><a href=\"/faq/general/\">General</a></li><li><a href=\"/faq/security/\">Security</a></li><li><a href=\"/faq/providers/\">Providers</a></li><li><a href=\"/faq/transports/\">Transports</a></li></ul> </details> <details> <summary>Migrations</summary> <ul><li><a href=\"/migrations/overview/\">Overview</a></li><li><a href=\"/migrations/0.4-to-0.5/\">0.4 → 0.5</a></li><li><a href=\"/migrations/0.5-to-0.6/\">0.5 → 0.6</a></li><li><a href=\"/migrations/container-migration/\">Bare-metal → container</a></li><li><a href=\"/migrations/provider-migration/\">Switching providers</a></li></ul> </details> <details> <summary>Community</summary> <ul><li><a href=\"/community/\">Overview</a></li><li><a href=\"/community/showcase/\">Showcase</a></li><li><a href=\"/community/contributing/\">Contributing</a></li><li><a href=\"/community/code-of-conduct/\">Code of conduct</a></li></ul> </details> <details> <summary>Operations</summary> <ul><li><a href=\"/deployment/\">Deployment</a></li><li><a href=\"/security/\">Security</a></li><li><a href=\"/troubleshooting/\">Troubleshooting</a></li></ul> </details> <details> <summary>Developer guide</summary> <ul><li><a href=\"/developer-guide/\">Overview</a></li><li><a href=\"/developer-guide/architecture/\">Architecture</a></li><li><a href=\"/developer-guide/add-a-transport/\">Add a transport</a></li><li><a href=\"/developer-guide/add-a-provider/\">Add a provider</a></li><li><a href=\"/developer-guide/add-a-tool/\">Add a tool</a></li><li><a href=\"/developer-guide/testing/\">Testing</a></li><li><a href=\"/developer-guide/contributing/\">Contributing</a></li></ul> </details> <details> <summary>Use cases</summary> <ul><li><a href=\"/use-cases/\">Overview</a></li><li><a href=\"/use-cases/oncall-buddy/\">Oncall buddy</a></li><li><a href=\"/use-cases/mobile-review/\">Mobile review</a></li><li><a href=\"/use-cases/regulated-industry/\">Regulated industry</a></li></ul> </details> <details> <summary>Experimental</summary> <ul><li><a href=\"/experimental/\">All experimental</a></li></ul> </details> <details> <summary>Meta</summary> <ul><li><a href=\"/changelog/\">Changelog</a></li><li><a href=\"/contact/\">Contact &amp; support</a></li><li><a href=\"/privacy/\">Privacy</a></li></ul> </details>"
-home_url: "/"
+favicon_url: "https://cloudcdn.pro/rousseau/v1/logo.svg"
+touch_icon_url: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+form_origin: "https://rousseau-agent.com"
+app_id: "rousseau-agent"
+app_name: "rousseau-agent"
+app_alternate_name: "rousseau"
+app_description: "Single-binary, self-hosted Go AI agent daemon for regulated environments with fail-closed sandboxing, OPA policy, HMAC-chained audit logging, 51 Lean 4 formal proofs, and compliance evidence packs."
+app_os: "Linux, macOS, Windows"
+app_language: "Go"
+app_license: "[\"https://opensource.org/licenses/Apache-2.0\",\"https://opensource.org/licenses/MIT\"]"
+app_price_currency: "USD"
+repo_url: "https://github.com/sebastienrousseau/rousseau-agent"
+repo_label: "GitHub"
+package_url: "https://github.com/sebastienrousseau/rousseau-agent/releases/tag/v0.0.24"
+package_label: "Releases (v0.0.24)"
+api_url: "https://pkg.go.dev/github.com/sebastienrousseau/rousseau-agent"
+author_name: "Sebastien Rousseau"
+author_url: "https://sebastienrousseau.com"
+author_same_as: "https://github.com/sebastienrousseau"
+copyright_year: "2026"
+copyright_url: "https://sebastienrousseau.com"
+copyright_holder: "Sebastien Rousseau"
+licence_note: "Dual-licensed under Apache-2.0 OR MIT. OpenSSF Best Practices Passing (18737)."
+footer_tagline: "Single-binary, self-hosted Go AI agent daemon for regulated environments. Apache-2.0 OR MIT open core, zero telemetry, 51 Lean 4 proofs."
+nav_install_label: "Install v0.0.24"
+nav_install_href: "#download"
+nav_repo_label: "rousseau-agent source code on GitHub"
+nav_extra_label: "Security"
+nav_extra_url: "/security/"
+slug_features: "concepts/"
+slug_getting_started: "getting-started/"
+slug_documentation: "configuration/"
+slug_migration: "deployment/"
+slug_contribute: "developer-guide/"
+slug_faqs: "faq/general/"
+slug_changelog: "changelog/"
+slug_about: "use-cases/"
+slug_contact: "contact/"
+slug_security: "security/"
+slug_privacy: "privacy/"
+slug_accessibility: "privacy/"
+slug_made_with: "changelog/"
+licence_href: "security/"
+migration_label: "Deployment"
+docs_nav: "true"
+date_label: "26 December 2026"
+label_features: "Concepts"
+label_docs: "Docs"
+label_community: "Develop"
+label_faq: "FAQ"
+label_verifying: "Security & Verification"
+label_command_reference: "Configuration"
+label_api_reference: "Go API Reference"
+label_colophon: "Changelog"
+label_accessibility: "Privacy & Terms"
+locale_path: "/"
 lang_code: "EN"
-lang_links: "<li><a href=\"/\" hreflang=\"en-GB\" lang=\"en-GB\" aria-current=\"true\">English (GB)</a></li><li><a href=\"/fr/\" hreflang=\"fr\" lang=\"fr\">Français</a></li><li><a href=\"/de/\" hreflang=\"de\" lang=\"de\">Deutsch</a></li><li><a href=\"/es/\" hreflang=\"es\" lang=\"es\">Español</a></li><li><a href=\"/ja/\" hreflang=\"ja\" lang=\"ja\">日本語</a></li><li><a href=\"/pt-BR/\" hreflang=\"pt-BR\" lang=\"pt-BR\">Português (BR)</a></li><li><a href=\"/zh-Hans/\" hreflang=\"zh-Hans\" lang=\"zh-Hans\">中文 (简体)</a></li>"
-top_2_label: "Changelog"
-top_2_url: "/changelog/"
-ver_links: "<li><a href=\"/\" aria-current=\"true\">latest (main)</a></li><li><a href=\"/v0.6/\">v0.6</a></li><li><a href=\"https://github.com/sebastienrousseau/rousseau-agent/releases\">All releases</a></li>"
-foot_1_label: "Help"
-foot_1_url: "/troubleshooting/"
-foot_2_label: "Ask the docs"
-foot_2_url: "/?open=ask"
-foot_3_label: "Contact"
-foot_3_url: "/contact/"
-footer_note: "Small pages · single-origin fonts · no telemetry · <a href=\"/reference/carbon/\">carbon posture</a>"
-t_skip: "Skip to content"
-t_menu: "Sections"
-t_search: "Search docs"
-t_links: "Project links"
-t_version: "Docs version"
-t_language: "Language"
-t_mode: "Colour theme:"
-t_mode_system: "System"
-t_mode_light: "Light"
-t_mode_dark: "Dark"
-t_sections: "Documentation sections"
-t_breadcrumb: "Breadcrumb"
-t_home: "Docs"
-t_toc: "On this page"
-t_pagination: "Page navigation"
-t_prev: "Previous"
-t_next: "Next"
-t_dialog: "Search and ask"
-t_tab_search: "Search docs"
-t_tab_ask: "Ask AI"
-t_close: "Close"
-t_search_query: "Search query"
-t_search_placeholder: "Search every page…"
-t_search_hint: "Type to search every page. Results are ranked offline, in your browser."
-t_no_match: "No matches. Try a different phrase."
-t_ask_label: "Ask a question about the documentation"
-t_ask_placeholder: "For example: how do I connect a chat app?"
-t_ask_button: "Ask"
-t_answer_direct: "Direct answer"
-t_answer_sources: "Answer sources"
-t_answer_sources_lead: "No exact answer. These pages are most likely to help:"
-t_answer_none: "No relevant pages found"
-t_answer_none_lead: "Try rephrasing the question."
-t_source: "Source"
-t_match: "match"
-t_copy: "Copy"
-t_copy_label: "Copy code"
-t_copied: "Copied"
-t_copied_status: "Code copied to clipboard"
-t_install: "Install the docs app"
-t_built_with: "Built with"
-hero_eyebrow: "rousseau-agent · v8b92c2b"
-hero_title: "rousseau-agent"
-cta_1_label: "Get started →"
-cta_1_url: "/getting-started/"
-cta_2_label: "View on GitHub"
-cta_2_url: "https://github.com/sebastienrousseau/rousseau-agent"
-badge_1: "9 chat transports"
-badge_2: "5 LLM providers"
-badge_3: "MCP server"
-badge_4: "SLSA-3 provenance"
-badge_5: "cosign · SBOM"
-badge_6: "Go 1.26+"
+lang_change: "Change language"
+label_langs: "Language"
+en_current: " aria-current=\"true\""
+fr_current: ""
+eyebrow: "Open source · Go 1.26 · Apache-2.0 OR MIT"
+headline: "Governed AI agents, inside your perimeter."
+lead: "A single-binary, self-hosted Go daemon connecting nine chat transports and six LLM providers with fail-closed sandboxing, OPA policy, 51 Lean 4 formal proofs, and 96.5% zero-exemption test coverage."
+hero_download_label: "Download v0.0.24"
+hero_download_href: "#download"
+repo_cta_label: "View on GitHub"
+install_caption: "Install the signed binary (Linux / macOS) or via mise"
+install_command: "curl -sSL https://raw.githubusercontent.com/sebastienrousseau/rousseau-agent/main/scripts/install.sh | bash"
+install_more_label: "mise, Homebrew, AUR, Nix, .deb, .rpm, Podman Quadlet and Helm"
+install_more_href: "getting-started/"
+announce_label: "v0.0.24: 51 Lean 4 proofs, 96.5% coverage, OpenSSF Passing badge (18737) & Scorecard 8.8/10"
+announce_href: "changelog/"
+release_version: "v0.0.24"
+release_date: "2026-12-26"
+release_date_label: "26 December 2026"
+licence_name: "Apache-2.0 OR MIT"
+hero_badge_3_key: "Formal proofs"
+hero_badge_3_value: "51 Lean 4 theorems"
+hero_badge_4_key: "Coverage & Scorecard"
+hero_badge_4_value: "96.55% · 8.8/10"
+shot_project: "rousseau-agent"
+shot_project_2: "opa-policy"
+shot_project_3: "evidence-pack"
+shot_stat_1: "51 Lean 4 proofs"
+shot_stat_2: "96.55% coverage"
+shot_stat_3: "Scorecard 8.8/10"
+shot_log_1: "Sandbox verified: nsjail 3.4 + gVisor runsc fail-closed"
+shot_log_2: "Audit chain valid: HMAC-SHA256 schema-v2 ledger"
+shot_log_3: "OpenSSF Best Practices Passing badge 18737 active"
+shot_log_4: "SLSA Level 3 provenance + Cosign signature verified"
+shot_term: "status: ok · 4/4 security checks · 0 high CVEs"
+shot_alt: "rousseau-agent daemon overview showing 51 Lean 4 formal proofs, 96.55% test coverage, OpenSSF Scorecard 8.8/10, and a green security doctor check in the terminal."
+shot_caption: "Single static Go binary with fail-closed sandboxing, OPA policy, HMAC audit chain, and offline verification."
+jobs_title: "From chat message to audited action"
+jobs_lead: "Three stages, all inside your own hardware, with zero telemetry and zero SaaS control plane."
+job_1_verb: "Configure"
+job_1_title: "Nine transports, six providers, one YAML file"
+job_1_text: "Bridge WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email and SMS to Anthropic, Bedrock, Vertex AI, OpenAI-compatible, Ollama or claudecli with daily per-sender budgets and MCP 2026-07-28."
+job_1_code: "rousseau setup --provider anthropic --transport slack"
+job_1_href: "configuration/"
+job_1_link: "Explore configuration"
+example_file: "~/.config/rousseau/config.yaml"
+example_code: "provider:\n  kind: anthropic\n  model: claude-sonnet-4-6\nagent:\n  permission_mode: dontAsk\n  sandbox: nsjail\n  budget:\n    per_sender_usd_per_day: 25.00\n  opa:\n    policy_dir: /etc/rousseau/policies"
+job_2_verb: "Verify"
+job_2_title: "Fail-closed security proven in code and Lean 4"
+job_2_text: "51 pure Lean 4.37.1 theorems across seven pillars (Functionalities, Speed, Performance, Resilience, Stability, Security, Efficiency) plus 18 runtime conformance tests and real nsjail + gVisor CI smoke tests."
+job_2_code: "rousseau doctor --security --json"
+job_2_href: "security/"
+job_2_link: "Read the security & Lean 4 posture"
+demo_command: "rousseau doctor --security --json"
+demo_output: "Checking rousseau-agent v0.0.24\n  ok  sandbox.backend    nsjail + gVisor verified\n  ok  policy.opa         fail-closed toolgate active\n  ok  audit.hmac_chain   schema-v2 hash chain intact\n  ok  quadlet.hardening  ReadOnly=true, DropCap=all\n\nstatus: ok (4/4 checks passed). Exit code 0."
+demo_caption: "Built-in security doctor validates sandbox, OPA policy, HMAC audit chain, and Quadlet hardening offline."
+job_3_verb: "Ship"
+job_3_title: "Signed, attested, reproducible releases"
+job_3_text: "Every release publishes multi-arch static binaries, 25.2 MB lite builds, .deb/.rpm packages, multi-arch containers, CycloneDX/SPDX SBOMs, Cosign keyless signatures, and SLSA Level 3 provenance."
+job_3_code: "mise use -g github:sebastienrousseau/rousseau-agent@0.0.24"
+job_3_href: "deployment/"
+job_3_link: "Deployment & verification guide"
+editions_title: "One static binary, three deployment profiles"
+editions_lead: "Every build comes from the same open-source repository with zero phone-home checks. Pick the footprint and governance tier your environment needs."
+edition_1_name: "OSS Core"
+edition_1_for: "Apache-2.0 OR MIT · Free forever"
+edition_1_text: "Full static Go binary with all 9 chat transports, 6 LLM providers, MCP 2026-07-28, A2A v1.0.1, OPA policy, nsjail/gVisor sandboxing, HMAC audit log, and 51 Lean 4 proofs."
+edition_1_cta: "Get started"
+edition_1_href: "getting-started/"
+edition_2_name: "Lite Binary"
+edition_2_for: "25.2 MB static · ~28 MB distroless"
+edition_2_text: "Compiled with eight optional build tags for edge devices, RISC-V, ARMv6/v7, and strict air-gapped containers under an enforced 40 MB CI size budget."
+edition_2_cta: "Deploy lite image"
+edition_2_href: "deployment/"
+edition_3_name: "Enterprise Edition"
+edition_3_for: "Offline Ed25519 licence · Same binary"
+edition_3_text: "Unlocks OIDC/SAML SSO, SIEM audit egress (Splunk, Datadog, OTLP), and RBAC/multi-party approvals via an offline-verified key with zero network licence calls."
+edition_3_cta: "Enterprise onboarding"
+edition_3_href: "guides/"
+compare_caption: "Deployment profiles compared"
+compare_1_label: "9 transports, 6 LLM providers, MCP & A2A"
+compare_1_a: "Included"
+compare_1_b: "Configurable tags"
+compare_1_c: "Included"
+compare_2_label: "Fail-closed sandbox, OPA & HMAC audit log"
+compare_2_a: "Included"
+compare_2_b: "Included"
+compare_2_c: "Included"
+compare_3_label: "51 Lean 4 proofs, SLSA L3 & Cosign"
+compare_3_a: "Included"
+compare_3_b: "Included"
+compare_3_c: "Included"
+compare_4_label: "SSO/SAML, SIEM audit egress & RBAC"
+compare_4_a: "Optional licence"
+compare_4_b: "Optional licence"
+compare_4_c: "Included (offline key)"
+compare_5_label: "Telemetry / phone-home"
+compare_5_a: "None (0)"
+compare_5_b: "None (0)"
+compare_5_c: "None (0)"
+platforms_title: "Download rousseau-agent v0.0.24"
+platforms_lead: "Zero-dependency static binaries (CGO_ENABLED=0 with embedded SQLite) plus multi-arch OCI containers, .deb, .rpm, Homebrew, AUR, Nix, Helm 0.0.11, and mise."
+platform_1_name: "Linux (amd64, arm64, armv6/v7, riscv64)"
+platform_1_detail: "Static tarballs, .deb and .rpm packages, Podman Quadlet units, and distroless/full GHCR containers."
+platform_1_install: "rousseau-agent_0.0.24_linux_amd64.tar.gz"
+platform_2_name: "macOS (Apple Silicon & Intel)"
+platform_2_detail: "Signed darwin/arm64 and darwin/amd64 static binaries, Homebrew formula, or mise."
+platform_2_install: "rousseau-agent_0.0.24_darwin_arm64.tar.gz"
+platform_3_name: "Windows & Containers"
+platform_3_detail: "Windows amd64 binary, multi-arch ghcr.io/sebastienrousseau/rousseau-agent:v0.0.24, and Helm chart 0.0.11."
+platform_3_install: "rousseau-agent_0.0.24_linux_arm64.tar.gz"
+platforms_note: "Every archive ships with SHA-256 checksums, Cosign keyless signatures, CycloneDX SBOMs, and SLSA Level 3 provenance."
+release_1: "v0.0.24: OpenSSF Best Practices Passing badge (18737) lifting OpenSSF Scorecard to 8.8/10, plus Ubuntu 26.04 builder Ruby dev headers and em-dash-safe release notes."
+release_2: "v0.0.23: Replaced all unpinned Dockerfile npm/pnpm/claude-code installs with SHA-256-verified registry tarballs (0 Scorecard npmCommand warnings) and executed D6 builder cleanup."
+release_3: "v0.0.22: Added 51 pure Lean 4.37.1 formal theorems across 7 pillars (required check on main) and eliminated all 6 core coverage exemptions (96.55% coverage, >= 95% enforced floor)."
+docs_title: "Documentation by task"
+docs_lead: "Start in five minutes, configure every field, harden production deployments, or audit our security proofs."
+doc_1_kind: "Quickstart"
+doc_1_title: "Run in five minutes"
+doc_1_text: "Install the binary, run rousseau setup, and hold your first governed agent turn."
+doc_1_href: "quickstart/"
+doc_2_kind: "Reference"
+doc_2_title: "Configuration & CLI"
+doc_2_text: "Every YAML field, environment variable, subcommand, JSON output flag, and exit code."
+doc_2_href: "configuration/"
+doc_3_kind: "Operations"
+doc_3_title: "Deployment & sandboxing"
+doc_3_text: "Rootless Podman Quadlets, Kubernetes Helm chart 0.0.11, nsjail, and gVisor runsc."
+doc_3_href: "deployment/"
+doc_4_kind: "Security"
+doc_4_title: "Lean 4 proofs & verification"
+doc_4_text: "51 machine-checked theorems, Cosign & SLSA L3 verification, and private disclosure SLA."
+doc_4_href: "security/"
+community_title: "Built and verified in the open"
+community_lead: "Every commit is SSH-signed with DCO sign-off and gated by 34 required status checks on main."
+community_1_label: "Developer & contributing guide"
+community_1_href: "developer-guide/"
+community_2_label: "Security & vulnerability policy"
+community_2_href: "security/"
+community_3_label: "Contact & enterprise support"
+community_3_href: "contact/"
+contributors_title: "Assurance & governance"
+contributor_1: "Sebastien Rousseau (Maintainer)"
+contributor_2: "51 Lean 4.37.1 Formal Proofs"
+contributor_3: "96.55% Zero-Exemption Coverage"
+contributor_4: "OpenSSF Passing Badge (18737)"
+contributor_5: "OpenSSF Scorecard 8.8 / 10"
+contributor_6: "SLSA Level 3 & Cosign Signed"
+contributors_note: "Maintained in the open under Apache-2.0 OR MIT with SSH-signed commits, DCO sign-off, and 34 required CI gates."
+sponsors_title: "Regulated-ready, zero SaaS"
+sponsors_lead: "Designed for teams operating under strict compliance perimeters that cannot send code or conversations to hosted agent SaaS."
+sponsor_1: "EU AI Act & DORA"
+sponsor_2: "HIPAA & SOC 2"
+sponsor_3: "ISO 27001 Evidence"
+sponsor_4: "Air-Gapped Perimeter"
+sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
+sponsor_label: "Contact for enterprise support"
+sponsor_href: "contact/"
+closing_title: "Deploy inside your perimeter."
+closing_lead: "Apache-2.0 OR MIT open core. Single static Go binary. Formally verified with 51 Lean 4 theorems and zero telemetry."
 # End of theme chrome.
 ---
 
-<figure class="tui-demo tui-interactive" aria-label="Interactive rousseau chat demo: type help to see commands">
-<div class="tui-demo-titlebar"><span class="tui-demo-dot r"></span><span class="tui-demo-dot y"></span><span class="tui-demo-dot g"></span><span class="tui-demo-title">rousseau chat · interactive demo</span></div>
-<div class="tui-demo-body" id="tuiBody"><p class="tui-line dim">$ rousseau chat</p><p class="tui-line dim">session bc4a-42d1 · provider=claudecli · workspace=~/team-rousseau</p><p class="tui-line dim">type <kbd>help</kbd> or ask anything · <kbd>Ctrl</kbd>+<kbd>L</kbd> clears</p></div>
-<form class="tui-input-form" id="tuiForm" autocomplete="off" data-thinking="thinking…"><span class="tui-prompt" aria-hidden="true">you ›</span><label class="visually-hidden" for="tuiInput">Type a message to rousseau</label><input id="tuiInput" type="text" class="tui-input" placeholder="try: help, list transports, tell me about MCP" autocomplete="off" spellcheck="false"><button type="submit" class="tui-send">Send</button></form>
-<div class="tui-replies" hidden>
-<div data-reply data-match="^(help|\?)$" data-tool="→ tool_use help"><strong>rousseau ›</strong> Try: <code>list transports</code>, <code>list providers</code>, <code>what does rousseau do</code>, <code>tell me about MCP</code>, <code>show me the config</code>, <code>who are you</code>, or ask anything else.</div>
-<div data-reply data-match="list.*transport|transports"><strong>rousseau ›</strong> Nine transports: WhatsApp · Signal · Telegram · Matrix · Slack · Discord · iMessage · SMS · Email. Every one implements the same <code>transport.Transport</code> interface. See <a href="/transports/">Transports</a>.</div>
-<div data-reply data-match="list.*provider|providers|llm|model"><strong>rousseau ›</strong> Five provider families: claudecli (default, subprocess) · Anthropic API · AWS Bedrock · Google Vertex AI · OpenAI-compatible. See <a href="/providers/">Providers</a>.</div>
-<div data-reply data-match="mcp|model context" data-tool="→ tool_use read internal/mcp/server.go|← tool_result 2,411 bytes"><strong>rousseau ›</strong> MCP server: JSON-RPC 2.0 over stdio, spec revision 2024-11-05. Exposes tools and sessions. Any MCP-compatible client (Claude Desktop, Continue, Codeium) can drive rousseau. Start with <code>rousseau mcp</code>. See <a href="/mcp/">MCP</a>.</div>
-<div data-reply data-match="config|configuration|yaml" data-tool="→ tool_use read internal/config/config.go|← tool_result 76 mapstructure fields"><strong>rousseau ›</strong> Every field lives in <code>internal/config/config.go</code>. Config at <code>~/.config/rousseau/config.yaml</code>; precedence flag &gt; env &gt; file &gt; default. Full reference at <a href="/configuration/">Configuration</a>.</div>
-<div data-reply data-match="what.*rousseau|about rousseau|introduce|who.*you|hello|hi\b"><strong>rousseau ›</strong> I am rousseau-agent, a self-hosted, container-native coding agent. Go single binary. Nine chat transports. Five LLM providers. MCP-native. SLSA-3, cosign, SBOM. Zero telemetry. Ask me anything, or press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search the docs.</div>
-<div data-reply data-match="security|slsa|cosign|sbom|supply"><strong>rousseau ›</strong> SLSA Level 3 provenance, cosign-signed release checksums, CycloneDX SBOM, reproducible builds, rootless Podman with dropped capabilities, seccomp, non-root UID, no inbound HTTP surface. See <a href="/security/">Security</a>.</div>
-<div data-reply><strong>rousseau ›</strong> I do not have a canned answer for that. Try <code>help</code> for suggested prompts, or press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search the docs.</div>
+<section class="faq band" id="questions" aria-labelledby="questions-heading">
+<div class="container">
+<h2 id="questions-heading" class="faq-title">Questions</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Is rousseau-agent free and open source?</summary><div class="faq-answer"><p>Yes. The full daemon, all nine chat transports, six LLM providers, MCP 2026-07-28, A2A v1.0.1, OPA policy, nsjail/gVisor sandboxing, HMAC audit chain, and 51 Lean 4 formal proofs, is dual-licensed under <code>Apache-2.0 OR MIT</code>. Optional Enterprise features (OIDC/SAML SSO, SIEM audit egress, and RBAC/multi-party approvals) unlock inside the same static binary via an offline Ed25519 key with zero phone-home checks.</p></div></details>
+<details class="faq-item"><summary>What do the 51 Lean 4 formal proofs cover?</summary><div class="faq-answer"><p>The pure Lean 4.37.1 proof suite (<code>formal/</code>, zero <code>sorry</code>, zero custom axioms) machine-checks invariants across seven pillars, Functionalities, Speed, Performance, Resilience, Stability, Security, and Efficiency, backed by 18 Go runtime conformance tests and gated as a required check on <code>main</code>. See <a href="/security/">Security &amp; Formal Verification</a>.</p></div></details>
+<details class="faq-item"><summary>How do I verify a downloaded binary or container image?</summary><div class="faq-answer"><p>Every release publishes SHA-256 checksums, Cosign keyless signatures, CycloneDX/SPDX SBOMs, and SLSA Level 3 provenance. The <a href="/security/">security guide</a> lists the exact <code>cosign verify-blob</code> and <code>sha256sum -c</code> commands, and <code>scripts/install.sh</code> verifies both automatically.</p></div></details>
+<details class="faq-item"><summary>Does rousseau-agent send any telemetry or require a cloud account?</summary><div class="faq-answer"><p>Never. There is no SaaS control plane, no analytics endpoint, and no licence server. The only outbound traffic is to the LLM provider and chat transports you explicitly enable, or none at all when pointed at local Ollama or vLLM.</p></div></details>
+<details class="faq-item"><summary>How does rousseau-agent compare to hosted agent SaaS and Python/Node agent frameworks?</summary><div class="faq-answer"><p>rousseau-agent compiles to a single static Go binary (25.2 MB lite / 80 MB full, zero libc or runtime dependencies) with measured 1.0 fsyncs/turn (47 KB WAL), 1.0 recalls/turn, 100.0% red-team escalation with 0.0% false positives, 53.3% semantic-routing cost savings, 51 Lean 4.37.1 formal proofs, 96.55% zero-exemption coverage, OpenSSF Passing badge (18737), and Scorecard 8.8/10. Everything runs inside your perimeter with zero SaaS dependency.</p></div></details>
+<details class="faq-item"><summary>Which compliance frameworks does rousseau evidence support?</summary><div class="faq-answer"><p>Running <code>rousseau evidence</code> packages HMAC-chained audit logs, OPA policy decisions, calibrated decision records (Brier/ECE), and deployment hardening checks into offline auditor bundles mapped to EU AI Act, DORA, HIPAA, SOC 2, and ISO 27001.</p></div></details>
 </div>
-</figure>
-
-<section class="landing-features" aria-labelledby="features-heading">
-<h2 class="visually-hidden" id="features-heading">Features</h2>
-<article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="✓"></span><h3>Formally verified &amp; enterprise-hardened</h3><p>51 machine-checked Lean 4.37.1 proofs across 7 pillars, 96.5% zero-exemption test coverage, SLSA Level 3 provenance, cosign-signed checksums, CycloneDX SBOM, and rootless Podman with dropped capabilities.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◐"></span><h3>Multi-modal reach</h3><p>Nine chat transports behind one daemon — WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email, SMS. No public HTTP surface required.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="⚙"></span><h3>Model-agnostic</h3><p>Six LLM provider families behind one <code>agent.Provider</code> interface — claudecli, Anthropic, AWS Bedrock, Google Vertex AI, OpenAI-compatible, and Ollama.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◇"></span><h3>MCP-native</h3><p>Ships a Model Context Protocol server over stdio. Any MCP-compatible client — Claude Desktop, Continue, Codeium — can drive rousseau's tools and sessions.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◎"></span><h3>Zero telemetry</h3><p>No SaaS control plane, no license server, no analytics endpoint, no unique identifiers. The only outbound traffic is the LLM call and the transport you enabled.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="▤"></span><h3>Single static binary</h3><p>Go 1.26+, <code>CGO_ENABLED=0</code>, embeds <code>modernc.org/sqlite</code>. No libc, no interpreter runtime. Runs identically on macOS, Linux, and Windows.</p></article></section>
-
-## Get running in five minutes
-
-<div class="tabs" data-tabs="landing-install">
-  <div class="tab-list" data-label="Install method">
-    <button type="button" data-selected>go install</button>
-    <button type="button">Signed release</button>
-    <button type="button">Container</button>
-  </div>
-  <div class="tab-panel">
-
-```sh
-go install github.com/sebastienrousseau/rousseau-agent/cmd/rousseau@latest
-rousseau chat
-```
-
-That's the whole install. `go install` fetches the module, builds the static binary against your Go 1.26+ toolchain, and drops it in `$GOBIN`. `rousseau chat` launches the Bubble Tea TUI with your configured provider.
-
-  </div>
-  <div class="tab-panel">
-
-Every release ships a cosign signature and a CycloneDX SBOM:
-
-```sh
-cosign verify-blob \
-  --certificate-identity-regexp 'sebastienrousseau/rousseau-agent' \
-  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  --signature rousseau_checksums.txt.sig \
-  rousseau_checksums.txt
-
-sha256sum -c rousseau_checksums.txt
-tar -xzf rousseau_*.tar.gz && sudo install -m 0755 rousseau /usr/local/bin/
-```
-
-  </div>
-  <div class="tab-panel">
-
-```sh
-podman build -t rousseau-agent:local -f docker/Dockerfile .
-mkdir -p ~/.config/containers/systemd
-cp docker/rousseau-agent.container ~/.config/containers/systemd/
-systemctl --user daemon-reload && systemctl --user start rousseau-agent.service
-```
-
-Rootless Podman + systemd Quadlet. Read-only rootfs, dropped capabilities, seccomp filter, non-root UID.
-
-  </div>
 </div>
-
-<nav class="landing-cta-row" aria-label="Primary calls to action"><a class="btn btn-primary btn-large" href="/quickstart/">Read the Quickstart →</a><a class="btn btn-outline btn-large" href="/getting-started/">Full getting-started guide</a><a class="btn btn-outline btn-large" href="https://github.com/sebastienrousseau/rousseau-agent">GitHub</a></nav>
-
-## Where to next
-
-<section class="landing-links"><a href="/quickstart/" class="landing-link-card"><h3>Quickstart</h3><p>Install, configure a provider, hold your first conversation, wire a transport, and verify the release supply chain in about five minutes.</p></a><a href="/concepts/" class="landing-link-card"><h3>Concepts</h3><p>Agent loop, session store, tool registry, approval policies, MCP server, cron scheduler, skills loader — how the daemon actually works.</p></a><a href="/configuration/" class="landing-link-card"><h3>Configuration</h3><p>Every field in <code>internal/config/config.go</code>, one page. Providers, transports, agent loop, compression, approver, state store.</p></a><a href="/deployment/" class="landing-link-card"><h3>Deployment</h3><p>Rootless Podman with Quadlet, systemd unit reference, Kubernetes note, secrets from Vault or cloud secret managers.</p></a><a href="/security/" class="landing-link-card"><h3>Security</h3><p>Supply-chain posture, trust model, cosign verify recipe, seccomp policy, network egress allowlist, disclosure SLA.</p></a><a href="/tutorials/" class="landing-link-card"><h3>Tutorials</h3><p>End-to-end walkthroughs — code review bot on Slack, nightly changelog on WhatsApp, MCP + Claude Desktop, hardened approver policy.</p></a></section>
+</section>

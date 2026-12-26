@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -107,119 +107,135 @@ site_components: "SSG, rousseau-agent documentation"
 site_software: "SSG, Rust"
 
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
-brand_mark: "r"
-brand_strong: "rousseau"
-brand_rest: "-agent · docs"
-title_suffix: " · rousseau-agent docs"
-theme_color: "#1a3a8a"
-fonts_css: "/fonts/fonts.css"
-img_origin: "https://cloudcdn.pro"
-media_origin: ""
-favicon_ico: "https://cloudcdn.pro/rousseau/v1/favicon.ico"
-favicon_svg: "https://cloudcdn.pro/rousseau/v1/logo.svg"
-apple_touch_icon: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+eyebrow: "Developer Guide"
+headline: "Arquitetura"
+lead: "Layered architecture and module boundaries."
+crumb_label: "Arquitetura"
+edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/pt-BR/developer-guide/architecture.md"
+issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20pt-BR/developer-guide/architecture.md"
+site_path: "/"
+site_url: "https://rousseau-agent.com/"
+brand_name: "rousseau-agent"
+docs_repo_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io"
 og_image: "https://cloudcdn.pro/rousseau/v1/og/card.png"
 og_image_width: "1200"
 og_image_height: "630"
-og_image_alt: "rousseau-agent: the self-hosted, container-native coding agent"
-org_name: "rousseau-agent"
-org_url: "https://rousseau-agent.com/"
-search_index: "/search.json"
-qa_index: "/qa.json"
-sw_url: "/sw.js"
-jsonld_kind: ""
-top_1_label: "GitHub"
-top_1_url: "https://github.com/sebastienrousseau/rousseau-agent"
-ver_current: "latest"
-sidebar: "<details> <summary>Getting started</summary> <ul><li><a href=\"/\">Overview</a></li><li><a href=\"/quickstart/\"><strong>Quickstart</strong></a></li><li><a href=\"/getting-started/\">Introduction</a></li><li><a href=\"/getting-started/installation/\">Installation</a></li><li><a href=\"/getting-started/learning-path/\">Learning path</a></li><li><a href=\"/getting-started/platform-support/\">Platform support</a></li><li><a href=\"/getting-started/first-transport/\">First transport</a></li><li><a href=\"/getting-started/updating/\">Updating</a></li><li><a href=\"/concepts/\">Concepts</a></li></ul> </details> <details> <summary>Tutorials</summary> <ul><li><a href=\"/tutorials/\">All tutorials</a></li><li><a href=\"/tutorials/build-a-code-review-bot/\">Code review bot</a></li><li><a href=\"/tutorials/nightly-changelog/\">Nightly changelog</a></li><li><a href=\"/tutorials/deploy-to-a-vps/\">Deploy to a VPS</a></li><li><a href=\"/tutorials/expose-tools-via-mcp/\">Expose tools via MCP</a></li><li><a href=\"/tutorials/harden-approver-policy/\">Harden approver policy</a></li></ul> </details> <details> <summary>Guides</summary> <ul><li><a href=\"/guides/\">All guides</a></li><li><a href=\"/guides/scheduled-tasks/\">Scheduled tasks</a></li><li><a href=\"/guides/self-hosted-vllm/\">Self-hosted vLLM</a></li><li><a href=\"/guides/kubernetes-deployment/\">Kubernetes deployment</a></li><li><a href=\"/guides/audit-approval-policies/\">Audit approval policies</a></li><li><a href=\"/guides/observability/\">Observability</a></li><li><a href=\"/guides/read-only-mode/\">Read-only mode</a></li><li><a href=\"/guides/multi-provider/\">Multi-provider</a></li><li><a href=\"/guides/rate-limits/\">Rate limits</a></li><li><a href=\"/guides/file-management/\">File management</a></li><li><a href=\"/guides/managing-workspaces/\">Managing workspaces</a></li><li><a href=\"/guides/prompt-injection/\">Prompt injection</a></li><li><a href=\"/guides/telemetry/\">Telemetry (there is none)</a></li><li><a href=\"/guides/rate-model-swap/\">Hot-swap models</a></li><li><a href=\"/guides/session-management/\">Session management</a></li><li><a href=\"/guides/context-management/\">Context management</a></li><li><a href=\"/guides/production-deployment/\">Production deployment</a></li><li><a href=\"/guides/enterprise-onboarding/\">Enterprise onboarding</a></li></ul> </details> <details> <summary>Providers</summary> <ul><li><a href=\"/providers/\">Overview</a></li><li><a href=\"/providers/claudecli/\">claudecli (default)</a></li><li><a href=\"/providers/anthropic/\">Anthropic API</a></li><li><a href=\"/providers/bedrock/\">AWS Bedrock</a></li><li><a href=\"/providers/vertex/\">Google Vertex AI</a></li><li><a href=\"/providers/openai-compatible/\">OpenAI-compatible</a></li></ul> </details> <details> <summary>Transports</summary> <ul><li><a href=\"/transports/\">Overview</a></li><li><a href=\"/transports/whatsapp/\">WhatsApp</a></li><li><a href=\"/transports/signal/\">Signal</a></li><li><a href=\"/transports/telegram/\">Telegram</a></li><li><a href=\"/transports/matrix/\">Matrix</a></li><li><a href=\"/transports/slack/\">Slack</a></li><li><a href=\"/transports/discord/\">Discord</a></li><li><a href=\"/transports/imessage/\">iMessage</a></li><li><a href=\"/transports/email/\">Email</a></li><li><a href=\"/transports/sms/\">SMS</a></li></ul> </details> <details> <summary>User guide</summary> <ul><li><a href=\"/user-guide/cli/\">CLI</a></li><li><a href=\"/user-guide/tui/\">TUI</a></li><li><a href=\"/user-guide/tools/\">Tools</a></li><li><a href=\"/user-guide/approval-policies/\">Approval policies</a></li><li><a href=\"/user-guide/voice-mode/\">Voice mode</a></li><li><a href=\"/user-guide/compression-recall/\">Compression &amp; recall</a></li></ul> </details> <details> <summary>Reference</summary> <ul><li><a href=\"/configuration/\">Configuration</a></li><li><a href=\"/reference/config-schema/\">Config schema</a></li><li><a href=\"/reference/config/provider/\">Config: provider</a></li><li><a href=\"/reference/config/agent/\">Config: agent</a></li><li><a href=\"/reference/config/state/\">Config: state</a></li><li><a href=\"/reference/config/log/\">Config: log</a></li><li><a href=\"/reference/config/transports/\">Config: transports</a></li><li><a href=\"/reference/environment-variables/\">Environment variables</a></li><li><a href=\"/reference/cli-commands/\">CLI commands (index)</a></li><li><a href=\"/reference/commands/chat/\">rousseau chat</a></li><li><a href=\"/reference/commands/whatsapp/\">rousseau whatsapp</a></li><li><a href=\"/reference/commands/signal/\">rousseau signal</a></li><li><a href=\"/reference/commands/telegram/\">rousseau telegram</a></li><li><a href=\"/reference/commands/matrix/\">rousseau matrix</a></li><li><a href=\"/reference/commands/slack/\">rousseau slack</a></li><li><a href=\"/reference/commands/discord/\">rousseau discord</a></li><li><a href=\"/reference/commands/email/\">rousseau email</a></li><li><a href=\"/reference/commands/imessage/\">rousseau imessage</a></li><li><a href=\"/reference/commands/sms/\">rousseau sms</a></li><li><a href=\"/reference/commands/mcp/\">rousseau mcp</a></li><li><a href=\"/reference/commands/cron/\">rousseau cron</a></li><li><a href=\"/reference/exit-codes/\">Exit codes</a></li><li><a href=\"/reference/logs/\">Log messages</a></li><li><a href=\"/reference/session-store/\">Session store</a></li><li><a href=\"/reference/tool-schemas/\">Tool schemas</a></li><li><a href=\"/agent-loop/\">Agent loop &amp; library</a></li><li><a href=\"/skills/\">Skills</a></li><li><a href=\"/cron/\">Cron scheduler</a></li></ul> </details> <details> <summary>MCP</summary> <ul><li><a href=\"/mcp/\">MCP server</a></li><li><a href=\"/mcp/compatibility/\">Client compatibility</a></li><li><a href=\"/mcp/exposed-tools/\">Exposed tools</a></li><li><a href=\"/mcp/exposed-resources/\">Exposed resources</a></li></ul> </details> <details> <summary>Recipes</summary> <ul><li><a href=\"/recipes/\">All recipes</a></li><li><a href=\"/recipes/oncall-slack-triage/\">Oncall Slack triage</a></li><li><a href=\"/recipes/nightly-git-summary/\">Nightly git summary</a></li><li><a href=\"/recipes/email-triage/\">Email triage</a></li><li><a href=\"/recipes/code-review-bot/\">Code-review bot</a></li><li><a href=\"/recipes/security-audit-cron/\">Security audit cron</a></li><li><a href=\"/recipes/whatsapp-pair-programming/\">WhatsApp pair programming</a></li><li><a href=\"/recipes/matrix-room-monitor/\">Matrix room monitor</a></li><li><a href=\"/recipes/discord-community-bot/\">Discord community bot</a></li><li><a href=\"/recipes/mcp-desktop-integration/\">MCP + Claude Desktop</a></li><li><a href=\"/recipes/bedrock-multi-account/\">Bedrock multi-account</a></li><li><a href=\"/recipes/airgapped-deployment/\">Air-gapped deployment</a></li></ul> </details> <details> <summary>Best practices</summary> <ul><li><a href=\"/best-practices/\">Overview</a></li><li><a href=\"/best-practices/secret-management/\">Secret management</a></li><li><a href=\"/best-practices/network-egress/\">Network egress</a></li><li><a href=\"/best-practices/session-hygiene/\">Session hygiene</a></li><li><a href=\"/best-practices/approval-rules/\">Approval rules</a></li><li><a href=\"/best-practices/multi-tenant/\">Multi-tenant</a></li><li><a href=\"/best-practices/disaster-recovery/\">Disaster recovery</a></li><li><a href=\"/best-practices/cost-control/\">Cost control</a></li></ul> </details> <details> <summary>FAQ</summary> <ul><li><a href=\"/faq/general/\">General</a></li><li><a href=\"/faq/security/\">Security</a></li><li><a href=\"/faq/providers/\">Providers</a></li><li><a href=\"/faq/transports/\">Transports</a></li></ul> </details> <details> <summary>Migrations</summary> <ul><li><a href=\"/migrations/overview/\">Overview</a></li><li><a href=\"/migrations/0.4-to-0.5/\">0.4 → 0.5</a></li><li><a href=\"/migrations/0.5-to-0.6/\">0.5 → 0.6</a></li><li><a href=\"/migrations/container-migration/\">Bare-metal → container</a></li><li><a href=\"/migrations/provider-migration/\">Switching providers</a></li></ul> </details> <details> <summary>Community</summary> <ul><li><a href=\"/community/\">Overview</a></li><li><a href=\"/community/showcase/\">Showcase</a></li><li><a href=\"/community/contributing/\">Contributing</a></li><li><a href=\"/community/code-of-conduct/\">Code of conduct</a></li></ul> </details> <details> <summary>Operations</summary> <ul><li><a href=\"/deployment/\">Deployment</a></li><li><a href=\"/security/\">Security</a></li><li><a href=\"/troubleshooting/\">Troubleshooting</a></li></ul> </details> <details> <summary>Developer guide</summary> <ul><li><a href=\"/developer-guide/\">Overview</a></li><li><a href=\"/developer-guide/architecture/\">Architecture</a></li><li><a href=\"/developer-guide/add-a-transport/\">Add a transport</a></li><li><a href=\"/developer-guide/add-a-provider/\">Add a provider</a></li><li><a href=\"/developer-guide/add-a-tool/\">Add a tool</a></li><li><a href=\"/developer-guide/testing/\">Testing</a></li><li><a href=\"/developer-guide/contributing/\">Contributing</a></li></ul> </details> <details> <summary>Use cases</summary> <ul><li><a href=\"/use-cases/\">Overview</a></li><li><a href=\"/use-cases/oncall-buddy/\">Oncall buddy</a></li><li><a href=\"/use-cases/mobile-review/\">Mobile review</a></li><li><a href=\"/use-cases/regulated-industry/\">Regulated industry</a></li></ul> </details> <details> <summary>Experimental</summary> <ul><li><a href=\"/experimental/\">All experimental</a></li></ul> </details> <details> <summary>Meta</summary> <ul><li><a href=\"/changelog/\">Changelog</a></li><li><a href=\"/contact/\">Contact &amp; support</a></li><li><a href=\"/privacy/\">Privacy</a></li></ul> </details>"
-home_url: "/pt-BR/"
+favicon_url: "https://cloudcdn.pro/rousseau/v1/logo.svg"
+touch_icon_url: "https://cloudcdn.pro/rousseau/v1/icons/180x180.png"
+form_origin: "https://rousseau-agent.com"
+app_id: "rousseau-agent"
+app_name: "rousseau-agent"
+app_alternate_name: "rousseau"
+app_description: "Single-binary, self-hosted Go AI agent daemon for regulated environments with fail-closed sandboxing, OPA policy, HMAC-chained audit logging, 51 Lean 4 formal proofs, and compliance evidence packs."
+app_os: "Linux, macOS, Windows"
+app_language: "Go"
+app_license: "[\"https://opensource.org/licenses/Apache-2.0\",\"https://opensource.org/licenses/MIT\"]"
+app_price_currency: "USD"
+repo_url: "https://github.com/sebastienrousseau/rousseau-agent"
+repo_label: "GitHub"
+package_url: "https://github.com/sebastienrousseau/rousseau-agent/releases/tag/v0.0.24"
+package_label: "Releases (v0.0.24)"
+api_url: "https://pkg.go.dev/github.com/sebastienrousseau/rousseau-agent"
+author_name: "Sebastien Rousseau"
+author_url: "https://sebastienrousseau.com"
+author_same_as: "https://github.com/sebastienrousseau"
+copyright_year: "2026"
+copyright_url: "https://sebastienrousseau.com"
+copyright_holder: "Sebastien Rousseau"
+licence_note: "Dual-licensed under Apache-2.0 OR MIT. OpenSSF Best Practices Passing (18737)."
+footer_tagline: "Single-binary, self-hosted Go AI agent daemon for regulated environments. Apache-2.0 OR MIT open core, zero telemetry, 51 Lean 4 proofs."
+nav_install_label: "Instalar v0.0.24"
+nav_install_href: "getting-started/"
+nav_repo_label: "rousseau-agent source code on GitHub"
+nav_extra_label: "Segurança"
+nav_extra_url: "/pt-BR/security/"
+slug_features: "concepts/"
+slug_getting_started: "getting-started/"
+slug_documentation: "configuration/"
+slug_migration: "deployment/"
+slug_contribute: "developer-guide/"
+slug_faqs: "troubleshooting/"
+slug_changelog: "changelog/"
+slug_about: "use-cases/"
+slug_contact: "contact/"
+slug_security: "security/"
+slug_privacy: "privacy/"
+slug_accessibility: "privacy/"
+slug_made_with: "changelog/"
+licence_href: "security/"
+migration_label: "Implantação"
+docs_nav: "true"
+date_label: "26 December 2026"
+label_features: "Conceitos"
+label_docs: "Docs"
+label_community: "Desenvolver"
+label_faq: "Ajuda"
+label_verifying: "Security & Verification"
+label_command_reference: "Configuration"
+label_api_reference: "Go API Reference"
+label_colophon: "Changelog"
+label_accessibility: "Privacy & Terms"
+locale_path: "/pt-BR/"
 lang_code: "PT"
-lang_links: "<li><a href=\"/\" hreflang=\"en-GB\" lang=\"en-GB\">English (GB)</a></li><li><a href=\"/fr/\" hreflang=\"fr\" lang=\"fr\">Français</a></li><li><a href=\"/de/\" hreflang=\"de\" lang=\"de\">Deutsch</a></li><li><a href=\"/es/\" hreflang=\"es\" lang=\"es\">Español</a></li><li><a href=\"/ja/\" hreflang=\"ja\" lang=\"ja\">日本語</a></li><li><a href=\"/pt-BR/\" hreflang=\"pt-BR\" lang=\"pt-BR\" aria-current=\"true\">Português (BR)</a></li><li><a href=\"/zh-Hans/\" hreflang=\"zh-Hans\" lang=\"zh-Hans\">中文 (简体)</a></li>"
-top_2_label: "Registro de alterações"
-top_2_url: "/pt-BR/changelog/"
-ver_links: "<li><a href=\"/\" aria-current=\"true\">latest (main)</a></li><li><a href=\"/v0.6/\">v0.6</a></li><li><a href=\"https://github.com/sebastienrousseau/rousseau-agent/releases\">Todas as versões</a></li>"
-foot_1_label: "Ajuda"
-foot_1_url: "/pt-BR/troubleshooting/"
-foot_2_label: "Perguntar à documentação"
-foot_2_url: "/pt-BR/?open=ask"
-foot_3_label: "Contato"
-foot_3_url: "/pt-BR/contact/"
-footer_note: "Páginas leves · fontes de origem única · sem telemetria · <a href=\"/reference/carbon/\">pegada de carbono</a>"
-t_skip: "Pular para o conteúdo"
-t_menu: "Seções"
-t_search: "Pesquisar na documentação"
-t_links: "Links do projeto"
-t_version: "Versão da documentação"
-t_language: "Idioma"
-t_mode: "Tema de cores:"
-t_mode_system: "Sistema"
-t_mode_light: "Claro"
-t_mode_dark: "Escuro"
-t_sections: "Seções da documentação"
-t_breadcrumb: "Trilha de navegação"
-t_home: "Docs"
-t_toc: "Nesta página"
-t_pagination: "Navegação entre páginas"
-t_prev: "Anterior"
-t_next: "Próxima"
-t_dialog: "Pesquisar e perguntar"
-t_tab_search: "Pesquisar"
-t_tab_ask: "Perguntar à IA"
-t_close: "Fechar"
-t_search_query: "Pesquisa"
-t_search_placeholder: "Pesquisar em todas as páginas…"
-t_search_hint: "Digite para pesquisar em todas as páginas. Os resultados são ordenados offline, no seu navegador."
-t_no_match: "Nenhum resultado. Tente outra frase."
-t_ask_label: "Faça uma pergunta sobre a documentação"
-t_ask_placeholder: "Por exemplo: como conecto um aplicativo de chat?"
-t_ask_button: "Perguntar"
-t_answer_direct: "Resposta direta"
-t_answer_sources: "Fontes"
-t_answer_sources_lead: "Nenhuma resposta exata. Estas páginas são as que mais podem ajudar:"
-t_answer_none: "Nenhuma página relevante encontrada"
-t_answer_none_lead: "Tente reformular a pergunta."
-t_source: "Fonte"
-t_match: "correspondência"
-t_copy: "Copiar"
-t_copy_label: "Copiar o código"
-t_copied: "Copiado"
-t_copied_status: "Código copiado para a área de transferência"
-t_install: "Instalar o aplicativo da documentação"
-t_built_with: "Feito com"
+lang_change: "Alterar idioma"
+label_langs: "Idioma"
+en_current: ""
+fr_current: ""
 # End of theme chrome.
 ---
 
 ## Panorama em camadas
 
-```
-+--------------------------------------------------------------------+
-|                                CLI                                |
-|  chat  whatsapp  slack  discord  ...  mcp  cron  skills  doctor   |
-+--------------------------------+-----------------------------------+
-                                 |
-+--------------------------------v-----------------------------------+
-|                              Router                               |
-|                  (per-JID session, allowlist, dispatch)           |
-+---------------+---------------+-------------------+---------------+
-                |                                   |
-       transport.Transport                    agent.Agent
-       Start / Stop / Deliver                Turn / TurnStream
-                |                                   |
-     +----------+----------+              +---------+-----------+
-     |  9 concrete adapters |              |    agent.Provider  |
-     +---------------------+              |    5 concrete impls |
-                                          +---------+-----------+
-                                                    |
-                                          +---------v-----------+
-                                          |   tools.Registry   |
-                                          |   tools.Tool iface |
-                                          +---------+-----------+
-                                                    |
-                                          +---------v-----------+
-                                          |     state.Store    |
-                                          | SQLite: sessions, |
-                                          | jidmap, FTS5, cron|
-                                          +---------------------+
+```mermaid
+flowchart TB
+    subgraph Edge["1 · Operator & Chat Ingress"]
+        direction LR
+        CLI["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>CLI & Bubble Tea TUI</b><small>chat · setup · doctor<br/>evidence · mcp · cron</small></span></div>"]:::ingress
+        Adapters["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>9 Chat Transports</b><small>WhatsApp · Signal · Telegram<br/>Matrix · Slack · Discord · iMessage</small></span></div>"]:::ingress
+    end
+
+    subgraph Control["2 · Routing & Governed Control Plane"]
+        direction LR
+        Router["<div class='gc'><span class='gi gi-amber ico-route'></span><span class='gt'><b>Router & Supervisor</b><small>Allowlist · 10r/1m Limit<br/>pause / steer / cancel</small></span></div>"]:::control
+        Agent["<div class='gc'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>Agent Turn Loop</b><small>Single O(1) FTS5 Recall<br/>Compression · Daily Budget</small></span></div>"]:::control
+    end
+
+    subgraph Security["3 · Fail-Closed Policy & Formal Verification"]
+        direction LR
+        Policy["<div class='gc'><span class='gi gi-green ico-shield'></span><span class='gt'><b>OPA · Approver · Toolgate</b><small>RBAC · Multi-Party Approvals<br/>Redacting slog</small></span></div>"]:::security
+        Tools["<div class='gc'><span class='gi gi-green ico-proof'></span><span class='gt'><b>Sandbox & 51 Lean Proofs</b><small>nsjail 3.4 / gVisor<br/>7 Pillars · 96.55% Coverage</small></span></div>"]:::security
+    end
+
+    subgraph Intelligence["4 · Model-Agnostic LLM Layer"]
+        direction LR
+        CloudLLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>Cloud LLM APIs (TLS 1.3)</b><small>Anthropic · AWS Bedrock<br/>Vertex AI · OpenAI</small></span></div>"]:::ai
+        LocalLLM["<div class='gc'><span class='gi gi-purple ico-server'></span><span class='gt'><b>Local & Semantic Routing</b><small>Ollama · claudecli<br/>Semantic Router (53.3% savings)</small></span></div>"]:::ai
+    end
+
+    subgraph Data["5 · Persistence & Compliance Evidence"]
+        direction LR
+        Store["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>Schema-v2 Message Store</b><small>Append-only SQLite (1 fsync)<br/>Postgres · Cron Leases</small></span></div>"]:::storage
+        Audit["<div class='gc'><span class='gi gi-teal ico-audit'></span><span class='gt'><b>HMAC-SHA256 Audit & Packs</b><small>EU AI Act · DORA · HIPAA<br/>SOC 2 · ISO 27001</small></span></div>"]:::storage
+    end
+
+    CLI --> Router
+    Adapters -->|"E2EE / TLS"| Router
+    Router --> Agent
+    Agent -->|"fail-closed"| Policy
+    Policy -->|"approved"| Tools
+    Policy -.->|"TLS 1.3"| CloudLLM
+    Tools -.->|"local / routed"| LocalLLM
+    CloudLLM -->|"turn output"| Store
+    LocalLLM -->|"turn output"| Store
+    Store -->|"HMAC chain"| Audit
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 ## Papéis dos pacotes
@@ -229,12 +245,12 @@ t_built_with: "Feito com"
 | `internal/agent` | Session, Message, Turn, loop do agente, interfaces Provider / Tool / Approver / Compressor / SkillsProvider / RecallProvider. | stdlib + `internal/tools` (apenas interface). |
 | `internal/tools` | Interface Tool + Registry seguro para concorrência. | stdlib. |
 | `internal/tools/builtin` | `read`, `write`, `edit`, `grep`, `bash`. | `internal/tools`. |
-| `internal/llm/{anthropic,bedrock,claudecli,openai,vertex}` | Implementações concretas de `agent.Provider`. | `internal/agent`. |
+| `internal/llm/{anthropic,bedrock,claudecli,openai,vertex,ollama}` | Implementações concretas de `agent.Provider`. | `internal/agent`. |
 | `internal/state` | Interface Store + tipo Summary. | stdlib. |
 | `internal/state/sqlite` | Implementação SQLite, WAL, FTS5, tabela de cron, JID map. | `internal/state`, `modernc.org/sqlite`. |
 | `internal/transport` | Interface Transport + Router. | `internal/agent`, `internal/state`. |
 | `internal/transport/{whatsapp,signal,...}` | Nove adaptadores concretos. | `internal/transport`, `internal/agent`. |
-| `internal/mcp` | Servidor JSON-RPC 2.0 sobre stdio, MCP spec 2024-11-05. | `internal/agent`, `internal/tools`, `internal/state`. |
+| `internal/mcp` | Servidor JSON-RPC 2.0 sobre stdio, MCP spec 2026-07-28 (with fallback to 2024-11-05). | `internal/agent`, `internal/tools`, `internal/state`. |
 | `internal/skills` | Loader agentskills.io + composição. | stdlib. |
 | `internal/cron` | Goroutine de scheduler robfig/cron/v3. | `internal/state`, `internal/agent`. |
 | `internal/config` | Loader de config baseado em Viper. | stdlib + `viper`. |
@@ -361,45 +377,47 @@ Veja [Testes](/pt-BR/developer-guide/testing/) para o padrão de injeção.
 
 ## Grafo de dependências de pacotes
 
-```
-cmd/rousseau/               (entry point)
-    │
-    ▼
-internal/cli/               (Cobra command tree)
-    │
-    ├───▶ internal/config/  (Viper-driven config)
-    ├───▶ internal/agent/   (Turn loop, session, provider iface, approver, compressor)
-    │        │
-    │        └───▶ internal/tools/           (Tool iface + Registry)
-    │                    │
-    │                    └───▶ internal/tools/builtin/   (read, write, edit, grep, bash)
-    │
-    ├───▶ internal/llm/anthropic/  ─────┐
-    ├───▶ internal/llm/bedrock/    ─────┤
-    ├───▶ internal/llm/claudecli/  ─────┼─▶ implements agent.Provider
-    ├───▶ internal/llm/openai/     ─────┤
-    ├───▶ internal/llm/vertex/     ─────┘
-    │
-    ├───▶ internal/transport/           (Transport iface + Router)
-    │        │
-    │        ├───▶ whatsapp/    (whatsmeow)
-    │        ├───▶ slack/       (Socket Mode)
-    │        ├───▶ discord/     (Gateway v10)
-    │        ├───▶ telegram/    (Bot API)
-    │        ├───▶ matrix/      (Client-Server)
-    │        ├───▶ signal/      (signal-cli JSON-RPC)
-    │        ├───▶ email/       (IMAP + SMTP)
-    │        ├───▶ sms/         (Twilio / Vonage REST)
-    │        └───▶ imessage/    (BlueBubbles)
-    │
-    ├───▶ internal/cron/        (scheduled prompts)
-    ├───▶ internal/mcp/         (JSON-RPC 2.0 server)
-    ├───▶ internal/skills/      (agentskills.io loader)
-    ├───▶ internal/state/       (Store iface)
-    │        │
-    │        └───▶ internal/state/sqlite/   (WAL, FTS5)
-    │
-    └───▶ internal/tui/         (Bubble Tea model)
+```mermaid
+flowchart TB
+    subgraph Entry["1 · Binary Entry & CLI Wiring"]
+        direction LR
+        CMD["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>cmd/rousseau</b><small>Signal handling<br/>Cobra Execute</small></span></div>"]:::ingress
+        CLI["<div class='gc'><span class='gi gi-amber ico-code'></span><span class='gt'><b>internal/cli & config</b><small>Dependency wire-up<br/>YAML · Env · Flag order</small></span></div>"]:::control
+    end
+
+    subgraph Core["2 · Consumer-Owned Interfaces"]
+        direction LR
+        AGT["<div class='gc'><span class='gi gi-green ico-cpu'></span><span class='gt'><b>internal/agent & tools</b><small>Turn · Session · Provider<br/>Tool · fsguard · sandbox</small></span></div>"]:::security
+        ST["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>internal/state</b><small>Store interface<br/>Schema v2 · Migrations</small></span></div>"]:::storage
+    end
+
+    subgraph Adapters["3 · Pluggable Providers & Transports"]
+        direction LR
+        LLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>internal/llm/* (6)</b><small>anthropic · bedrock · vertex<br/>openai · ollama · claudecli</small></span></div>"]:::ai
+        TRN["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>internal/transport/* (9)</b><small>whatsapp · signal · telegram<br/>matrix · slack · discord · +3</small></span></div>"]:::ingress
+    end
+
+    subgraph Data["4 · Storage, Protocols & Formal Proofs"]
+        direction LR
+        DB["<div class='gc'><span class='gi gi-slate ico-server'></span><span class='gt'><b>state/{{sqlite,postgres}}</b><small>WAL · FTS5 · Cron Leases<br/>HMAC Audit Chain</small></span></div>"]:::storage
+        PROTO["<div class='gc'><span class='gi gi-teal ico-proof'></span><span class='gt'><b>Governance & formal/</b><small>mcp · a2a · agent/opa<br/>51 Lean 4.37.1 Theorems</small></span></div>"]:::security
+    end
+
+    CMD --> CLI
+    CLI -->|"wires"| AGT
+    CLI -->|"wires"| ST
+    AGT -.->|"implemented by"| LLM
+    AGT -.->|"dispatched by"| TRN
+    ST -.->|"implemented by"| DB
+    LLM ~~~ DB
+    TRN ~~~ PROTO
+    PROTO -.->|"verifies & gates"| AGT
+
+    classDef ingress fill:#FFFFFF,stroke:#1557B0,stroke-width:2px,color:#0D1117
+    classDef control fill:#FFFFFF,stroke:#B45309,stroke-width:2px,color:#0D1117
+    classDef security fill:#FFFFFF,stroke:#137333,stroke-width:2px,color:#0D1117
+    classDef ai fill:#FFFFFF,stroke:#7627BB,stroke-width:2px,color:#0D1117
+    classDef storage fill:#FFFFFF,stroke:#37474F,stroke-width:2px,color:#0D1117
 ```
 
 Propriedade crítica: `internal/agent` depende apenas da biblioteca padrão, de `internal/tools` (por sua interface estreita) e de seus próprios subpacotes. Cada provider, cada store e cada transport depende de `agent` — nunca o contrário.

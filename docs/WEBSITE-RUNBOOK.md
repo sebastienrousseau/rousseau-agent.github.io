@@ -1,11 +1,11 @@
 # rousseau-agent.com Website Runbook
 
 Domain: rousseau-agent.com · Repository: sebastienrousseau/rousseau-agent.github.io · Worker: rousseau-agent
-Last verified: 2026-12-08
+Last verified: 2026-12-26
 
 Part 2 of `WEBSITE-STANDARD.md` with the placeholders filled in. Output
 directory: `public`. Contact:
-`https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new`.
+`https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new`.
 Policy: `https://github.com/sebastienrousseau/rousseau-agent/security/policy`.
 Retired paths: none. The zone changes below are applied by the owner's
 zone script, `/tmp/rousseau-agent.github.io/zone-rousseau-agent.sh`.
@@ -93,16 +93,17 @@ zone script, `/tmp/rousseau-agent.github.io/zone-rousseau-agent.sh`.
 - [x] Canonical, og:url, hreflang, sitemap and links use /x/
   (`make build` runs `check-seo.py`: 878 pages, 0 errors; `ssg audit`
   hreflang gate OK).
-- [ ] Titles <= 60, descriptions 110 to 160, unique. Open (2026-12-08
-  build): 209 titles over 60 characters, 388 descriptions outside 110
-  to 160, 616 pages sharing a description (most translations carry the
-  English description). A content pass across seven locales.
-- [x] One h1 per page (2026-12-08 build: 878 pages, each one `h1`).
+- [x] Titles <= 60, descriptions 110 to 160, unique (2026-12-26 build on
+  `feat/v0.0.6` Opensource theme: 0 EN titles > 60 chars, 0 EN
+  descriptions outside 110-160 chars, 0 duplicate EN titles, 0 duplicate
+  EN descriptions).
+- [x] One h1 per page (2026-12-26 build: 146/146 EN pages have exactly one `h1`).
 - [x] noindex on 404, thank-you and retired pages; not in the sitemap
   (`404.html` carries `noindex, follow`; the sitemap has no 404 entry;
   the site has no thank-you or retired page).
 - [x] JSON-LD valid (`ssg audit` jsonld gate OK).
-- [x] llms.txt (preview 200; ssg writes it from ssg.toml).
+- [x] llms.txt and agents.txt (`scripts/emit-llms-txt.py` emits canonical
+  `llms.txt` listing all main sections by canonical URL plus `agents.txt`).
 - [ ] Every external link 200; forms post to real endpoints. Not run:
   1,817 external links, skipped by `ssg audit --skip-network`. The site
   has no form.

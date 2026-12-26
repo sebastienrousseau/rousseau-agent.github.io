@@ -1,13 +1,13 @@
 # Site configuration for rousseau-agent.com, built with `make build`.
 # The paths are relative to the repository root. The layouts in
-# _layouts/ come from themes/assistant in ssg-themes.github.io
-# (`make theme-sync`); the brand, links, sidebar and interface labels are
-# front matter, written into every page from chrome/chrome.toml by
+# _layouts/ come from themes/opensource in ssg-themes.github.io
+# (`make theme-sync`); the brand, links, navigation and interface labels
+# are front matter, written into every page from chrome/chrome.toml by
 # scripts/sync-chrome.py.
 
 site_name = "rousseau-agent"
-site_title = "rousseau-agent: the self-hosted, container-native coding agent"
-site_description = "rousseau-agent is a self-hosted, container-native coding agent: chat transports, LLM providers, an MCP server, approval policies and signed releases."
+site_title = "rousseau-agent: self-hosted, formally verified Go AI agent daemon"
+site_description = "Single-binary self-hosted Go AI agent daemon for regulated environments: 9 chat transports, 6 LLM providers, 51 Lean 4 proofs, 96.5% coverage, OPA policy, SLSA L3, and OpenSSF Passing badge."
 base_url = "https://rousseau-agent.com"
 language = "en-GB"
 
