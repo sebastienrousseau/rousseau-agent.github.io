@@ -329,13 +329,13 @@ Volume=%h/.local/share/rousseau:/home/rousseau/.local/share/rousseau:rw,Z
 
 ```mermaid
 flowchart TD
-    In["Inbound WhatsApp Audio Message (E2EE via whatsmeow)"] --> DL["Downloader.Download(ctx, audioMsg)"]
-    DL -->|"bytes + mimetype · log whatsapp.audio_downloaded"| TR["Local whisper.cpp Transcriber.Transcribe"]
-    TR -->|"plain text · log whatsapp.transcribed"| Text["Re-enter handleTextMessage(Body = transcript)"]
+    In["Inbound WhatsApp Audio<br/>(E2EE via whatsmeow)"] --> DL["Downloader.Download<br/>bytes + mimetype"]
+    DL --> TR["Local whisper.cpp<br/>Transcriber.Transcribe"]
+    TR --> Text["Re-enter handleTextMessage<br/>(Body = transcript)"]
     Text --> Allow{"JID on allowlist?"}
-    Allow -->|"no"| Drop["Reject & log router.transport.rejected"]
-    Allow -->|"yes"| Turn["Per-Sender Supervisor -> Governed Agent Turn"]
-    Turn --> Reply["Deliver E2EE WhatsApp Reply"]
+    Allow -->|"no"| Drop["Reject &amp; log<br/>router.transport.rejected"]
+    Allow -->|"yes"| Turn["Per-Sender Supervisor<br/>-&gt; Governed Agent Turn"]
+    Turn --> Reply["Deliver E2EE<br/>WhatsApp Reply"]
 ```
 
 若未配置转录器，守护进程会记录 `whatsapp.audio_ignored reason=transcriber_not_configured` 并丢弃消息。语音消息不会触发"静默"回复——空入站产生空出站。

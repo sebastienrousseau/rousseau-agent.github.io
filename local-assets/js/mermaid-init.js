@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT
  * Lazy-loads MermaidJS v10 ONLY on pages with <pre class="mermaid"> blocks,
- * matches the Opensource theme tokens in light and dark mode, re-renders on
- * theme toggle, and deduplicates SVG IDs for WCAG 2.2 AA F77 compliance.
+ * matches Opensource theme tokens in light and dark mode, sizes SVGs for
+ * full-column legibility, re-renders on theme toggle, and deduplicates SVG IDs.
  */
 (async function rousseauMermaidInit() {
   "use strict";
@@ -23,7 +23,7 @@
     if (dark) {
       return {
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-        fontSize: "14px",
+        fontSize: "16px",
         primaryColor: "#252527",
         primaryTextColor: "#F0EEE9",
         primaryBorderColor: "#FFA683",
@@ -48,7 +48,7 @@
     }
     return {
       fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-      fontSize: "14px",
+      fontSize: "16px",
       primaryColor: "#F0EEE9",
       primaryTextColor: "#1C1C1E",
       primaryBorderColor: "#7F2805",
@@ -70,6 +70,22 @@
       labelTextColor: "#1C1C1E",
       edgeLabelBackground: "#FAF9F6"
     };
+  }
+
+  function sizeSvgs() {
+    document.querySelectorAll("pre.mermaid svg").forEach(function (svg) {
+      svg.removeAttribute("height");
+      var vb = svg.getAttribute("viewBox");
+      if (!vb) return;
+      var parts = vb.trim().split(/[\s,]+/).map(Number);
+      if (parts.length !== 4 || !parts[2] || !parts[3]) return;
+      var vbW = parts[2];
+      // Render at generous readable scale without overscaling narrow 1-column graphs.
+      var targetMax = Math.max(540, Math.min(Math.round(vbW * 1.15), 820));
+      svg.style.width = "100%";
+      svg.style.maxWidth = targetMax + "px";
+      svg.style.height = "auto";
+    });
   }
 
   function dedupeSvgIds() {
@@ -119,14 +135,30 @@
         securityLevel: "antiscript",
         theme: "base",
         themeVariables: themeVars(dark),
-        flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
-        sequence: { useMaxWidth: true, mirrorActors: false }
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: false,
+          curve: "basis",
+          nodeSpacing: 40,
+          rankSpacing: 50,
+          padding: 16
+        },
+        sequence: {
+          useMaxWidth: false,
+          mirrorActors: false,
+          actorMargin: 50,
+          width: 190,
+          height: 56,
+          boxMargin: 12,
+          messageMargin: 40
+        }
       });
       blocks.forEach(function (el) {
         el.removeAttribute("data-processed");
         el.textContent = el.dataset.mermaidSrc || "";
       });
       await mermaid.run({ querySelector: "pre.mermaid" });
+      sizeSvgs();
       dedupeSvgIds();
     }
 

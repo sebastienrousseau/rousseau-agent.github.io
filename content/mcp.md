@@ -189,11 +189,16 @@ fr_current: ""
 ## Dual MCP 2026-07-28 architecture
 
 ```mermaid
-flowchart LR
-    Clients["External MCP Hosts (Claude Desktop · IDEs)"] -->|"stdio / Streamable HTTP"| Server["rousseau mcp Server (2026-07-28 + fallback)"]
-    Server --> Gate["Fail-Closed OPA & Toolgate"]
-    Gate --> Builtins["Built-In Tools & Workspace"]
-    Agent["rousseau Agent Loop"] -->|"Streamable HTTP + OAuth 2.1 PKCE"| Ext["External MCP Tool Servers (mcp.clients.*)"]
+flowchart TD
+    subgraph Inbound["Inbound: rousseau as MCP Server"]
+        Clients["External MCP Hosts<br/>Claude Desktop · IDEs"] -->|"stdio / Streamable HTTP"| Server["rousseau mcp Server<br/>MCP 2026-07-28 + Fallback"]
+        Server --> Gate["Fail-Closed OPA<br/>&amp; Toolgate"]
+        Gate --> Builtins["Built-In Tools<br/>&amp; Workspace"]
+    end
+
+    subgraph Outbound["Outbound: rousseau as MCP Client"]
+        Agent["rousseau Agent Loop"] -->|"Streamable HTTP<br/>+ OAuth 2.1 PKCE"| Ext["External MCP Servers<br/>mcp.clients.*"]
+    end
 ```
 
 ## Wire format

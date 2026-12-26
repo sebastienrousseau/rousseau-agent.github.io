@@ -187,15 +187,11 @@ fr_current: ""
 ## Model-agnostic provider & routing architecture
 
 ```mermaid
-flowchart LR
-    Loop["Agent Turn Loop (Provider + StructuredCompleter)"] --> Router["Semantic Router (53.3% cost savings · 0pp quality drop)"]
-    Router --> Retry["Circuit Breaker + Jittered Exponential Backoff"]
-    Retry --> P1["claudecli (local subprocess)"]
-    Retry --> P2["Anthropic API (prompt caching)"]
-    Retry --> P3["AWS Bedrock (IAM / STS)"]
-    Retry --> P4["Google Vertex AI (ADC)"]
-    Retry --> P5["OpenAI-Compatible (OpenAI · OpenRouter · vLLM)"]
-    Retry --> P6["Ollama (air-gapped local inference)"]
+flowchart TD
+    Loop["Agent Turn Loop<br/>Provider + StructuredCompleter"] --> Router["Semantic Router<br/>53.3% cost savings · 0pp quality drop"]
+    Router --> Retry["Circuit Breaker +<br/>Jittered Exponential Backoff"]
+    Retry --> Cloud["Managed Cloud APIs<br/>Anthropic · AWS Bedrock<br/>Google Vertex AI · OpenAI"]
+    Retry --> Local["Local &amp; Air-Gapped<br/>claudecli subprocess<br/>Ollama · vLLM · LM Studio"]
 ```
 
 ## The Provider interface

@@ -189,15 +189,14 @@ fr_current: ""
 ## Rootless Quadlet runtime topology
 
 ```mermaid
-flowchart TB
-    Systemd["systemd --user (Quadlet Unit)"] --> Podman["Rootless Podman (UID 1000 keep-id · Network=pasta)"]
+flowchart TD
+    Systemd["systemd --user<br/>Quadlet Unit"] --> Podman["Rootless Podman<br/>UID 1000 keep-id · Network=pasta"]
     subgraph Hardened["Hardened Runtime Boundary"]
-        Podman --> Bin["Static rousseau Binary (CGO_ENABLED=0)"]
-        Bin --> RO["ReadOnly=true Rootfs · DropCapability=all · NoNewPrivileges=true · Seccomp"]
-        Bin --> Tmp["/tmp tmpfs (64 MB)"]
-        Bin --> Ready["/readyz File-Heartbeat Healthcheck"]
+        Podman --> Bin["Static rousseau Binary<br/>CGO_ENABLED=0"]
+        Bin --> RO["ReadOnly=true · DropCapability=all<br/>NoNewPrivileges=true · Seccomp"]
+        Bin --> Tmp["/tmp tmpfs (64 MB)<br/>+ /readyz Heartbeat"]
     end
-    Bin --> Mounts["Bind Mounts (:Z): /workspace & ~/.local/share/rousseau"]
+    Bin --> Mounts["SELinux Bind Mounts (:Z)<br/>/workspace &amp; ~/.local/share/rousseau"]
 ```
 
 ## Reference posture

@@ -227,27 +227,26 @@ Definido como `defaultSummaryPrompt` en `internal/agent/compressor.go`. Sobrescr
 Una sesión de 68 mensajes, `trigger_messages: 60`, `keep_recent: 8`:
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Before["Before Compression (68 messages)"]
-        B1["msg[0..59]: Older Turns (60 messages)"]
-        B2["msg[60..67]: Recent Verbatim Tail (8 messages)"]
+        B1["msg[0..59]: Older Turns<br/>(60 messages)"]
+        B2["msg[60..67]: Recent Verbatim Tail<br/>(8 messages)"]
     end
 
     subgraph Engine["LLMCompressor.Compress"]
         Sum["Summarise Older Window"]
-        Keep["Preserve Full History in Schema-v2 Store"]
+        Keep["Retain Full History in<br/>Append-Only Schema-v2 Store"]
     end
 
     subgraph After["After Compression (9 active messages)"]
-        A1["msg[0]: Synthetic [rousseau-compressed] Summary"]
-        A2["CacheableMessages Prompt-Cache Boundary"]
-        A3["msg[1..8]: Verbatim Tail (8 messages)"]
+        A1["msg[0]: Synthetic<br/>[rousseau-compressed] Summary"]
+        A2["CacheableMessages<br/>Prompt-Cache Boundary"]
+        A3["msg[1..8]: Verbatim Tail<br/>(8 messages)"]
     end
 
-    B1 --> Sum --> A1 --> A2
+    B1 --> Sum --> A1 --> A2 --> A3
     B1 -.->|"never deleted"| Keep
     B2 --> A3
-    A2 --> A3
 ```
 
 ## El marcador

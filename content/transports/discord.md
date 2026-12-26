@@ -270,27 +270,27 @@ The Gateway is stateful:
 
 ```mermaid
 sequenceDiagram
-    participant C as rousseau (Discord Adapter)
-    participant G as Discord Gateway v10
-    participant A as Governed Agent Loop
+    participant C as rousseau<br/>Discord Adapter
+    participant G as Discord<br/>Gateway v10
+    participant A as Governed<br/>Agent Loop
 
     C->>G: WebSocket Connect (TLS)
     G-->>C: HELLO (heartbeat_interval)
-    C->>G: IDENTIFY (bot token + intents)
-    G-->>C: READY (session_id, user)
+    C->>G: IDENTIFY (token + intents)
+    G-->>C: READY (session_id)
 
     loop Every heartbeat_interval
         C->>G: HEARTBEAT
         G-->>C: HEARTBEAT_ACK
     end
 
-    G-->>C: MESSAGE_CREATE (allowlisted guild/user)
-    C->>A: Router.Handle (per-sender supervisor + OPA)
+    G-->>C: MESSAGE_CREATE (allowlisted)
+    C->>A: Router.Handle (supervisor + OPA)
     A-->>C: Governed reply text
     C->>G: HTTPS POST channel reply
 
-    G-->>C: Disconnect (code 4009 session timeout)
-    C->>G: Jittered Backoff -> RESUME (session_id) or re-IDENTIFY
+    G-->>C: Disconnect (code 4009)
+    C->>G: Jittered Backoff -> RESUME
 ```
 
 The client tracks `heartbeat_ack`. If an ack is missed, the socket closes and the process exits — systemd or the container runtime restarts.

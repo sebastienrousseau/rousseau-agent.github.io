@@ -206,20 +206,20 @@ label_made_with: "Construit avec Static Site Generator"
 
 ```mermaid
 flowchart TB
-    User["Chat Transport User (WhatsApp / Slack / Discord / Signal / Matrix / Telegram / iMessage / Email / SMS)"]
-    User -->|"E2EE or TLS"| Transport
+    User["Chat Transport User<br/>9 Transports (E2EE / TLS)"]
+    User -->|"inbound"| Transport
 
-    subgraph Container["Rootless Podman Container (ReadOnly=true · DropCapability=all · UID 1000 · Seccomp)"]
-        Transport["Transport Adapter"] -->|"inbound message"| Router["Router + Allowlist + Daily Budget"]
-        Router -->|"per-sender supervisor"| Agent["Agent Turn Loop"]
-        Agent <-->|"fail-closed policy"| Gate["OPA Policy + Approver + Toolgate"]
-        Agent -->|"approved call"| Sandbox["Tool Registry + nsjail / gVisor Sandbox"]
-        Agent -->|"append-only v2"| Audit["SQLite / Postgres Store + HMAC-SHA256 Audit Chain"]
+    subgraph Container["Rootless Podman Container (ReadOnly · DropCap=all · UID 1000 · Seccomp)"]
+        Transport["Transport Adapter"] --> Router["Router · Allowlist<br/>Daily Per-Sender Budget"]
+        Router --> Agent["Governed Agent<br/>Turn Loop"]
+        Agent <-->|"fail-closed"| Gate["OPA Policy<br/>Approver · Toolgate"]
+        Agent -->|"approved call"| Sandbox["Tool Registry<br/>nsjail / gVisor Sandbox"]
+        Agent -->|"append-only v2"| Audit["SQLite / Postgres<br/>HMAC-SHA256 Audit Chain"]
     end
 
-    Agent -->|"outbound TLS"| LLM["6 LLM Providers (Anthropic · Bedrock · Vertex · OpenAI · Ollama · claudecli)"]
-    Sandbox -->|"RW bind mount (:Z)"| Workspace["/workspace & ~/.local/share/rousseau"]
-    Audit -.->|"optional Enterprise SIEM"| SIEM["SIEM Audit Egress (Splunk / Datadog / OTLP)"]
+    Agent -->|"outbound TLS"| LLM["6 LLM Providers<br/>Anthropic · Bedrock · Vertex<br/>OpenAI · Ollama · claudecli"]
+    Sandbox -->|"RW bind mount (:Z)"| Workspace["/workspace &amp;<br/>~/.local/share/rousseau"]
+    Audit -.->|"Enterprise SIEM"| SIEM["SIEM Audit Egress<br/>Splunk · Datadog · OTLP"]
 ```
 
 Tout ce qui se trouve dans le cadre du conteneur est sous contrôle de rousseau. L'entrée depuis le transport de chat arrive déjà chiffrée E2EE (WhatsApp) ou en TLS (Slack, Discord, Matrix, Telegram, Email, SMS). La sortie vers le fournisseur LLM est en TLS. Les bind mounts sont le seul accès du daemon au système de fichiers hôte.

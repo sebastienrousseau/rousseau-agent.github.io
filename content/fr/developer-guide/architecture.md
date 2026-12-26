@@ -374,21 +374,17 @@ See [Testing](/fr/developer-guide/testing/) for the injection pattern.
 
 ```mermaid
 flowchart TB
-    CMD["cmd/rousseau (Entry Point)"] --> CLI["internal/cli (Cobra Commands & Setup Wizard)"]
-    CLI --> CFG["internal/config (YAML + Env Precedence)"]
-    CLI --> AGT["internal/agent (Turn Loop · Compressor · Decide · Budget)"]
-    CLI --> TRN["internal/transport (Router + 9 Chat Transports)"]
-    CLI --> MCP["internal/mcp (MCP 2026-07-28 Server & OAuth 2.1 Client)"]
-    CLI --> A2A["internal/a2a (A2A v1.0.1 + RFC 8785 JCS)"]
-    CLI --> CRON["internal/cron (Persistent SQLite/Postgres Leases)"]
+    CMD["cmd/rousseau<br/>Entry Point"] --> CLI["internal/cli<br/>Cobra CLI &amp; Setup Wizard"]
+    CLI --> CFG["internal/config<br/>YAML &amp; Env Precedence"]
+    CLI --> AGT["internal/agent<br/>Turn Loop · Compressor<br/>Decide · Daily Budget"]
+    CLI --> PROTO["Protocols &amp; Schedules<br/>internal/transport (9)<br/>internal/mcp · internal/a2a<br/>internal/cron"]
 
-    AGT --> GOV["internal/agent/{opa,approval,rbac,subagent} + internal/toolgate"]
-    AGT --> TLS["internal/tools/{builtin,sandbox,fsguard,integrations}"]
-    AGT --> LLM["internal/llm/* (6 Providers: Anthropic · Bedrock · Vertex · OpenAI · Ollama · claudecli)"]
-    AGT --> ST["internal/state/{sqlite,postgres} (Append-Only Schema v2)"]
-    AGT --> OBS["internal/observability/{redact,audit_egress}"]
+    AGT --> GOV["Governance &amp; Safety<br/>agent/opa · approval · rbac<br/>internal/toolgate"]
+    AGT --> TLS["Sandboxed Execution<br/>tools/builtin · sandbox<br/>fsguard · integrations"]
+    AGT --> LLM["6 LLM Providers<br/>Anthropic · Bedrock · Vertex<br/>OpenAI · Ollama · claudecli"]
+    AGT --> ST["State &amp; Audit<br/>state/sqlite · state/postgres<br/>observability/audit_egress"]
 
-    FORMAL["formal/ (51 Pure Lean 4.37.1 Theorems · 7 Pillars)"] -.->|"machine-checked invariants"| AGT
+    FORMAL["formal/<br/>51 Pure Lean 4.37.1 Theorems<br/>7 Pillars · 0 sorry"] -.->|"machine-checked"| AGT
     FORMAL -.->|"conformance tests"| ST
 ```
 

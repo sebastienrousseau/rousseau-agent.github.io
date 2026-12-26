@@ -262,14 +262,15 @@ fr_current: ""
 ## Architecture at a glance
 
 ```mermaid
-flowchart LR
-    T["9 Chat Transports"] --> S["Per-Sender Supervisor (pause / steer / cancel)"]
-    S --> R["Rate Limit + Daily Budget"]
-    R --> A["Governed Agent Loop"]
-    A <--> P["6 LLM Providers + Semantic Router"]
-    A <--> G["Fail-Closed OPA + Toolgate + nsjail/gVisor"]
-    A --> D["Schema-v2 SQLite/Postgres + HMAC Audit"]
-    D --> E["rousseau evidence (EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001)"]
+flowchart TD
+    T["9 Chat Transports<br/>WhatsApp · Signal · Telegram · Matrix<br/>Slack · Discord · iMessage · Email · SMS"]
+    T --> S["Per-Sender Turn Supervisor<br/>pause · steer · cancel"]
+    S --> R["Rate Limiter (10r/1m)<br/>&amp; Daily Per-Sender Budget"]
+    R --> A["Governed Agent Turn Loop<br/>Single O(1) FTS5 Recall"]
+    A <--> P["6 LLM Providers<br/>+ Semantic Router (53.3% savings)"]
+    A <--> G["Fail-Closed OPA + Toolgate<br/>+ nsjail / gVisor Sandbox"]
+    A --> D["Append-Only Schema-v2 Store<br/>SQLite (1 fsync/turn) or Postgres<br/>+ HMAC-SHA256 Audit Chain"]
+    D --> E["rousseau evidence<br/>EU AI Act · DORA · HIPAA<br/>SOC 2 · ISO 27001"]
 ```
 
 ## Layered architecture

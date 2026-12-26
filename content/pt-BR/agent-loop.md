@@ -200,22 +200,21 @@ A função `Agent.Turn` está definida em `internal/agent/agent.go`. Em prosa, u
 flowchart TD
     Start["Turn(ctx, session)"] --> Guard{"Session empty?"}
     Guard -->|"yes"| ErrEmpty["Return ErrEmptySession"]
-    Guard -->|"no"| Recall["Single O(1) FTS5 Recall & Skills Load"]
-    Recall --> Comp["LLMCompressor.Compress (optional, sets CacheableMessages)"]
-    Comp --> Budget{"Daily per-sender budget OK?"}
+    Guard -->|"no"| Recall["Single O(1) FTS5 Recall<br/>&amp; Skills Load"]
+    Recall --> Comp["LLMCompressor.Compress<br/>(sets CacheableMessages)"]
+    Comp --> Budget{"Daily per-sender<br/>budget OK?"}
     Budget -->|"exceeded"| ErrBudget["Return ErrBudgetExceeded"]
-    Budget -->|"within limit"| Iter["Build Request (System + Messages + ToolDefs)"]
+    Budget -->|"within limit"| Iter["Build Request<br/>System + Messages + Tools"]
     Iter --> Call["provider.Complete(ctx, req)"]
     Call --> Append["session.Append(resp.Message)"]
     Append --> Stop{"resp.StopReason"}
-    Stop -->|"StopEndTurn"| Save["Append-Only Schema-v2 Save + HMAC Audit"]
-    Save --> Done["Return Response"]
-    Stop -->|"StopToolUse"| Policy{"OPA + Approver + Toolgate"}
-    Policy -->|"denied"| Deny["Append Tool Denial Result"] --> NextIter
-    Policy -->|"approved"| Exec["Execute Tools (Bounded Parallel Read-Only / nsjail + gVisor)"] --> NextIter
-    NextIter{"Iterations < MaxIterations?"}
+    Stop -->|"StopEndTurn"| Save["Append-Only Schema-v2 Save<br/>+ HMAC-SHA256 Audit"] --> Done["Return Response"]
+    Stop -->|"StopToolUse"| Policy{"OPA + Approver<br/>+ Toolgate"}
+    Policy -->|"denied"| Deny["Append Denial Result"] --> NextIter
+    Policy -->|"approved"| Exec["Execute Tools<br/>Parallel Read-Only /<br/>nsjail + gVisor Sandbox"] --> NextIter
+    NextIter{"Iterations &lt;<br/>MaxIterations?"}
     NextIter -->|"yes"| Iter
-    NextIter -->|"no"| ErrLoop["Return ErrMaxIterations / ErrToolLoop"]
+    NextIter -->|"no"| ErrLoop["Return ErrMaxIterations<br/>or ErrToolLoop"]
 ```
 
 ### Backpressure e cancelamento

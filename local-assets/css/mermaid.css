@@ -1,28 +1,29 @@
 /* SPDX-License-Identifier: MIT
  * MermaidJS diagram styling tuned to the Opensource theme tokens
  * (charcoal #1C1C1E, signal/burnt orange #7F2805 / #FFA683, stone #D8D4CC,
- * paper #F0EEE9). Clears WCAG 2.2 AAA in both light and dark modes.
+ * paper #F0EEE9). Sized for effortless full-column legibility in light & dark.
  */
 
 pre.mermaid {
   background: var(--surface, #FAF9F6) !important;
   border: 1px solid var(--line-soft, #D8D4CC) !important;
   border-radius: 12px !important;
-  padding: 1.5rem 1.25rem !important;
-  margin: 1.618rem auto !important;
-  width: 100%;
-  max-width: 100%;
+  padding: 1.75rem 1.25rem !important;
+  margin: 1.75rem auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
   overflow-x: auto;
   text-align: center;
   color: var(--ink, #1C1C1E);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 pre.mermaid svg {
-  max-width: 100%;
-  height: auto;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
   display: block;
   margin: 0 auto;
 }
@@ -35,15 +36,15 @@ pre.mermaid svg .node polygon,
 pre.mermaid svg .node path {
   fill: var(--bg, #F0EEE9) !important;
   stroke: var(--accent, #7F2805) !important;
-  stroke-width: 1.5px !important;
+  stroke-width: 1.75px !important;
 }
 
 pre.mermaid svg .cluster rect {
   fill: var(--bg-soft, #E7E3DC) !important;
   stroke: var(--line, #7E7972) !important;
-  stroke-width: 1.25px !important;
-  rx: 8px;
-  ry: 8px;
+  stroke-width: 1.5px !important;
+  rx: 10px;
+  ry: 10px;
 }
 
 pre.mermaid svg .nodeLabel,
@@ -58,13 +59,19 @@ pre.mermaid svg .label text,
 pre.mermaid svg text {
   color: var(--ink, #1C1C1E) !important;
   fill: var(--ink, #1C1C1E) !important;
+  font-weight: 500;
+}
+
+pre.mermaid svg .cluster-label span,
+pre.mermaid svg .cluster-label p {
+  font-weight: 700 !important;
 }
 
 /* Flowchart edges and edge labels */
 pre.mermaid svg .edgePath .path,
 pre.mermaid svg .flowchart-link {
   stroke: var(--ink-soft, #3A3936) !important;
-  stroke-width: 1.6px !important;
+  stroke-width: 1.75px !important;
 }
 
 pre.mermaid svg .arrowheadPath,
@@ -81,12 +88,15 @@ pre.mermaid svg .edgeLabel p {
   background-color: var(--surface, #FAF9F6) !important;
   fill: var(--surface, #FAF9F6) !important;
   color: var(--ink, #1C1C1E) !important;
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 /* Sequence diagrams */
 pre.mermaid svg .actor {
   fill: var(--bg, #F0EEE9) !important;
   stroke: var(--accent, #7F2805) !important;
+  stroke-width: 1.75px !important;
 }
 
 pre.mermaid svg text.actor > tspan,
@@ -106,6 +116,7 @@ pre.mermaid svg .loopLine {
 pre.mermaid svg .messageLine0,
 pre.mermaid svg .messageLine1 {
   stroke: var(--ink-soft, #3A3936) !important;
+  stroke-width: 1.75px !important;
   fill: none !important;
 }
 
