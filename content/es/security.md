@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -346,7 +346,7 @@ No se implementan primitivas criptográficas personalizadas en este proyecto.
 
 ## Divulgación
 
-Reporta de forma privada mediante [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new). **No** abras un issue público para reportes con impacto de seguridad.
+Reporta de forma privada mediante [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new). **No** abras un issue público para reportes con impacto de seguridad.
 
 Incluye:
 

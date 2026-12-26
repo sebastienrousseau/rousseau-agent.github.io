@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -326,69 +326,20 @@ sponsor_1: "EU AI Act & DORA"
 sponsor_2: "HIPAA & SOC 2"
 sponsor_3: "ISO 27001 Evidence"
 sponsor_4: "Air-Gapped Perimeter"
-sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary — no licence server."
+sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
 sponsor_label: "Contact for enterprise support"
 sponsor_href: "contact/"
 closing_title: "Deploy inside your perimeter."
 closing_lead: "Apache-2.0 OR MIT open core. Single static Go binary. Formally verified with 51 Lean 4 theorems and zero telemetry."
 # End of theme chrome.
 ---
-
-<section class="os-band">
-<div class="container prose stack">
-
-## Selbstgehosteter, containernativer, MCP-nativer Coding-Agent
-
-**rousseau-agent** ist ein Go-Coding-Assistent, der dort läuft, wo Ihr Code läuft. Der Daemon, die Auth-Materialien und der Modell-Traffic bleiben auf Hardware, die der Betreiber kontrolliert. **9 Transporte · 5 LLM-Anbieter · SLSA-3 · cosign · SBOM.**
-
-```sh
-rousseau chat
-```
-
-Dieser eine Befehl startet eine Bubble-Tea-TUI, die von dem LLM-Anbieter Ihrer Wahl versorgt wird. Nichts verlässt Ihr Netzwerk-Perimeter außer dem Anbieter-Aufruf selbst.
-
-## Drei Säulen
-
-### Enterprise-gehärtet
-
-- **SLSA Level 3** Build-Provenienz über `slsa-framework/slsa-github-generator`.
-- **cosign** keyless-Signaturen auf jeder Release-Checksummen-Datei, verifizierbar gegen das Sigstore-Transparency-Log.
-- **CycloneDX** JSON-SBOM zu jedem Release beigelegt.
-- **Reproduzierbare Builds**, in CI auf einem frischen Checkout verifiziert.
-- Rootless-Podman mit `ReadOnly=true`, `DropCapability=all`, `NoNewPrivileges=true`, Standard-seccomp-Filter, Non-Root-UID 1000, `keep-id`-User-Namespace-Mapping.
-- 18-Linter-`golangci-lint`-v2-Gate, CodeQL (Go), `govulncheck` bei jedem CI-Lauf, Dependabot für `gomod` und `github-actions`.
-
-### Multimodale Reichweite
-
-Neun Chat-Transporte hinter einem Daemon:
-
-- [WhatsApp](/de/transports/whatsapp/) (`go.mau.fi/whatsmeow`, Signal-Protokoll-kompatibel)
-- [Signal](/de/transports/signal/) (`signal-cli`-JSON-RPC-Subprozess)
-- [Telegram](/de/transports/telegram/) (Bot-API-Long-Polling)
-- [Matrix](/de/transports/matrix/) (Client-Server-API)
-- [Slack](/de/transports/slack/) (Socket Mode, keine öffentliche HTTP-Oberfläche)
-- [Discord](/de/transports/discord/) (Gateway v10)
-- [iMessage](/de/transports/imessage/) (BlueBubbles-HTTP-Polling)
-- [Email](/de/transports/email/) (IMAP + SMTP)
-- [SMS](/de/transports/sms/) (Twilio oder Vonage, nur Versand)
-
-### Modell-agnostisch
-
-Fünf LLM-Anbieter-Familien, eine `agent.Provider`-Schnittstelle:
-
-- [claudecli](/de/providers/claudecli/) — Subprozess auf Ihre lokale `claude`-CLI, erbt deren Authentifizierung.
-- [Anthropic](/de/providers/anthropic/) — direkte API mit ephemeren Prompt-Cache-Markern.
-- [AWS Bedrock](/de/providers/bedrock/) — Standard-AWS-Credential-Chain.
-- [Google Vertex AI](/de/providers/vertex/) — Service-Account-JSON oder ADC.
-- [OpenAI-kompatibel](/de/providers/openai-compatible/) — OpenAI, OpenRouter, Ollama, vLLM, LM Studio.
-
-## Wohin als Nächstes
-
-- [Erste Schritte](/de/getting-started/) — installieren, erster Start, erster Transport.
-- [Konfiguration](/de/configuration/) — jedes Feld in `internal/config/config.go`.
-- [Bereitstellung](/de/deployment/) — Rootless-Podman + Quadlet, Kubernetes-Hinweis.
-- [Sicherheit](/de/security/) — Supply-Chain-Posture, Trust-Modell, cosign-Rezept.
-- [Konzepte](/de/concepts/) — Agent-Loop, Session-Store, MCP, Cron, Skills.
-
+<section class="faq band" id="questions" aria-labelledby="questions-heading">
+<div class="container">
+<h2 id="questions-heading" class="faq-title">Häufige Fragen</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Ist rousseau-agent kostenlos und Open Source?</summary><div class="faq-answer"><p>Ja. Der vollständige Daemon (9 Chat-Transporte, 6 LLM-Anbieter, MCP 2026-07-28, A2A v1.0.1, OPA-Richtlinien, nsjail/gVisor-Sandbox, HMAC-Audit-Log und 51 Lean-4-Beweise) steht unter <code>Apache-2.0 OR MIT</code>. Enterprise-Funktionen (SSO, SIEM-Export, RBAC) werden offline per Ed25519-Schlüssel freigeschaltet.</p></div></details>
+<details class="faq-item"><summary>Was decken die 51 formalen Lean-4-Beweise ab?</summary><div class="faq-answer"><p>Die reine Lean-4.37.1-Suite (<code>formal/</code>, ohne <code>sorry</code> oder eigene Axiome) verifiziert Invarianten in sieben Säulen, ergänzt durch 18 Go-Konformitätstests, 96,55 % Testabdeckung ohne Ausnahmen, OpenSSF Passing Badge (18737) und Scorecard 8.8/10. Siehe <a href="/de/security/">Sicherheit</a>.</p></div></details>
+<details class="faq-item"><summary>Sendet rousseau-agent Telemetrie?</summary><div class="faq-answer"><p>Niemals. Keine SaaS-Steuerungsebene, kein Lizenzserver, keine Analyse-Endpunkte. Mit lokalem Ollama oder vLLM ist vollständiger Air-Gap-Betrieb möglich.</p></div></details>
+</div>
 </div>
 </section>

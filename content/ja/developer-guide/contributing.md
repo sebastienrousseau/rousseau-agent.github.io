@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -278,7 +278,7 @@ rousseau は [セマンティックバージョニング](/ja/getting-started/up
 
 ## セキュリティ開示
 
-**セキュリティレポートについて公開 Issue を開かないでください。** [セキュリティポリシー](/ja/security/) に従って [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) から報告してください。72 時間以内に受領します。
+**セキュリティレポートについて公開 Issue を開かないでください。** [セキュリティポリシー](/ja/security/) に従って [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) から報告してください。72 時間以内に受領します。
 
 ## 次に
 

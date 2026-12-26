@@ -12,7 +12,7 @@ charset: "utf-8"
 cname: "rousseau-agent.com"
 copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "2026-12-26"
-description: "Single-binary, self-hosted Go AI agent daemon (v0.0.24): 9 chat transports, 6 LLM providers, 51 Lean 4 formal proofs, 96.55% coverage, OpenSSF Passing badge (18737), Scorecard 8.8/10, SLSA L3 & MCP."
+description: "Single-binary self-hosted Go AI agent daemon (v0.0.24): 9 transports, 6 providers, 51 Lean 4 proofs, 96.55% coverage, OpenSSF Passing, Scorecard 8.8."
 download: ""
 format-detection: "telephone=no"
 hreflang: "en"
@@ -93,7 +93,7 @@ twitter_description: "Self-hosted Go AI agent daemon: 9 chat transports, 6 LLM p
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
-twitter_title: "rousseau-agent — self-hosted coding agent"
+twitter_title: "rousseau-agent: self-hosted coding agent"
 twitter_url: "https://rousseau-agent.com"
 
 # Humans.txt
@@ -326,7 +326,7 @@ sponsor_1: "EU AI Act & DORA"
 sponsor_2: "HIPAA & SOC 2"
 sponsor_3: "ISO 27001 Evidence"
 sponsor_4: "Air-Gapped Perimeter"
-sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary — no licence server."
+sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
 sponsor_label: "Contact for enterprise support"
 sponsor_href: "contact/"
 closing_title: "Deploy inside your perimeter."
@@ -338,10 +338,12 @@ closing_lead: "Apache-2.0 OR MIT open core. Single static Go binary. Formally ve
 <div class="container">
 <h2 id="questions-heading" class="faq-title">Questions</h2>
 <div class="faq-list">
-<details class="faq-item"><summary>Is rousseau-agent free and open source?</summary><div class="faq-answer"><p>Yes. The full daemon—all nine chat transports, six LLM providers, MCP 2026-07-28, A2A v1.0.1, OPA policy, nsjail/gVisor sandboxing, HMAC audit chain, and 51 Lean 4 formal proofs—is dual-licensed under <code>Apache-2.0 OR MIT</code>. Optional Enterprise features (OIDC/SAML SSO, SIEM audit egress, and RBAC/multi-party approvals) unlock inside the same static binary via an offline Ed25519 key with zero phone-home checks.</p></div></details>
-<details class="faq-item"><summary>What do the 51 Lean 4 formal proofs cover?</summary><div class="faq-answer"><p>The pure Lean 4.37.1 proof suite (<code>formal/</code>, zero <code>sorry</code>, zero custom axioms) machine-checks invariants across seven pillars—Functionalities, Speed, Performance, Resilience, Stability, Security, and Efficiency—backed by 18 Go runtime conformance tests and gated as a required check on <code>main</code>. See <a href="/security/">Security &amp; Formal Verification</a>.</p></div></details>
+<details class="faq-item"><summary>Is rousseau-agent free and open source?</summary><div class="faq-answer"><p>Yes. The full daemon, all nine chat transports, six LLM providers, MCP 2026-07-28, A2A v1.0.1, OPA policy, nsjail/gVisor sandboxing, HMAC audit chain, and 51 Lean 4 formal proofs, is dual-licensed under <code>Apache-2.0 OR MIT</code>. Optional Enterprise features (OIDC/SAML SSO, SIEM audit egress, and RBAC/multi-party approvals) unlock inside the same static binary via an offline Ed25519 key with zero phone-home checks.</p></div></details>
+<details class="faq-item"><summary>What do the 51 Lean 4 formal proofs cover?</summary><div class="faq-answer"><p>The pure Lean 4.37.1 proof suite (<code>formal/</code>, zero <code>sorry</code>, zero custom axioms) machine-checks invariants across seven pillars, Functionalities, Speed, Performance, Resilience, Stability, Security, and Efficiency, backed by 18 Go runtime conformance tests and gated as a required check on <code>main</code>. See <a href="/security/">Security &amp; Formal Verification</a>.</p></div></details>
 <details class="faq-item"><summary>How do I verify a downloaded binary or container image?</summary><div class="faq-answer"><p>Every release publishes SHA-256 checksums, Cosign keyless signatures, CycloneDX/SPDX SBOMs, and SLSA Level 3 provenance. The <a href="/security/">security guide</a> lists the exact <code>cosign verify-blob</code> and <code>sha256sum -c</code> commands, and <code>scripts/install.sh</code> verifies both automatically.</p></div></details>
-<details class="faq-item"><summary>Does rousseau-agent send any telemetry or require a cloud account?</summary><div class="faq-answer"><p>Never. There is no SaaS control plane, no analytics endpoint, and no licence server. The only outbound traffic is to the LLM provider and chat transports you explicitly enable—or none at all when pointed at local Ollama or vLLM.</p></div></details>
+<details class="faq-item"><summary>Does rousseau-agent send any telemetry or require a cloud account?</summary><div class="faq-answer"><p>Never. There is no SaaS control plane, no analytics endpoint, and no licence server. The only outbound traffic is to the LLM provider and chat transports you explicitly enable, or none at all when pointed at local Ollama or vLLM.</p></div></details>
+<details class="faq-item"><summary>How does rousseau-agent compare to hosted agent SaaS and Python/Node agent frameworks?</summary><div class="faq-answer"><p>rousseau-agent compiles to a single static Go binary (25.2 MB lite / 80 MB full, zero libc or runtime dependencies) with measured 1.0 fsyncs/turn (47 KB WAL), 1.0 recalls/turn, 100.0% red-team escalation with 0.0% false positives, 53.3% semantic-routing cost savings, 51 Lean 4.37.1 formal proofs, 96.55% zero-exemption coverage, OpenSSF Passing badge (18737), and Scorecard 8.8/10. Everything runs inside your perimeter with zero SaaS dependency.</p></div></details>
+<details class="faq-item"><summary>Which compliance frameworks does rousseau evidence support?</summary><div class="faq-answer"><p>Running <code>rousseau evidence</code> packages HMAC-chained audit logs, OPA policy decisions, calibrated decision records (Brier/ECE), and deployment hardening checks into offline auditor bundles mapped to EU AI Act, DORA, HIPAA, SOC 2, and ISO 27001.</p></div></details>
 </div>
 </div>
 </section>

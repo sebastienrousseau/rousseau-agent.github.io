@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -41,7 +41,7 @@ description: "rousseau-agent's MCP server exposes its tools and sessions over st
 keywords: "MCP, Model Context Protocol, JSON-RPC, stdio, Claude Desktop, tools, sessions"
 layout: "page"
 permalink: "https://rousseau-agent.com/zh-Hans/mcp/"
-subtitle: "基于 stdio 的 JSON-RPC 2.0，规范修订版 2024-11-05。"
+subtitle: "基于 stdio 的 JSON-RPC 2.0，规范修订版 2026-07-28 (with fallback to 2024-11-05)。"
 tags: "MCP, reference"
 title: "MCP 服务器"
 
@@ -109,7 +109,7 @@ site_software: "SSG, Rust"
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
 eyebrow: "Reference"
 headline: "MCP 服务器"
-lead: "基于 stdio 的 JSON-RPC 2.0，规范修订版 2024-11-05。"
+lead: "基于 stdio 的 JSON-RPC 2.0，规范修订版 2026-07-28 (with fallback to 2024-11-05)。"
 crumb_label: "MCP 服务器"
 edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/zh-Hans/mcp.md"
 issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20zh-Hans/mcp.md"
@@ -188,7 +188,7 @@ fr_current: ""
 
 ## 线协议
 
-`rousseau mcp` 会启动一个 MCP 服务器，通过 stdio 使用 JSON-RPC 2.0 通信，遵循 [Model Context Protocol](https://modelcontextprotocol.io) 规范修订版 **2024-11-05**（在 `internal/mcp/protocol.go` 的 `ProtocolVersion` 中声明）。
+`rousseau mcp` 会启动一个 MCP 服务器，通过 stdio 使用 JSON-RPC 2.0 通信，遵循 [Model Context Protocol](https://modelcontextprotocol.io) 规范修订版 **2026-07-28 (with fallback to 2024-11-05)**（在 `internal/mcp/protocol.go` 的 `ProtocolVersion` 中声明）。
 
 - stdin 上每行一个请求（`bufio.Scanner` 每行最多读取 8 MiB）。
 - stdout 上每行一个响应（`json.NewEncoder` 输出以换行分隔的 JSON）。
@@ -244,13 +244,13 @@ Rousseau 的 `Server.dispatch`（`internal/mcp/server.go` 第 112 行）路由�
 客户端发送：
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
 ```
 
 服务器响应：
 
 ```json
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
 ```
 
 `listChanged: false` 因为 rousseau 的工具集合在进程启动时是静态的 —— 没有运行时的增减。

@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -197,7 +197,7 @@ fr_current: ""
 
 **请勿** 为涉及安全的报告提交公开 issue。请发送邮件：
 
-[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new)
+[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new)
 
 确认 SLA：72 小时。完整披露 SLA 表格位于 [安全页面](/zh-Hans/security/)。
 

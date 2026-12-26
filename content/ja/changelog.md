@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 keywords: "changelog, release notes, versions, snapshot"
 layout: "page"
 permalink: "https://rousseau-agent.com/ja/changelog/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -190,7 +190,7 @@ fr_current: ""
 
 - **9 種類のチャットトランスポート。** WhatsApp、Signal、Telegram、Matrix、Slack、Discord、iMessage、Email、SMS。
 - **5 種類の LLM プロバイダ。** claudecli、Anthropic 直接、AWS Bedrock、Google Vertex AI、OpenAI 互換。
-- **MCP サーバー。** JSON-RPC 2.0 over stdio、仕様リビジョン 2024-11-05。
+- **MCP サーバー。** JSON-RPC 2.0 over stdio、仕様リビジョン 2026-07-28 (with fallback to 2024-11-05)。
 - **SLSA レベル 3** のビルドプロビナンス、cosign 署名付きリリースチェックサム、CycloneDX SBOM。
 - モジュール全体で **76% のテストカバレッジ** (コアパッケージは 85〜100%)。
 - **オープンな Dependabot アラート 0 件。**
@@ -211,4 +211,4 @@ fr_current: ""
 ## フィードバックの送り先
 
 - バグと機能要望: GitHub Issues。
-- セキュリティ: [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) ([/security/](/ja/security/) を参照)。
+- セキュリティ: [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) ([/security/](/ja/security/) を参照)。

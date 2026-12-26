@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -326,69 +326,20 @@ sponsor_1: "EU AI Act & DORA"
 sponsor_2: "HIPAA & SOC 2"
 sponsor_3: "ISO 27001 Evidence"
 sponsor_4: "Air-Gapped Perimeter"
-sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary — no licence server."
+sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
 sponsor_label: "Contact for enterprise support"
 sponsor_href: "contact/"
 closing_title: "Deploy inside your perimeter."
 closing_lead: "Apache-2.0 OR MIT open core. Single static Go binary. Formally verified with 51 Lean 4 theorems and zero telemetry."
 # End of theme chrome.
 ---
-
-<section class="os-band">
-<div class="container prose stack">
-
-## セルフホスト・コンテナネイティブ・MCP ネイティブなコーディングエージェント
-
-**rousseau-agent** は、あなたのコードが動く場所で動く Go 製のコーディングアシスタントです。デーモン、認証情報、モデルとの通信は、すべて運用側が管理するハードウェア上に留まります。**9 種類のトランスポート・5 種類の LLM プロバイダ・SLSA-3・cosign・SBOM。**
-
-```sh
-rousseau chat
-```
-
-このコマンド一つで、設定した LLM プロバイダに接続された Bubble Tea 製の TUI が起動します。ネットワーク境界を越えるのは、プロバイダへの API 呼び出しそのものだけです。
-
-## 3 つの柱
-
-### エンタープライズ向けに硬化
-
-- **SLSA レベル 3** のビルド来歴を `slsa-framework/slsa-github-generator` で提供。
-- 各リリースのチェックサムファイルに対する **cosign** キーレス署名。Sigstore のトランスパレンシログで検証可能。
-- 各リリースに **CycloneDX** の JSON SBOM を同梱。
-- CI 上でクリーンチェックアウトから **再現可能なビルド** を検証。
-- rootless Podman を `ReadOnly=true`、`DropCapability=all`、`NoNewPrivileges=true`、デフォルトの seccomp フィルタ、非 root の UID 1000、`keep-id` ユーザーネームスペースマッピングで運用。
-- 18 のリンタを束ねた `golangci-lint` v2 ゲート、CodeQL (Go)、CI 実行毎の `govulncheck`、`gomod` と `github-actions` の Dependabot。
-
-### マルチモーダルな到達範囲
-
-9 種類のチャットトランスポートが 1 つのデーモンの背後で動作します:
-
-- [WhatsApp](/ja/transports/whatsapp/) (`go.mau.fi/whatsmeow`、Signal プロトコル互換)
-- [Signal](/ja/transports/signal/) (`signal-cli` の JSON-RPC サブプロセス)
-- [Telegram](/ja/transports/telegram/) (Bot API のロングポーリング)
-- [Matrix](/ja/transports/matrix/) (クライアント/サーバー API)
-- [Slack](/ja/transports/slack/) (Socket Mode、公開 HTTP 面なし)
-- [Discord](/ja/transports/discord/) (Gateway v10)
-- [iMessage](/ja/transports/imessage/) (BlueBubbles の HTTP ポーリング)
-- [Email](/ja/transports/email/) (IMAP + SMTP)
-- [SMS](/ja/transports/sms/) (Twilio または Vonage、送信専用)
-
-### モデル非依存
-
-5 種類の LLM プロバイダ・ファミリを、1 つの `agent.Provider` インターフェースで扱います:
-
-- [claudecli](/ja/providers/claudecli/) — ローカルの `claude` CLI へのサブプロセス。認証はそちらから継承。
-- [Anthropic](/ja/providers/anthropic/) — 直接の API。エフェメラルなプロンプトキャッシュマーカー付き。
-- [AWS Bedrock](/ja/providers/bedrock/) — 標準の AWS クレデンシャルチェーン。
-- [Google Vertex AI](/ja/providers/vertex/) — サービスアカウント JSON または ADC。
-- [OpenAI 互換](/ja/providers/openai-compatible/) — OpenAI、OpenRouter、Ollama、vLLM、LM Studio。
-
-## 次に読むもの
-
-- [はじめに](/ja/getting-started/) — インストール、初回実行、最初のトランスポート。
-- [設定](/ja/configuration/) — `internal/config/config.go` のすべてのフィールド。
-- [デプロイ](/ja/deployment/) — rootless Podman + Quadlet、Kubernetes に関するメモ。
-- [セキュリティ](/ja/security/) — サプライチェーン、信頼モデル、cosign の手順。
-- [コンセプト](/ja/concepts/) — エージェントループ、セッションストア、MCP、cron、スキル。
-
+<section class="faq band" id="questions" aria-labelledby="questions-heading">
+<div class="container">
+<h2 id="questions-heading" class="faq-title">よくある質問</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>rousseau-agent は無料のオープンソースですか？</summary><div class="faq-answer"><p>はい。9つのチャットトランスポート、6つのLLMプロバイダー、MCP 2026-07-28、A2A v1.0.1、OPAポリシー、nsjail/gVisorサンドボックス、HMAC監査ログ、51個のLean 4形式証明を含む全コア機能は <code>Apache-2.0 OR MIT</code> デュアルライセンスです。Enterprise機能（SSO、SIEM出力、RBAC）は同一バイナリ内でオフラインEd25519鍵により有効化されます。</p></div></details>
+<details class="faq-item"><summary>51個の Lean 4 形式証明は何を保証しますか？</summary><div class="faq-answer"><p>純粋な Lean 4.37.1 証明スイート（<code>formal/</code>、sorry 0、独自公理 0）が7つの柱の不変条件を機械検証し、18個のGo適合テスト、96.55%の例外なしカバレッジ、OpenSSF Passing バッジ（18737）、Scorecard 8.8/10 と組み合わせて品質を担保します。<a href="/ja/security/">セキュリティ</a>を参照してください。</p></div></details>
+<details class="faq-item"><summary>テレメトリや外部ライセンス確認はありますか？</summary><div class="faq-answer"><p>一切ありません。SaaSコントロールプレーンやライセンスサーバーは不要で、ローカルの Ollama や vLLM と組み合わせれば完全エアギャップ運用が可能です。</p></div></details>
+</div>
 </div>
 </section>

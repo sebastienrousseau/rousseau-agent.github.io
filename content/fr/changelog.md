@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 keywords: "changelog, release notes, versions, snapshot"
 layout: "page"
 permalink: "https://rousseau-agent.com/fr/changelog/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -205,8 +205,8 @@ label_made_with: "Construit avec Static Site Generator"
 Premier instantané public. Points saillants de ce qui est livré aujourd'hui :
 
 - **Neuf transports chat.** WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email, SMS.
-- **Cinq fournisseurs LLM.** claudecli, Anthropic direct, AWS Bedrock, Google Vertex AI, compatible OpenAI.
-- **Serveur MCP.** JSON-RPC 2.0 sur stdio, révision de spec 2024-11-05.
+- **Six fournisseurs LLM.** claudecli, Anthropic direct, AWS Bedrock, Google Vertex AI, compatible OpenAI.
+- **Serveur MCP.** JSON-RPC 2.0 sur stdio, révision de spec 2026-07-28 (with fallback to 2024-11-05).
 - **Provenance de build SLSA niveau 3**, checksums de release signés cosign, SBOM CycloneDX.
 - **76 % de couverture de tests** sur le module (les packages cœur sont à 85–100 %).
 - **Zéro alerte Dependabot ouverte.**
@@ -227,4 +227,4 @@ Chaque commit utilise [Conventional Commits](https://www.conventionalcommits.org
 ## Où déposer les retours
 
 - Bugs et demandes de fonctionnalités : GitHub issues.
-- Sécurité : [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) (voir [/security/](/fr/security/)).
+- Sécurité : [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) (voir [/security/](/fr/security/)).

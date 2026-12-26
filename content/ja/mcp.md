@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -41,7 +41,7 @@ description: "rousseau-agent's MCP server exposes its tools and sessions over st
 keywords: "MCP, Model Context Protocol, JSON-RPC, stdio, Claude Desktop, tools, sessions"
 layout: "page"
 permalink: "https://rousseau-agent.com/ja/mcp/"
-subtitle: "stdio 上の JSON-RPC 2.0、仕様リビジョン 2024-11-05。"
+subtitle: "stdio 上の JSON-RPC 2.0、仕様リビジョン 2026-07-28 (with fallback to 2024-11-05)。"
 tags: "MCP, reference"
 title: "MCP サーバー"
 
@@ -109,7 +109,7 @@ site_software: "SSG, Rust"
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
 eyebrow: "Reference"
 headline: "MCP サーバー"
-lead: "stdio 上の JSON-RPC 2.0、仕様リビジョン 2024-11-05。"
+lead: "stdio 上の JSON-RPC 2.0、仕様リビジョン 2026-07-28 (with fallback to 2024-11-05)。"
 crumb_label: "MCP サーバー"
 edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/ja/mcp.md"
 issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20ja/mcp.md"
@@ -188,7 +188,7 @@ fr_current: ""
 
 ## ワイヤーフォーマット
 
-`rousseau mcp` は、[Model Context Protocol](https://modelcontextprotocol.io) 仕様のリビジョン **2024-11-05** (`internal/mcp/protocol.go` の `ProtocolVersion` で宣言) に従い、stdio 上で JSON-RPC 2.0 を扱う MCP サーバーを起動します。
+`rousseau mcp` は、[Model Context Protocol](https://modelcontextprotocol.io) 仕様のリビジョン **2026-07-28 (with fallback to 2024-11-05)** (`internal/mcp/protocol.go` の `ProtocolVersion` で宣言) に従い、stdio 上で JSON-RPC 2.0 を扱う MCP サーバーを起動します。
 
 - stdin では 1 行につき 1 リクエスト (`bufio.Scanner` は 1 行あたり最大 8 MiB を読み取ります)。
 - stdout では 1 行につき 1 レスポンス (`json.NewEncoder` が改行区切りの JSON を出力します)。
@@ -244,13 +244,13 @@ Rousseau の `Server.dispatch` (`internal/mcp/server.go` 112 行目) は次の�
 クライアントの送信:
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
 ```
 
 サーバーの応答:
 
 ```json
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
 ```
 
 `listChanged: false` は、rousseau のツールセットがプロセス起動時点で静的であり、実行時の追加/削除がないためです。

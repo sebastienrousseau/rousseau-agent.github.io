@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Architecture overview of rousseau-agent: agent loop, transport interface, tool registry, approval policies, SQLite session store, MCP server, cron scheduler, skills loader."
+description: "Core architecture of rousseau-agent: governed agent loop, 9 transports, 6 LLM providers, OPA toolgate, append-only store, MCP 2026-07-28, and cron."
 keywords: "architecture, agent loop, session, transport, tool registry, approval, MCP, cron, skills, compression, FTS5"
 layout: "page"
 permalink: "https://rousseau-agent.com/concepts/"
@@ -360,7 +360,7 @@ Deny reasons are surfaced back to the model as `tool_result` errors, so the mode
 
 ## MCP server
 
-`internal/mcp/server.go` is a JSON-RPC 2.0 server over stdio, spec revision **2024-11-05**. `rousseau mcp` starts it. Register tools with `server.Register(mcp.ToolSpec{...})` and let a client (Claude Desktop, an IDE extension, another agent) drive them.
+`internal/mcp/server.go` is a JSON-RPC 2.0 server over stdio, spec revision **2026-07-28 (with fallback to 2024-11-05)**. `rousseau mcp` starts it. Register tools with `server.Register(mcp.ToolSpec{...})` and let a client (Claude Desktop, an IDE extension, another agent) drive them.
 
 Tool failures are surfaced through the `content` channel with `isError=true`, not the JSON-RPC error channel — this is what MCP hosts expect.
 

@@ -196,7 +196,7 @@ label_community = "开发"
 label_faq = "故障排除"
 migration_label = "部署"
 
-# Shared Opensource home page layout fields (v0.0.24 — 26 December 2026).
+# Shared Opensource home page layout fields (v0.0.24: 26 December 2026).
 [layout.index.default]
 eyebrow = "Open source · Go 1.26 · Apache-2.0 OR MIT"
 headline = "Governed AI agents, inside your perimeter."
@@ -362,7 +362,7 @@ sponsor_1 = "EU AI Act & DORA"
 sponsor_2 = "HIPAA & SOC 2"
 sponsor_3 = "ISO 27001 Evidence"
 sponsor_4 = "Air-Gapped Perimeter"
-sponsors_note = "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary — no licence server."
+sponsors_note = "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
 sponsor_label = "Contact for enterprise support"
 sponsor_href = "contact/"
 

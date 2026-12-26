@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -197,7 +197,7 @@ https://github.com/sebastienrousseau/rousseau-agent/issues で Issue を作成�
 
 セキュリティに影響するレポートについては、公開 Issue を作成 **しないでください**。以下にメールしてください:
 
-[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new)
+[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new)
 
 受領 SLA: 72 時間。完全開示の SLA 表は [セキュリティページ](/ja/security/) にあります。
 

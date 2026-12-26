@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 keywords: "changelog, release notes, versions, snapshot"
 layout: "page"
 permalink: "https://rousseau-agent.com/de/changelog/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -189,8 +189,8 @@ fr_current: ""
 Erste öffentliche Momentaufnahme. Höhepunkte dessen, was heute ausgeliefert wird:
 
 - **Neun Chat-Transporte.** WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email, SMS.
-- **Fünf LLM-Anbieter.** claudecli, Anthropic direkt, AWS Bedrock, Google Vertex AI, OpenAI-kompatibel.
-- **MCP-Server.** JSON-RPC 2.0 über stdio, Spezifikations-Revision 2024-11-05.
+- **Sechs LLM-Anbieter.** claudecli, Anthropic direkt, AWS Bedrock, Google Vertex AI, OpenAI-kompatibel.
+- **MCP-Server.** JSON-RPC 2.0 über stdio, Spezifikations-Revision 2026-07-28 (with fallback to 2024-11-05).
 - **SLSA Level 3** Build-Provenienz, cosign-signierte Release-Prüfsummen, CycloneDX-SBOM.
 - **76 % Testabdeckung** über das Modul (Kernpakete liegen bei 85–100 %).
 - **Null offene Dependabot-Warnungen.**
@@ -211,4 +211,4 @@ Jeder Commit verwendet [Conventional Commits](https://www.conventionalcommits.or
 ## Wohin mit Feedback
 
 - Bugs und Feature-Wünsche: GitHub-Issues.
-- Sicherheit: [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) (siehe [/security/](/de/security/)).
+- Sicherheit: [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) (siehe [/security/](/de/security/)).

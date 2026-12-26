@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -301,7 +301,7 @@ Les motifs de refus sont renvoyés au modèle sous forme d'erreurs `tool_result`
 
 ## Serveur MCP
 
-`internal/mcp/server.go` est un serveur JSON-RPC 2.0 sur stdio, révision de spec **2024-11-05**. `rousseau mcp` le démarre. Enregistrez les outils avec `server.Register(mcp.ToolSpec{...})` et laissez un client (Claude Desktop, une extension IDE, un autre agent) les piloter.
+`internal/mcp/server.go` est un serveur JSON-RPC 2.0 sur stdio, révision de spec **2026-07-28 (with fallback to 2024-11-05)**. `rousseau mcp` le démarre. Enregistrez les outils avec `server.Register(mcp.ToolSpec{...})` et laissez un client (Claude Desktop, une extension IDE, un autre agent) les piloter.
 
 Les échecs d'outils sont remontés via le canal `content` avec `isError=true`, pas via le canal d'erreur JSON-RPC — c'est ce qu'attendent les hôtes MCP.
 

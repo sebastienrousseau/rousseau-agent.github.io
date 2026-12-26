@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Chronological release notes for rousseau-agent through v0.0.24: 51 Lean 4 formal proofs, 96.55% zero-exemption coverage, OpenSSF Passing badge (18737), Scorecard 8.8/10, and SLSA Level 3."
+description: "Release notes for rousseau-agent through v0.0.24: 51 Lean 4 proofs, 96.55% coverage, OpenSSF Passing badge (18737), Scorecard 8.8/10, and SLSA L3."
 keywords: "changelog, release notes, versions, v0.0.24"
 layout: "page"
 permalink: "https://rousseau-agent.com/changelog/"
@@ -184,29 +184,29 @@ fr_current: ""
 # End of theme chrome.
 ---
 
-## v0.0.24 — 26 December 2026
+## v0.0.24: 26 December 2026
 
 - **OpenSSF Best Practices (CII) Passing Badge & Scorecard `8.8 / 10`:** Earned 100% Passing level ([badge 18737](https://www.bestpractices.dev/projects/18737)), lifting OpenSSF Scorecard to **8.8 / 10** (`CII-Best-Practices` `5/10`), and embedded the badge in `README.md`.
 - **Builder image hardening (`docker/Dockerfile.builder`):** Added `libffi-dev` and `libyaml-dev` so `mise ruby@3.3` source builds (`fiddle` and `psych` extensions) succeed cleanly on Ubuntu 26.04.
 - **Release notes hardening (`scripts/release-notes.sh`):** Normalises any em dashes (`U+2014`) in auto-generated PR titles to ASCII hyphens.
 
-## v0.0.23 — 26 December 2026
+## v0.0.23: 26 December 2026
 
 - **Container supply-chain pinning:** Replaced all three unpinned `npm install -g` calls in `docker/Dockerfile` (`npm@12.2.3`, `pnpm@12.15.0`, `@anthropic-ai/claude-code@2.1.285`) with SHA-256-verified registry tarball installs (native `x64`/`arm64` musl tarballs for `claude-code`, zero postinstall script execution), clearing all Scorecard `npmCommand` warnings.
 - **Builder image D6 cleanup:** Removed `semgrep` and its 6 transitive CVE overrides from `docker/requirements-builder.txt` (76 -> 11 SHA-256-locked `pre-commit` packages) and dropped `--no-deps` from `docker/Dockerfile.builder`.
 - **Tightened ratchets:** Removed stale complexity baseline entry and shrunk `internal/agent/agent.go` (`681 -> 672` lines).
 
-## v0.0.22 — 26 December 2026
+## v0.0.22: 26 December 2026
 
 - **Formal verification (Lean 4.37.1):** Shipped 51 pure Lean 4 theorems across 7 pillars (`Functionalities`, `Speed`, `Performance`, `Resilience`, `Stability`, `Security`, `Efficiency`; zero `sorry`, zero custom axioms), 18 Go-to-Lean runtime conformance tests, and required `lean4 formal proofs` check on `main` (34 required checks total).
 - **Zero core coverage exemptions:** Eliminated all 6 remaining core package exemptions (`96.55%` total coverage, `>= 95%` enforced floor across every core package).
 
-## v0.0.21 — 26 December 2026
+## v0.0.21: 26 December 2026
 
 - **Production licensing (D1):** Embedded production `ROUSSEAU_LICENSE_PUBKEYS` Ed25519 verification key into signed release binaries.
 - **Governance closeout:** Recorded decisions `D5`–`D7` with 0 open decisions and backfilled verified `v0.0.19` release notes.
 
-## v0.0.20 — 25 December 2026
+## v0.0.20: 25 December 2026
 
 - **10/10 engineering & repository standard closure:** Wired `agent.budget.per_sender_usd_per_day`, persistent SQLite/Postgres `cron_leases`, MCP 2026-07-28 Streamable HTTP + OAuth 2.1 PKCE, `DecideWithRecorder` Brier/ECE calibration, `test/redteam/` + `eval.yml`, full-graph `TestSoak`, per-push `bench-smoke`, 25.2 MB `:lite` static binary (`< 40 MB` budget), CLI `--json` flags, and `.deb`/`.rpm` install verification in `release.yml`.
 

@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Agente de codificación autoalojado con 9 transportes de chat, 5 proveedores LLM, servidor MCP, procedencia SLSA-3, versiones firmadas con cosign."
+description: "Agente de codificación autoalojado con 9 transportes de chat, 6 proveedores LLM, servidor MCP, procedencia SLSA-3, versiones firmadas con cosign."
 keywords: "rousseau-agent, coding agent, self-hosted, container-native, MCP, SLSA-3, cosign, SBOM, LLM, WhatsApp, Signal, Slack"
 layout: "index"
 permalink: "https://rousseau-agent.com/es/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Agente de codificación autoalojado con 9 transportes de chat, 5 proveedores LLM, servidor MCP, procedencia SLSA-3, versiones firmadas con cosign."
+twitter_description: "Agente de codificación autoalojado con 9 transportes de chat, 6 proveedores LLM, servidor MCP, procedencia SLSA-3, versiones firmadas con cosign."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -326,69 +326,20 @@ sponsor_1: "EU AI Act & DORA"
 sponsor_2: "HIPAA & SOC 2"
 sponsor_3: "ISO 27001 Evidence"
 sponsor_4: "Air-Gapped Perimeter"
-sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary — no licence server."
+sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
 sponsor_label: "Contact for enterprise support"
 sponsor_href: "contact/"
 closing_title: "Deploy inside your perimeter."
 closing_lead: "Apache-2.0 OR MIT open core. Single static Go binary. Formally verified with 51 Lean 4 theorems and zero telemetry."
 # End of theme chrome.
 ---
-
-<section class="os-band">
-<div class="container prose stack">
-
-## Agente de codificación autoalojado, nativo de contenedores, nativo de MCP
-
-**rousseau-agent** es un asistente de codificación en Go que se ejecuta donde se ejecuta tu código. El demonio, el material de autenticación y el tráfico al modelo permanecen en hardware controlado por el operador. **9 transportes · 5 proveedores LLM · SLSA-3 · cosign · SBOM.**
-
-```sh
-rousseau chat
-```
-
-Este único comando lanza una TUI Bubble Tea respaldada por el proveedor LLM que hayas configurado. Nada cruza el perímetro de tu red excepto la propia llamada al proveedor.
-
-## Tres pilares
-
-### Endurecido para empresa
-
-- Procedencia de build **SLSA nivel 3** mediante `slsa-framework/slsa-github-generator`.
-- Firmas **cosign** sin claves sobre cada archivo de checksums, verificables contra el registro de transparencia de Sigstore.
-- SBOM **CycloneDX** en JSON adjunto a cada versión.
-- **Builds reproducibles** verificados en CI sobre un checkout limpio.
-- Podman sin root con `ReadOnly=true`, `DropCapability=all`, `NoNewPrivileges=true`, filtro seccomp por defecto, UID 1000 sin privilegios, mapeo de espacio de nombres `keep-id`.
-- Puerta de 18 linters `golangci-lint` v2, CodeQL (Go), `govulncheck` en cada ejecución de CI, Dependabot para `gomod` y `github-actions`.
-
-### Alcance multi-modal
-
-Nueve transportes de chat detrás de un único demonio:
-
-- [WhatsApp](/es/transports/whatsapp/) (`go.mau.fi/whatsmeow`, compatible con el protocolo Signal)
-- [Signal](/es/transports/signal/) (subproceso `signal-cli` JSON-RPC)
-- [Telegram](/es/transports/telegram/) (long-polling de la API Bot)
-- [Matrix](/es/transports/matrix/) (API cliente-servidor)
-- [Slack](/es/transports/slack/) (Socket Mode, sin superficie HTTP pública)
-- [Discord](/es/transports/discord/) (Gateway v10)
-- [iMessage](/es/transports/imessage/) (polling HTTP de BlueBubbles)
-- [Email](/es/transports/email/) (IMAP + SMTP)
-- [SMS](/es/transports/sms/) (Twilio o Vonage, solo envío)
-
-### Agnóstico al modelo
-
-Cinco familias de proveedores LLM, una única interfaz `agent.Provider`:
-
-- [claudecli](/es/providers/claudecli/) — subproceso sobre tu CLI local `claude`, hereda su autenticación.
-- [Anthropic](/es/providers/anthropic/) — API directa con marcadores efímeros de caché de prompt.
-- [AWS Bedrock](/es/providers/bedrock/) — cadena estándar de credenciales de AWS.
-- [Google Vertex AI](/es/providers/vertex/) — JSON de cuenta de servicio o ADC.
-- [Compatible con OpenAI](/es/providers/openai-compatible/) — OpenAI, OpenRouter, Ollama, vLLM, LM Studio.
-
-## Siguientes pasos
-
-- [Primeros pasos](/es/getting-started/) — instalar, primera ejecución, primer transporte.
-- [Configuración](/es/configuration/) — cada campo de `internal/config/config.go`.
-- [Despliegue](/es/deployment/) — Podman sin root + Quadlet, nota sobre Kubernetes.
-- [Seguridad](/es/security/) — postura de cadena de suministro, modelo de confianza, receta de cosign.
-- [Conceptos](/es/concepts/) — bucle del agente, almacén de sesiones, MCP, cron, habilidades.
-
+<section class="faq band" id="questions" aria-labelledby="questions-heading">
+<div class="container">
+<h2 id="questions-heading" class="faq-title">Preguntas frecuentes</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>¿Es rousseau-agent gratuito y de código abierto?</summary><div class="faq-answer"><p>Sí. El demonio completo (9 transportes, 6 proveedores LLM, MCP 2026-07-28, A2A v1.0.1, políticas OPA, sandbox nsjail/gVisor, auditoría HMAC y 51 pruebas Lean 4) tiene doble licencia <code>Apache-2.0 OR MIT</code>. Las funciones Enterprise (SSO, exportación SIEM, RBAC) se activan sin conexión mediante clave Ed25519.</p></div></details>
+<details class="faq-item"><summary>¿Qué demuestran las 51 pruebas formales en Lean 4?</summary><div class="faq-answer"><p>La suite pura Lean 4.37.1 (<code>formal/</code>, cero <code>sorry</code>, cero axiomas personalizados) verifica invariantes en siete pilares junto con 18 pruebas de conformidad en Go, 96,55 % de cobertura sin excepciones, insignia OpenSSF Passing (18737) y Scorecard 8.8/10. Ver <a href="/es/security/">Seguridad</a>.</p></div></details>
+<details class="faq-item"><summary>¿Envía rousseau-agent telemetría?</summary><div class="faq-answer"><p>Nunca. Sin plano de control SaaS ni servidor de licencias. Con Ollama o vLLM locales puede operar completamente aislado.</p></div></details>
+</div>
 </div>
 </section>

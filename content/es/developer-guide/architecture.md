@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -229,7 +229,7 @@ fr_current: ""
 | `internal/state/sqlite` | Implementación SQLite, WAL, FTS5, tabla de cron y mapa de JIDs. | `internal/state`, `modernc.org/sqlite`. |
 | `internal/transport` | Interfaz Transport + Router. | `internal/agent`, `internal/state`. |
 | `internal/transport/{whatsapp,signal,...}` | Nueve adaptadores concretos. | `internal/transport`, `internal/agent`. |
-| `internal/mcp` | Servidor JSON-RPC 2.0 sobre stdio, spec MCP 2024-11-05. | `internal/agent`, `internal/tools`, `internal/state`. |
+| `internal/mcp` | Servidor JSON-RPC 2.0 sobre stdio, spec MCP 2026-07-28 (with fallback to 2024-11-05). | `internal/agent`, `internal/tools`, `internal/state`. |
 | `internal/skills` | Cargador y composición de agentskills.io. | stdlib. |
 | `internal/cron` | Goroutine planificadora robfig/cron/v3. | `internal/state`, `internal/agent`. |
 | `internal/config` | Cargador de configuración basado en Viper. | stdlib + `viper`. |

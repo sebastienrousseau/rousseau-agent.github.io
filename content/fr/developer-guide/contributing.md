@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -294,7 +294,7 @@ Rousseau suit [Semantic Versioning](/fr/getting-started/updating/) : patch corri
 
 ## Divulgations de sécurité
 
-**N'ouvrez pas de ticket public pour un rapport de sécurité.** Signalez-le via [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) selon la [Politique de sécurité](/fr/security/). Accusé de réception sous 72 heures.
+**N'ouvrez pas de ticket public pour un rapport de sécurité.** Signalez-le via [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) selon la [Politique de sécurité](/fr/security/). Accusé de réception sous 72 heures.
 
 ## Suite
 

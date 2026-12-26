@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -41,7 +41,7 @@ description: "rousseau-agent's MCP server exposes its tools and sessions over st
 keywords: "MCP, Model Context Protocol, JSON-RPC, stdio, Claude Desktop, tools, sessions"
 layout: "page"
 permalink: "https://rousseau-agent.com/de/mcp/"
-subtitle: "JSON-RPC 2.0 über stdio, Spec-Revision 2024-11-05."
+subtitle: "JSON-RPC 2.0 über stdio, Spec-Revision 2026-07-28 (with fallback to 2024-11-05)."
 tags: "MCP, reference"
 title: "MCP-Server"
 
@@ -109,7 +109,7 @@ site_software: "SSG, Rust"
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
 eyebrow: "Reference"
 headline: "MCP-Server"
-lead: "JSON-RPC 2.0 über stdio, Spec-Revision 2024-11-05."
+lead: "JSON-RPC 2.0 über stdio, Spec-Revision 2026-07-28 (with fallback to 2024-11-05)."
 crumb_label: "MCP-Server"
 edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/de/mcp.md"
 issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20de/mcp.md"
@@ -188,7 +188,7 @@ fr_current: ""
 
 ## Wire-Format
 
-`rousseau mcp` startet einen MCP-Server, der JSON-RPC 2.0 über stdio spricht, gemäß der Spezifikationsrevision **2024-11-05** des [Model Context Protocol](https://modelcontextprotocol.io) (deklariert in `ProtocolVersion` in `internal/mcp/protocol.go`).
+`rousseau mcp` startet einen MCP-Server, der JSON-RPC 2.0 über stdio spricht, gemäß der Spezifikationsrevision **2026-07-28 (with fallback to 2024-11-05)** des [Model Context Protocol](https://modelcontextprotocol.io) (deklariert in `ProtocolVersion` in `internal/mcp/protocol.go`).
 
 - Eine Anfrage pro Zeile auf stdin (`bufio.Scanner` liest bis zu 8 MiB pro Zeile).
 - Eine Antwort pro Zeile auf stdout (`json.NewEncoder` gibt zeilenweise getrenntes JSON aus).
@@ -244,13 +244,13 @@ Notifications tragen keine `id` und erhalten keine Antwort. rousseau empfängt n
 Client sendet:
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
 ```
 
 Server antwortet:
 
 ```json
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
 ```
 
 `listChanged: false`, weil das Tool-Set von rousseau beim Prozessstart statisch ist — kein Hinzufügen/Entfernen zur Laufzeit.

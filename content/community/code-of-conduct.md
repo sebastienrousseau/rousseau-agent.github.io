@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 13, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Rousseau-agent's community ground rules, based on the Contributor Covenant."
+description: "Community standards and enforcement process for rousseau-agent contributors and maintainers, based on the Contributor Covenant with private reporting."
 keywords: "code of conduct, conduct, community, standards"
 layout: "page"
 permalink: "https://rousseau-agent.com/community/code-of-conduct/"
@@ -218,7 +218,7 @@ This Code of Conduct applies within all community spaces (GitHub issues, discuss
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the project maintainer through [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the project maintainer through [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new). All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

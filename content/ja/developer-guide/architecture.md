@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -229,7 +229,7 @@ fr_current: ""
 | `internal/state/sqlite` | SQLite 実装、WAL、FTS5、cron テーブル、JID マップ。 | `internal/state`、`modernc.org/sqlite`。 |
 | `internal/transport` | Transport インターフェース + Router。 | `internal/agent`、`internal/state`。 |
 | `internal/transport/{whatsapp,signal,...}` | 9 個の具体的なアダプタ。 | `internal/transport`、`internal/agent`。 |
-| `internal/mcp` | stdio 上の JSON-RPC 2.0 サーバー、MCP 仕様 2024-11-05。 | `internal/agent`、`internal/tools`、`internal/state`。 |
+| `internal/mcp` | stdio 上の JSON-RPC 2.0 サーバー、MCP 仕様 2026-07-28 (with fallback to 2024-11-05)。 | `internal/agent`、`internal/tools`、`internal/state`。 |
 | `internal/skills` | agentskills.io ローダ + 合成。 | 標準ライブラリ。 |
 | `internal/cron` | robfig/cron/v3 スケジューラ goroutine。 | `internal/state`、`internal/agent`。 |
 | `internal/config` | Viper ベースの設定ローダ。 | 標準ライブラリ + `viper`。 |

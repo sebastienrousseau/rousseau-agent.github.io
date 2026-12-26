@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -212,7 +212,7 @@ internal/llm/bedrock/         AWS Bedrock provider
 internal/llm/claudecli/       Subprocess provider (claude CLI + JSON parser)
 internal/llm/openai/          OpenAI-compatible provider
 internal/llm/vertex/          Google Vertex AI provider
-internal/mcp/                 MCP server (JSON-RPC 2.0 over stdio, spec 2024-11-05)
+internal/mcp/                 MCP server (JSON-RPC 2.0 over stdio, spec 2026-07-28 (with fallback to 2024-11-05))
 internal/skills/              agentskills.io-style skill loader + composition
 internal/state/               Store interface + Summary type
 internal/state/sqlite/        SQLite implementation (WAL, JIDMap, claude cache, FTS5 recall, cron table)

@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 13, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Complete reference for rousseau mcp: stdio JSON-RPC 2.0 server, exposed tools, MCP host wiring, exit codes."
+description: "Command reference for rousseau mcp covering MCP 2026-07-28 stdio and Streamable HTTP servers, exposed tools, client wiring, OAuth 2.1, and exit codes."
 keywords: "mcp, jsonrpc, stdio, claude desktop, cli reference, rousseau mcp"
 layout: "page"
 permalink: "https://rousseau-agent.com/reference/commands/mcp/"
@@ -180,7 +180,7 @@ fr_current: ""
 
 ## Overview
 
-`rousseau mcp` starts a stdio Model Context Protocol server (spec revision 2024-11-05). It publishes rousseau's session store and cron jobs as MCP tools so any MCP host (Claude Desktop, Cursor, IDE extensions, other agents) can search, list, and read your rousseau history.
+`rousseau mcp` starts a stdio Model Context Protocol server (spec revision 2026-07-28 (with fallback to 2024-11-05)). It publishes rousseau's session store and cron jobs as MCP tools so any MCP host (Claude Desktop, Cursor, IDE extensions, other agents) can search, list, and read your rousseau history.
 
 Source: `internal/cli/mcp.go`. Server implementation: `internal/mcp/`.
 
@@ -275,7 +275,7 @@ Any MCP host that follows the stdio transport spec can attach to `rousseau mcp` 
 
 ```sh
 # Manual smoke-test: send an `initialize` request over stdin
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"probe","version":"0"},"capabilities":{}}}' | rousseau mcp
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","clientInfo":{"name":"probe","version":"0"},"capabilities":{}}}' | rousseau mcp
 ```
 
 You should see a JSON-RPC response containing `serverInfo` with `"name":"rousseau"`.

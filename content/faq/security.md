@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 13, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Fifteen security questions answered: sandbox, supply chain, secrets, trust boundaries, disclosure."
+description: "Answers to fifteen security questions for rousseau-agent covering nsjail and gVisor sandboxing, 51 Lean 4 proofs, OPA policy, secrets, and disclosure."
 keywords: "faq, security, supply chain, secrets, disclosure"
 layout: "page"
 permalink: "https://rousseau-agent.com/faq/security/"
@@ -182,7 +182,7 @@ fr_current: ""
 
 Fifteen questions about rousseau's security posture, supply chain, trust boundaries, and disclosure process.
 
-<aside class="admonition" data-type="warning"><span class="admonition-title">Disclose privately</span><p>Do not open a public issue for a suspected vulnerability. Report it through <a href="https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new">GitHub private reporting</a> with details. Acknowledgement within 72 hours.</p></aside>
+<aside class="admonition" data-type="warning"><span class="admonition-title">Disclose privately</span><p>Do not open a public issue for a suspected vulnerability. Report it through <a href="https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new">GitHub private reporting</a> with details. Acknowledgement within 72 hours.</p></aside>
 
 ## Questions
 

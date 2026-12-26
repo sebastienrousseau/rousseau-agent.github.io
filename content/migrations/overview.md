@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 13, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -205,7 +205,7 @@ Each migration page contains, in order:
 | Guide | When to read |
 |---|---|
 | [0.4 → 0.5](/migrations/0.4-to-0.5/) | Upgrading from an early single-transport release. |
-| [0.5 → 0.6](/migrations/0.5-to-0.6/) | Upgrading to the current line-up of nine transports and five providers. |
+| [0.5 → 0.6](/migrations/0.5-to-0.6/) | Upgrading to the current line-up of nine transports and six providers. |
 | [Container migration](/migrations/container-migration/) | Moving from `go install` on bare metal to rootless Podman + systemd Quadlet. |
 | [Provider migration](/migrations/provider-migration/) | Switching LLM backend without losing conversation history. |
 

@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -213,7 +213,7 @@ Ouvrez un ticket à https://github.com/sebastienrousseau/rousseau-agent/issues. 
 
 **N'**ouvrez **pas** de ticket public pour les rapports touchant à la sécurité. Écrivez à :
 
-[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new)
+[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new)
 
 SLA d'accusé de réception : 72 heures. La table complète des SLA de divulgation vit sur la [page Security](/fr/security/).
 

@@ -67,6 +67,9 @@ bash scripts/build-video-assets.sh
 echo "==> Emitting carbon.txt"
 python3 scripts/emit-carbon-txt.py
 
+echo "==> Emitting canonical llms.txt + agents.txt"
+python3 scripts/emit-llms-txt.py public
+
 echo "==> Pruning unpublished outputs; 404.html; security.txt"
 python3 scripts/prune-output.py public
 

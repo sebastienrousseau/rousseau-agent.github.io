@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,7 +37,7 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 keywords: "changelog, release notes, versions, snapshot"
 layout: "page"
 permalink: "https://rousseau-agent.com/zh-Hans/changelog/"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card - The Twitter Card front matter (YAML).
 twitter_card: "summary"
 twitter_creator: "rousseauagent"
-twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 5 providers, MCP server, SLSA-3, 76% coverage."
+twitter_description: "Chronological release notes for rousseau-agent. First public snapshot: 9 transports, 6 providers, MCP server, SLSA-3, 76% coverage."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -190,7 +190,7 @@ fr_current: ""
 
 - **九种聊天传输。** WhatsApp、Signal、Telegram、Matrix、Slack、Discord、iMessage、Email、SMS。
 - **五种 LLM provider。** claudecli、Anthropic 直连、AWS Bedrock、Google Vertex AI、OpenAI 兼容。
-- **MCP 服务器。** 基于 stdio 的 JSON-RPC 2.0，规范版本 2024-11-05。
+- **MCP 服务器。** 基于 stdio 的 JSON-RPC 2.0，规范版本 2026-07-28 (with fallback to 2024-11-05)。
 - **SLSA Level 3** 构建溯源、cosign 签名的 release checksums、CycloneDX SBOM。
 - **模块整体 76% 测试覆盖率**（核心 package 位于 85–100%）。
 - **零未处理的 Dependabot 告警。**
@@ -211,4 +211,4 @@ fr_current: ""
 ## 反馈提交地址
 
 - Bug 与功能请求：GitHub issues。
-- 安全：[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new)（见 [/security/](/zh-Hans/security/)）。
+- 安全：[GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new)（见 [/security/](/zh-Hans/security/)）。

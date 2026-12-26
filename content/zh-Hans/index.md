@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -326,69 +326,20 @@ sponsor_1: "EU AI Act & DORA"
 sponsor_2: "HIPAA & SOC 2"
 sponsor_3: "ISO 27001 Evidence"
 sponsor_4: "Air-Gapped Perimeter"
-sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary — no licence server."
+sponsors_note: "Offline Ed25519 licences unlock SSO, SIEM audit egress, and multi-party approvals inside the same static binary: no licence server."
 sponsor_label: "Contact for enterprise support"
 sponsor_href: "contact/"
 closing_title: "Deploy inside your perimeter."
 closing_lead: "Apache-2.0 OR MIT open core. Single static Go binary. Formally verified with 51 Lean 4 theorems and zero telemetry."
 # End of theme chrome.
 ---
-
-<section class="os-band">
-<div class="container prose stack">
-
-## 自托管、容器原生、MCP 原生的编码代理
-
-**rousseau-agent** 是一个用 Go 编写的编码助手，运行在你代码所在的位置。守护进程、认证凭据以及与模型之间的通信，全都留在运维方掌控的硬件上。**9 种传输 · 5 类 LLM 提供方 · SLSA-3 · cosign · SBOM。**
-
-```sh
-rousseau chat
-```
-
-这一条命令即可启动一个 Bubble Tea 编写的 TUI，背后接入你所配置的 LLM 提供方。除对提供方的调用本身外，没有任何数据会越出你的网络边界。
-
-## 三大支柱
-
-### 面向企业的加固
-
-- 通过 `slsa-framework/slsa-github-generator` 提供 **SLSA 等级 3** 构建来源。
-- 每个发布的 checksum 文件均带有 **cosign** 无密钥签名，可通过 Sigstore 透明日志验证。
-- 每个版本随附 **CycloneDX** JSON SBOM。
-- 在 CI 中基于干净 checkout 验证的 **可复现构建**。
-- 无 root 权限的 Podman，配合 `ReadOnly=true`、`DropCapability=all`、`NoNewPrivileges=true`、默认 seccomp 过滤器、非 root UID 1000 与 `keep-id` 用户命名空间映射。
-- 由 18 个 linter 组成的 `golangci-lint` v2 门禁、CodeQL（Go）、每次 CI 运行的 `govulncheck`，以及针对 `gomod` 与 `github-actions` 的 Dependabot。
-
-### 多模态覆盖
-
-一个守护进程背后运行九种聊天传输：
-
-- [WhatsApp](/zh-Hans/transports/whatsapp/) （`go.mau.fi/whatsmeow`，兼容 Signal 协议）
-- [Signal](/zh-Hans/transports/signal/) （`signal-cli` 的 JSON-RPC 子进程）
-- [Telegram](/zh-Hans/transports/telegram/) （Bot API 长轮询）
-- [Matrix](/zh-Hans/transports/matrix/) （客户端-服务器 API）
-- [Slack](/zh-Hans/transports/slack/) （Socket Mode，无公开 HTTP 端点）
-- [Discord](/zh-Hans/transports/discord/) （Gateway v10）
-- [iMessage](/zh-Hans/transports/imessage/) （BlueBubbles 的 HTTP 轮询）
-- [Email](/zh-Hans/transports/email/) （IMAP + SMTP）
-- [SMS](/zh-Hans/transports/sms/) （Twilio 或 Vonage，仅发送）
-
-### 模型无关
-
-五类 LLM 提供方族，同一套 `agent.Provider` 接口：
-
-- [claudecli](/zh-Hans/providers/claudecli/) —— 调用本地 `claude` CLI 的子进程，沿用其认证。
-- [Anthropic](/zh-Hans/providers/anthropic/) —— 直连 API，带有临时的提示缓存标记。
-- [AWS Bedrock](/zh-Hans/providers/bedrock/) —— 标准 AWS 凭据链。
-- [Google Vertex AI](/zh-Hans/providers/vertex/) —— 服务账号 JSON 或 ADC。
-- [OpenAI 兼容](/zh-Hans/providers/openai-compatible/) —— OpenAI、OpenRouter、Ollama、vLLM、LM Studio。
-
-## 下一步
-
-- [快速入门](/zh-Hans/getting-started/) —— 安装、首次运行与首个传输。
-- [配置](/zh-Hans/configuration/) —— `internal/config/config.go` 中的每一个字段。
-- [部署](/zh-Hans/deployment/) —— 无 root Podman + Quadlet，以及 Kubernetes 说明。
-- [安全](/zh-Hans/security/) —— 供应链姿态、信任模型与 cosign 使用示例。
-- [核心概念](/zh-Hans/concepts/) —— agent 循环、会话存储、MCP、cron 与技能。
-
+<section class="faq band" id="questions" aria-labelledby="questions-heading">
+<div class="container">
+<h2 id="questions-heading" class="faq-title">常见问题</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>rousseau-agent 是免费开源的吗？</summary><div class="faq-answer"><p>是的。完整守护进程（9 种聊天传输、6 个 LLM 提供商、MCP 2026-07-28、A2A v1.0.1、OPA 策略、nsjail/gVisor 沙箱、HMAC 审计链与 51 条 Lean 4 形式化证明）采用 <code>Apache-2.0 OR MIT</code> 双重许可。企业功能（SSO、SIEM 审计导出、RBAC）在同一静态二进制中通过离线 Ed25519 密钥解锁，无需联网校验。</p></div></details>
+<details class="faq-item"><summary>51 条 Lean 4 形式化证明覆盖哪些内容？</summary><div class="faq-answer"><p>纯 Lean 4.37.1 证明套件（<code>formal/</code>，零 <code>sorry</code>，零自定义公理）在七大支柱上完成机器校验，并配合 18 项 Go 运行时一致性测试、96.55% 无豁免测试覆盖率、OpenSSF Passing 徽章（18737）及 Scorecard 8.8/10。详见 <a href="/zh-Hans/security/">安全</a>。</p></div></details>
+<details class="faq-item"><summary>rousseau-agent 会发送遥测数据吗？</summary><div class="faq-answer"><p>绝不发送。没有 SaaS 控制面，也没有许可证服务器；结合本地 Ollama 或 vLLM 可实现完全离线部署。</p></div></details>
+</div>
 </div>
 </section>

@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -37,13 +37,13 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "monthly"
-description: "Contribution guide for rousseau-agent: conventional commits, PR process, reviewer checklist, release cadence."
+description: "Developer contributing guide for rousseau-agent: SSH-signed commits, DCO sign-off, complexity ratchets, Lean 4 proofs, and 95% coverage requirements."
 keywords: "contributing, conventional commits, pr process, reviewer checklist, release"
 layout: "page"
 permalink: "https://rousseau-agent.com/developer-guide/contributing/"
 subtitle: "PR process, standards, review checklist."
 tags: "developer-guide, contributing"
-title: "Contributing"
+title: "Developer Contributing Guide"
 
 # News - The News SiteMap front matter (YAML).
 news_genres: "Blog"
@@ -108,9 +108,9 @@ site_software: "SSG, Rust"
 
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
 eyebrow: "Developer Guide"
-headline: "Contributing"
+headline: "Developer Contributing Guide"
 lead: "PR process, standards, review checklist."
-crumb_label: "Contributing"
+crumb_label: "Developer Contributing Guide"
 edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/developer-guide/contributing.md"
 issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20developer-guide/contributing.md"
 site_path: "/"
@@ -278,7 +278,7 @@ Rousseau follows [Semantic Versioning](/getting-started/updating/): patch fixes 
 
 ## Security disclosures
 
-**Do not open a public issue for a security report.** Use [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new) per the [Security policy](/security/). Acknowledgment within 72 hours.
+**Do not open a public issue for a security report.** Use [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) per the [Security policy](/security/). Acknowledgment within 72 hours.
 
 ## Next
 

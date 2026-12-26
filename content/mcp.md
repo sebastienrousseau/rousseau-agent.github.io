@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -41,7 +41,7 @@ description: "rousseau-agent's MCP server exposes its tools and sessions over st
 keywords: "MCP, Model Context Protocol, JSON-RPC, stdio, Claude Desktop, tools, sessions"
 layout: "page"
 permalink: "https://rousseau-agent.com/mcp/"
-subtitle: "JSON-RPC 2.0 over stdio, spec revision 2024-11-05."
+subtitle: "JSON-RPC 2.0 over stdio, spec revision 2026-07-28 (with fallback to 2024-11-05)."
 tags: "MCP, reference"
 title: "MCP Server"
 
@@ -109,7 +109,7 @@ site_software: "SSG, Rust"
 # Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there.
 eyebrow: "Reference"
 headline: "MCP Server"
-lead: "JSON-RPC 2.0 over stdio, spec revision 2024-11-05."
+lead: "JSON-RPC 2.0 over stdio, spec revision 2026-07-28 (with fallback to 2024-11-05)."
 crumb_label: "MCP Server"
 edit_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/edit/main/content/mcp.md"
 issue_url: "https://github.com/sebastienrousseau/rousseau-agent.github.io/issues/new?title=Docs%3A%20mcp.md"
@@ -188,7 +188,7 @@ fr_current: ""
 
 ## Wire format
 
-`rousseau mcp` starts an MCP server that speaks JSON-RPC 2.0 over stdio, per the [Model Context Protocol](https://modelcontextprotocol.io) specification revision **2024-11-05** (declared in `ProtocolVersion` in `internal/mcp/protocol.go`).
+`rousseau mcp` starts an MCP server that speaks JSON-RPC 2.0 over stdio, per the [Model Context Protocol](https://modelcontextprotocol.io) specification revision **2026-07-28 (with fallback to 2024-11-05)** (declared in `ProtocolVersion` in `internal/mcp/protocol.go`).
 
 - One request per line on stdin (`bufio.Scanner` reads up to 8 MiB per line).
 - One response per line on stdout (`json.NewEncoder` emits newline-delimited JSON).
@@ -244,13 +244,13 @@ Rousseau's `Server.dispatch` (`internal/mcp/server.go` line 112) routes these me
 Client sends:
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","clientInfo":{"name":"claude-desktop","version":"0.7.0"}}}
 ```
 
 Server replies:
 
 ```json
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2026-07-28 (with fallback to 2024-11-05)","serverInfo":{"name":"rousseau","version":"0.6.0"},"capabilities":{"tools":{"listChanged":false}}}}
 ```
 
 `listChanged: false` because rousseau's tool set is static at process start — no runtime add/remove.

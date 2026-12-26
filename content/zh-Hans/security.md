@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -346,7 +346,7 @@ Sigstore 透明日志条目可以在 https://search.sigstore.dev/ 单独查询�
 
 ## 漏洞披露
 
-请私下报告至 [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new)。**不要**为影响安全的报告创建公开 issue。
+请私下报告至 [GitHub private reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new)。**不要**为影响安全的报告创建公开 issue。
 
 内容包括：
 

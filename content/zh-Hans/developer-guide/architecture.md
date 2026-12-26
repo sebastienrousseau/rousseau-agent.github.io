@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -229,7 +229,7 @@ fr_current: ""
 | `internal/state/sqlite` | SQLite 实现、WAL、FTS5、cron 表、JID map。 | `internal/state`、`modernc.org/sqlite`。 |
 | `internal/transport` | Transport 接口 + Router。 | `internal/agent`、`internal/state`。 |
 | `internal/transport/{whatsapp,signal,...}` | 九个具体适配器。 | `internal/transport`、`internal/agent`。 |
-| `internal/mcp` | 基于 stdio 的 JSON-RPC 2.0 服务器，MCP 规范 2024-11-05。 | `internal/agent`、`internal/tools`、`internal/state`。 |
+| `internal/mcp` | 基于 stdio 的 JSON-RPC 2.0 服务器，MCP 规范 2026-07-28 (with fallback to 2024-11-05)。 | `internal/agent`、`internal/tools`、`internal/state`。 |
 | `internal/skills` | agentskills.io 加载器 + 组合。 | stdlib。 |
 | `internal/cron` | robfig/cron/v3 调度器 goroutine。 | `internal/state`、`internal/agent`。 |
 | `internal/config` | 基于 Viper 的配置加载器。 | stdlib + `viper`。 |

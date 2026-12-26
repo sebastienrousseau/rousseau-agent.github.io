@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 13, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -278,7 +278,7 @@ ss -tanp | grep rousseau
 
 ## Verwandt
 
-- [Provider](/de/providers/) — Vergleich aller fünf Provider-Typen.
+- [Provider](/de/providers/) — Vergleich aller sechs Provider-Typen.
 - [Konfiguration](/de/configuration/) — jeder Knopf.
 - [Referenz: Umgebungsvariablen](/de/reference/environment-variables/) — Env-basierte Überschreibungen.
 - [Leitfäden: Produktions-Bereitstellung](/de/guides/production-deployment/).

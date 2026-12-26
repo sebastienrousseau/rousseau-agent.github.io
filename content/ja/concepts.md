@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -285,7 +285,7 @@ type Transport interface {
 
 ## MCP サーバー
 
-`internal/mcp/server.go` は stdio 上の JSON-RPC 2.0 サーバーで、仕様リビジョンは **2024-11-05** です。`rousseau mcp` で起動します。`server.Register(mcp.ToolSpec{...})` でツールを登録し、クライアント（Claude Desktop、IDE 拡張、別のエージェント）に駆動させます。
+`internal/mcp/server.go` は stdio 上の JSON-RPC 2.0 サーバーで、仕様リビジョンは **2026-07-28 (with fallback to 2024-11-05)** です。`rousseau mcp` で起動します。`server.Register(mcp.ToolSpec{...})` でツールを登録し、クライアント（Claude Desktop、IDE 拡張、別のエージェント）に駆動させます。
 
 ツールの失敗は JSON-RPC のエラーチャネルではなく、`isError=true` を伴う `content` チャネルで表面化されます。これが MCP ホストの期待する形です。
 

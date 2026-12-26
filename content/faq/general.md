@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 13, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -188,7 +188,7 @@ Twenty of the most-asked general questions about rousseau-agent. See also [FAQ: 
 
 ### 1. What is rousseau-agent?
 
-A self-hosted coding assistant that runs as a single static Go binary. It ships a Bubble Tea TUI, a SQLite session store, nine chat transports, five LLM providers, an MCP server, and a cron scheduler.
+A self-hosted coding assistant that runs as a single static Go binary. It ships a Bubble Tea TUI, a SQLite session store, nine chat transports, six LLM providers, an MCP server, and a cron scheduler.
 
 ### 2. What isn't it?
 

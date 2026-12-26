@@ -10,7 +10,7 @@ banner: ""
 cdn: "https://cloudcdn.pro"
 charset: "utf-8"
 cname: "rousseau-agent.com"
-copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
+copyright: "Copyright © 2026 Sebastien Rousseau. Dual-licensed under Apache-2.0 OR MIT."
 date: "July 12, 2026"
 download: ""
 format-detection: "telephone=no"
@@ -285,7 +285,7 @@ type Transport interface {
 
 ## MCP 服务器
 
-`internal/mcp/server.go` 是基于 stdio 的 JSON-RPC 2.0 服务器，规范版本为 **2024-11-05**。`rousseau mcp` 启动它。通过 `server.Register(mcp.ToolSpec{...})` 注册工具，让客户端（Claude Desktop、IDE 扩展、另一个代理）驱动它们。
+`internal/mcp/server.go` 是基于 stdio 的 JSON-RPC 2.0 服务器，规范版本为 **2026-07-28 (with fallback to 2024-11-05)**。`rousseau mcp` 启动它。通过 `server.Register(mcp.ToolSpec{...})` 注册工具，让客户端（Claude Desktop、IDE 扩展、另一个代理）驱动它们。
 
 工具失败通过 `content` 通道以 `isError=true` 呈现，而非 JSON-RPC 错误通道——这正是 MCP 主机所期望的。
 
