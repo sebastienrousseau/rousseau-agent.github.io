@@ -37,6 +37,15 @@ MODIFIED_ISO = "2026-12-26T00:00:00Z"
 BRAND_SHORT = " | rousseau-agent"
 BRAND_LONG = " | rousseau-agent Documentation"
 LOCALE_PREFIXES = ("fr", "de", "es", "ja", "pt-BR", "zh-Hans")
+PAGER_LABELS: dict[str, tuple[str, str, str]] = {
+    "": ("Previous and next pages", "Previous", "Next"),
+    "fr": ("Pages précédente et suivante", "Précédent", "Suivant"),
+    "de": ("Vorherige und nächste Seite", "Zurück", "Weiter"),
+    "es": ("Páginas anterior y siguiente", "Anterior", "Siguiente"),
+    "ja": ("前後のページ", "前へ", "次へ"),
+    "pt-BR": ("Páginas anterior e próxima", "Anterior", "Próxima"),
+    "zh-Hans": ("上一页和下一页", "上一页", "下一页"),
+}
 
 INDEX_HREF = re.compile(r'href="(/(?:[^"]*/)?)index\.html"')
 TITLE_RE = re.compile(r"<title>([\s\S]*?)</title>", re.IGNORECASE)
@@ -164,7 +173,14 @@ def transform_jsonld(html: str, seg: str, url: str, page_title: str) -> str:
             ntype = node.get("@type")
             if ntype == "SoftwareApplication" or node.get("@id", "").endswith("#rousseau-agent"):
                 node["@type"] = "SoftwareSourceCode"
-                for drop in ("applicationCategory", "operatingSystem", "offers", "softwareRequirements"):
+                for drop in (
+                    "applicationCategory",
+                    "operatingSystem",
+                    "offers",
+                    "softwareRequirements",
+                    "downloadUrl",
+                    "softwareHelp",
+                ):
                     node.pop(drop, None)
                 node["publisher"] = {"@id": f"{BASE}/#organization"}
                 node.setdefault("version", "0.0.24")
@@ -177,9 +193,10 @@ def transform_jsonld(html: str, seg: str, url: str, page_title: str) -> str:
                 node["dateModified"] = MODIFIED_DATE
                 node["publisher"] = {"@id": f"{BASE}/#organization"}
 
-        if not is_home and not is_tag and not is_faq and seg != "404" and not has_article:
+        is_not_found = seg == "404" or seg.endswith("/404")
+        if not is_home and not is_tag and not is_faq and not is_not_found and not has_article:
             graph.append({
-                "@type": "TechArticle",
+                "@type": "Article",
                 "@id": f"{url}#article",
                 "headline": page_title,
                 "description": page_desc,
@@ -260,13 +277,60 @@ def inject_itemlist_jsonld(html: str, seg: str) -> str:
     return html.replace("</head>", script + "</head>", 1)
 
 
+def locale_of(seg: str) -> str:
+    head = seg.split("/", 1)[0]
+    return head if head in LOCALE_PREFIXES else ""
+
+
+def short_label(title: str) -> str:
+    for sep in (" | ", " — ", " - "):
+        if sep in title:
+            return title.split(sep, 1)[0].strip()
+    return title
+
+
+def inject_pagers(page_records: list[tuple[Path, str, str]]) -> int:
+    """Link every non-home indexable page to its previous and next locale sibling."""
+    by_locale: dict[str, list[tuple[Path, str, str]]] = {}
+    for rec in page_records:
+        by_locale.setdefault(locale_of(rec[1]), []).append(rec)
+    injected = 0
+    for loc, items in by_locale.items():
+        if len(items) < 3:
+            continue
+        items.sort(key=lambda r: r[1])
+        aria, prev_lbl, next_lbl = PAGER_LABELS[loc]
+        n = len(items)
+        for idx, (html_file, _seg, _title) in enumerate(items):
+            text = html_file.read_text(errors="ignore")
+            if 'class="pager"' in text or "</article>" not in text:
+                continue
+            prev_seg, prev_title = items[(idx - 1) % n][1], short_label(items[(idx - 1) % n][2])
+            next_seg, next_title = items[(idx + 1) % n][1], short_label(items[(idx + 1) % n][2])
+            nav = (
+                f'<nav class="pager" aria-label="{html_lib.escape(aria)}">'
+                f'<a class="pager-link" href="/{prev_seg}/" rel="prev">'
+                f'<span class="pager-dir">{html_lib.escape(prev_lbl)}</span> '
+                f'<span class="pager-title">{html_lib.escape(prev_title)}</span></a>'
+                f'<a class="pager-link pager-next" href="/{next_seg}/" rel="next">'
+                f'<span class="pager-dir">{html_lib.escape(next_lbl)}</span> '
+                f'<span class="pager-title">{html_lib.escape(next_title)}</span></a>'
+                "</nav>"
+            )
+            html_file.write_text(text.replace("</article>", nav + "</article>", 1))
+            injected += 1
+    return injected
+
+
 def main() -> None:
     provenance: dict[str, str] = {}
     enriched = 0
     og_filled = 0
     faq_ld = 0
     titles_fixed = 0
-    for html_file in ROOT.rglob("index.html"):
+    pager_candidates: list[tuple[Path, str, str]] = []
+    all_pages: list[tuple[Path, str]] = []
+    for html_file in sorted(ROOT.rglob("index.html")):
         rel = html_file.relative_to(ROOT).parent
         seg = str(rel).replace("\\", "/")
         if "_csp" in seg:
@@ -293,7 +357,8 @@ def main() -> None:
         text = inject_meta(text, "article:modified_time", MODIFIED_ISO)
         text = inject_meta(text, "og:updated_time", MODIFIED_ISO)
 
-        if seg == "tags" or seg.startswith("tags/"):
+        is_tag = seg == "tags" or seg.startswith("tags/")
+        if is_tag:
             text = inject_meta(text, "robots", "noindex, follow")
 
         text = transform_jsonld(text, seg, canon_url, page_title)
@@ -305,10 +370,17 @@ def main() -> None:
         text = INDEX_HREF.sub(r'href="\1"', text)
         html_file.write_text(text)
 
-        digest = hashlib.sha256(text.encode()).hexdigest()
+        is_not_found = seg == "404" or seg.endswith("/404")
+        if not is_home_seg(seg) and not is_tag and not is_not_found:
+            pager_candidates.append((html_file, seg, page_title))
+        all_pages.append((html_file, seg))
+        enriched += 1
+
+    pagers = inject_pagers(pager_candidates)
+    for html_file, seg in all_pages:
+        digest = hashlib.sha256(html_file.read_bytes()).hexdigest()
         rel_url = "/" if seg == "." else f"/{seg}/"
         provenance[rel_url] = digest
-        enriched += 1
 
     prov_path = ROOT / "provenance.json"
     prov_path.write_text(json.dumps({
@@ -316,7 +388,7 @@ def main() -> None:
         "algorithm": "sha256",
         "pages": provenance,
     }, separators=(",", ":")))
-    print(f"    og:url:   {enriched} pages (+{og_filled} og:image, {titles_fixed} titles normalized, {faq_ld} FAQPage JSON-LD)")
+    print(f"    og:url:   {enriched} pages (+{og_filled} og:image, {titles_fixed} titles normalized, {faq_ld} FAQPage JSON-LD, {pagers} pagers)")
     print(f"    prov:     {len(provenance)} pages signed, {prov_path.stat().st_size:,} bytes manifest")
 
 
