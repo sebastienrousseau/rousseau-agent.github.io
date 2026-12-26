@@ -2,14 +2,18 @@
 """Inject <link rel="alternate" hreflang="…"> tags for the 7-language
 scaffold into every built HTML page.
 
-Runs after `ssg build` so crawlers that don't execute JS still see the
-alternates. Language-prefixed URLs are computed from the page's path,
-and an alternate is written only when that locale's page was built:
-pages that exist in English only (tags, recipes, the command reference)
-get no alternates, since an hreflang target that 404s is an error for
-search engines and for `ssg audit`. The 404 page gets none either.
+Strips any pre-existing <link rel="alternate" hreflang="…"> tags emitted by
+the base theme first so pages never carry duplicate or conflicting hreflang
+entries (e.g. en-GB twice or both fr and fr-FR), which Google Search Console,
+Bing Webmaster Tools, and Ahrefs flag as errors.
+
+Only emits alternates for locales whose target page actually exists in public/.
+The 404 page and English-only pages (tags, recipes, command reference) receive
+no alternates.
 """
 from __future__ import annotations
+
+import re
 from pathlib import Path
 
 
@@ -24,6 +28,10 @@ LANGS = [
     ("pt-BR", "/pt-BR"),
     ("zh-Hans", "/zh-Hans"),
 ]
+EXISTING_HREFLANG_RE = re.compile(
+    r'<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\'][^"\']+["\'][^>]*/?>\s*',
+    re.IGNORECASE,
+)
 
 
 def canonical_path(url_path: str) -> str:
@@ -58,22 +66,22 @@ def alternates(canon: str) -> str:
 def main() -> None:
     injected = 0
     for html_file in ROOT.rglob("index.html"):
-        text = html_file.read_text(errors="ignore")
-        if text.count("hreflang=") > 2:
-            continue  # already injected on a prior run
         rel = html_file.relative_to(ROOT).parent
         seg = str(rel).replace("\\", "/")
+        if "_csp" in seg:
+            continue
+        text = html_file.read_text(errors="ignore")
+        cleaned = EXISTING_HREFLANG_RE.sub("", text)
         url_path = "/" if seg == "." else f"/{seg}/"
         canon = canonical_path(url_path)
-        if canon == "/404/":
-            continue
-        alts = alternates(canon)
-        new = text.replace("</head>", alts + "</head>", 1) if alts else text
+        alts = "" if canon == "/404/" else alternates(canon)
+        new = cleaned.replace("</head>", alts + "</head>", 1) if alts else cleaned
         if new != text:
             html_file.write_text(new)
-            injected += 1
+            if alts:
+                injected += 1
 
-    print(f"    hreflang: {injected} pages received their built alternates")
+    print(f"    hreflang: {injected} pages received clean reciprocal alternates")
 
 
 if __name__ == "__main__":

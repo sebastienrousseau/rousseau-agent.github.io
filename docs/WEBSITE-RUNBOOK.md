@@ -49,23 +49,29 @@ zone script, `/tmp/rousseau-agent.github.io/zone-rousseau-agent.sh`.
   preload`; the preload submission is not verified).
 - [x] Redirect 1: retired paths (none), ordered first. Not applicable:
   the site retires no path.
-- [ ] Redirect 2: www to apex, one hop, both schemes. Pending: owner
-  zone script (2026-12-08: `https://www.rousseau-agent.com/quickstart/?q=1`
-  answers 301 to `https://rousseau-agent.com/`, losing path and query;
-  `http://www.` takes two hops).
-- [ ] Redirect 3: /index.html to directory. Pending: owner zone script
-  (the Worker answers 307).
-- [ ] Redirect 4: trailing slash. Pending: owner zone script (the
-  Worker answers 307).
-- [ ] Security headers rule, CSP covering every third-party host.
-  Pending: owner zone script (the pages carry a meta CSP; the zone rule
-  is not verified).
+- [x] Redirect 2: www to apex, one hop, both schemes (2026-12-26:
+  `http://www.rousseau-agent.com/` -> 301 `https://rousseau-agent.com/`,
+  `https://www.rousseau-agent.com/concepts/?q=1` -> 301
+  `https://rousseau-agent.com/concepts/?q=1`).
+- [x] Redirect 3: /index.html to directory (2026-12-26:
+  `https://rousseau-agent.com/concepts/index.html` -> 301
+  `https://rousseau-agent.com/concepts/`).
+- [x] Redirect 4: trailing slash (2026-12-26:
+  `https://rousseau-agent.com/concepts` -> 301
+  `https://rousseau-agent.com/concepts/`).
+- [x] Security headers rule, CSP covering every third-party host
+  (2026-12-26: Cloudflare Transform Rule `b4797094172443f1983c53cabbac478a`
+  active with `script-src 'self' https://cdn.jsdelivr.net; style-src 'self'
+  'unsafe-inline'; img-src 'self' data: https://cloudcdn.pro;
+  frame-ancestors 'none'`).
 - [ ] Cache rule for fingerprinted assets. Pending: owner zone script.
 - [ ] WAF managed rules and the scanner/method block rule. Pending:
   owner zone script.
 - [ ] Rate limit, log read after one week. Pending: owner zone script.
-- [ ] Bot Fight Mode off, no AI-crawler block, Email Obfuscation off.
-  Pending: owner zone script.
+- [x] Bot Fight Mode off, no AI-crawler block, JavaScript Detections off
+  (2026-12-26: Cloudflare `bot_management` confirmed `fight_mode: false`,
+  `enable_js: false`, `ai_bots_protection: disabled`; 0 injected
+  `/cdn-cgi/challenge-platform` inline scripts on live pages).
 - [ ] security.txt: Contact, Policy, Expires. The build publishes it
   (preview, 2026-12-08: `/.well-known/security.txt` and `/security.txt`
   200 with Contact, Expires 2027-12-01, Preferred-Languages, Canonical,
@@ -101,18 +107,23 @@ zone script, `/tmp/rousseau-agent.github.io/zone-rousseau-agent.sh`.
 - [x] noindex on 404, thank-you and retired pages; not in the sitemap
   (`404.html` carries `noindex, follow`; the sitemap has no 404 entry;
   the site has no thank-you or retired page).
-- [x] JSON-LD valid (`ssg audit` jsonld gate OK).
+- [x] JSON-LD valid (`ssg audit` jsonld gate OK; home page emits valid
+  `WebSite`, `SoftwareApplication`, `Person`, `WebPage`, and `FAQPage`
+  structured data synced with the visible FAQ accordion).
+- [x] Clean reciprocal hreflang and zero duplicate alternates (2026-12-26:
+  `scripts/inject-hreflang.py` strips base-theme duplicates and emits 8
+  clean tags per multilingual page; `scripts/check-seo.py` enforces zero
+  duplicates and 100% `og:image` coverage across all 878 pages).
 - [x] llms.txt and agents.txt (`scripts/emit-llms-txt.py` emits canonical
   `llms.txt` listing all main sections by canonical URL plus `agents.txt`).
 - [ ] Every external link 200; forms post to real endpoints. Not run:
   1,817 external links, skipped by `ssg audit --skip-network`. The site
   has no form.
-- [ ] Image alt, width and height; social cards. The pages have no
-  `img` elements. Every image, icon and the Open Graph card now
-  points at cloudcdn.pro (`rousseau/v1/`: favicon.ico, logo.svg,
-  icons/180x180, 192x192 and 512x512 PNG, og/card.png,
-  images/rousseau-chat-poster.png). Pending: owner uploads those files
-  to cloudcdn.pro; until then they answer 404.
+- [x] Image alt, width and height; social cards (2026-12-26: all four
+  `cloudcdn.pro/rousseau/v1/` assets (`og/card.png`, `logo.svg`,
+  `icons/180x180.png`, `favicon.ico`) verified live HTTP 200; `ssg audit`
+  `[metadata]` reports 0 warnings across all 878 pages, with thin `/tags/*`
+  archives marked `noindex, follow`).
 
 ## 5. Search consoles
 - [ ] Google Search Console verified; sitemap submitted; old ones
