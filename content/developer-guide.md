@@ -240,17 +240,18 @@ This is enforced by convention and by the CI lint gate. If you find yourself nee
 
 ## Quality gate
 
-Every commit must pass, locally and in CI:
+Every commit must pass, locally and in CI (34 required status checks on `main`):
 
 - `go vet ./...`
-- `golangci-lint run` (18 linters, exact pins in `.golangci.yml`)
-- `go test -race -count=1 -covermode=atomic ./...` on Linux and macOS
-- Coverage floor (currently 75% total; core packages sit 85–100%)
+- `golangci-lint run` (pinned in `.golangci.yml`)
+- `go test -race -count=1 -covermode=atomic ./...` on Linux (with PostgreSQL 16) and macOS
+- **Coverage floor:** `>= 95%` repo-wide and per-package with **zero core exemptions** (`96.5%` total; only uncoverable `func main()` entrypoints remain exempt)
+- **Lean 4 formal verification:** `make verify-lean` — 51 machine-checked Lean 4.37.1 proofs across 7 pillars (`formal/`) + 18 Go-to-Lean runtime conformance tests (`test/conformance/lean_conformance_test.go`), zero external dependencies, zero `sorry`/`admit`/custom axioms
 - `govulncheck ./...`
-- CodeQL static analysis (Go)
-- Reproducible-build verification
+- Complexity &amp; file-size ratchets (`scripts/complexity-gate.sh`, `scripts/file-size-gate.sh`)
+- CodeQL static analysis (Go), real `nsjail` + `runsc` sandbox smoke tests, and reproducible-build verification
 
-Run the gate locally with `make check`.
+Run the Go quality gate locally with `make check` and the Lean 4 proof suite with `make verify-lean`.
 
 ## Next
 
