@@ -13,17 +13,18 @@
   blocks.forEach(function (el) {
     var src = el.textContent || "";
     el.dataset.mermaidSrc = src;
-    /* Apply semantic background tint directly on parent pre.mermaid container */
+    /* Apply semantic background tint directly on parent figure.mermaid-figure (or pre.mermaid) */
+    var host = el.closest("figure.mermaid-figure") || el;
     if (src.indexOf("Header Bar") !== -1 || src.indexOf("Podman Quadlet") !== -1) {
-      el.classList.add("mermaid-warm");
+      host.classList.add("mermaid-warm");
     } else if (src.indexOf("Rootless Podman Boundary") !== -1 || src.indexOf("stateDiagram-v2") !== -1) {
-      el.classList.add("mermaid-green");
+      host.classList.add("mermaid-green");
     } else if (src.indexOf("Managed Cloud LLM") !== -1 || src.indexOf("LLMCompressor") !== -1) {
-      el.classList.add("mermaid-purple");
+      host.classList.add("mermaid-purple");
     } else if (src.indexOf("sequenceDiagram") !== -1 || src.indexOf("Apple iMessage") !== -1 || src.indexOf("MCP 2026") !== -1) {
-      el.classList.add("mermaid-blue");
+      host.classList.add("mermaid-blue");
     } else {
-      el.classList.add("mermaid-slate");
+      host.classList.add("mermaid-slate");
     }
   });
 
@@ -185,10 +186,11 @@
         var idx = xs.indexOf(rx);
         r.classList.add("actor-role-" + ((idx % 3) + 1));
       });
-      /* Round sequence rect phase bands cleanly */
-      svg.querySelectorAll("rect.rect").forEach(function (band) {
-        band.setAttribute("rx", "10");
-        band.setAttribute("ry", "10");
+      /* Round sequence rect phase bands cleanly and index for AAA dark-mode tinting */
+      svg.querySelectorAll("rect.rect").forEach(function (band, bIdx) {
+        band.setAttribute("rx", "12");
+        band.setAttribute("ry", "12");
+        band.classList.add("seq-band-" + ((bIdx % 4) + 1));
       });
     });
   }
@@ -341,7 +343,25 @@
       });
       blocks.forEach(function (el) {
         el.removeAttribute("data-processed");
-        el.textContent = el.dataset.mermaidSrc || "";
+        var src = el.dataset.mermaidSrc || "";
+        if (dark) {
+          /* Replace light classDef card fills with AAA dark-mode surfaces before Mermaid compiles #id !important rules */
+          src = src
+            .replace(/classDef ingress[^\n]*/g, "classDef ingress fill:#182233,stroke:#669DF6,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef control[^\n]*/g, "classDef control fill:#261E15,stroke:#F6AD55,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef security[^\n]*/g, "classDef security fill:#14261D,stroke:#5BB974,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef ai[^\n]*/g, "classDef ai fill:#221931,stroke:#C58AF9,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef storage[^\n]*/g, "classDef storage fill:#1E232B,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef alert[^\n]*/g, "classDef alert fill:#32181A,stroke:#F87171,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef decision[^\n]*/g, "classDef decision fill:#2B2012,stroke:#F6AD55,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef stIngress[^\n]*/g, "classDef stIngress fill:#182233,stroke:#669DF6,color:#F8FAFC")
+            .replace(/classDef stControl[^\n]*/g, "classDef stControl fill:#261E15,stroke:#F6AD55,color:#F8FAFC")
+            .replace(/classDef stSecurity[^\n]*/g, "classDef stSecurity fill:#14261D,stroke:#5BB974,color:#F8FAFC")
+            .replace(/classDef stAi[^\n]*/g, "classDef stAi fill:#221931,stroke:#C58AF9,color:#F8FAFC")
+            .replace(/classDef stStorage[^\n]*/g, "classDef stStorage fill:#1E232B,stroke:#94A3B8,color:#F8FAFC")
+            .replace(/classDef stAlert[^\n]*/g, "classDef stAlert fill:#32181A,stroke:#F87171,color:#F8FAFC");
+        }
+        el.textContent = src;
       });
       await mermaid.run({ querySelector: "pre.mermaid" });
       injectIcons();
@@ -362,6 +382,12 @@
       }
     });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) {
+        mq.addEventListener("change", function () { renderAll().catch(function () {}); });
+      }
+    }
   } catch (err) {
     console.warn("mermaid load failed", err);
   }

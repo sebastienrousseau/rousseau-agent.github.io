@@ -381,26 +381,26 @@ See [Testing](/developer-guide/testing/) for the injection pattern.
 flowchart TB
     subgraph Entry["1 · Binary Entry & CLI Wiring"]
         direction LR
-        CMD["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>cmd/rousseau</b><small>Signal handling · Cobra Execute</small></span></div>"]:::ingress
-        CLI["<div class='gc'><span class='gi gi-amber ico-code'></span><span class='gt'><b>internal/cli & config</b><small>Wire-up · YAML / Env / Flag precedence</small></span></div>"]:::control
+        CMD["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>cmd/rousseau</b><small>Signal handling<br/>Cobra Execute</small></span></div>"]:::ingress
+        CLI["<div class='gc'><span class='gi gi-amber ico-code'></span><span class='gt'><b>internal/cli & config</b><small>Dependency wire-up<br/>YAML · Env · Flag order</small></span></div>"]:::control
     end
 
-    subgraph Core["2 · Consumer-Owned Interfaces (Zero Upward Imports)"]
+    subgraph Core["2 · Consumer-Owned Interfaces"]
         direction LR
-        AGT["<div class='gc'><span class='gi gi-green ico-cpu'></span><span class='gt'><b>internal/agent & tools</b><small>Turn · Session · Provider · Tool · fsguard · sandbox</small></span></div>"]:::security
-        ST["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>internal/state</b><small>Store interface · Schema v2 · Guarded migrations</small></span></div>"]:::storage
+        AGT["<div class='gc'><span class='gi gi-green ico-cpu'></span><span class='gt'><b>internal/agent & tools</b><small>Turn · Session · Provider<br/>Tool · fsguard · sandbox</small></span></div>"]:::security
+        ST["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>internal/state</b><small>Store interface<br/>Schema v2 · Migrations</small></span></div>"]:::storage
     end
 
     subgraph Adapters["3 · Pluggable Providers & Transports"]
         direction LR
-        LLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>internal/llm/* (6 Providers)</b><small>anthropic · bedrock · vertex · openai · ollama · claudecli</small></span></div>"]:::ai
-        TRN["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>internal/transport/* (9 Adapters)</b><small>whatsapp · signal · telegram · matrix · slack · discord · imessage · email · sms</small></span></div>"]:::ingress
+        LLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>internal/llm/* (6)</b><small>anthropic · bedrock · vertex<br/>openai · ollama · claudecli</small></span></div>"]:::ai
+        TRN["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>internal/transport/* (9)</b><small>whatsapp · signal · telegram<br/>matrix · slack · discord · +3</small></span></div>"]:::ingress
     end
 
-    subgraph Data["4 · Storage Engines, Governance & Formal Proofs"]
+    subgraph Data["4 · Storage, Protocols & Formal Proofs"]
         direction LR
-        DB["<div class='gc'><span class='gi gi-slate ico-server'></span><span class='gt'><b>internal/state/{{sqlite,postgres}}</b><small>WAL · FTS5 · Cron Leases · HMAC Audit Chain</small></span></div>"]:::storage
-        PROTO["<div class='gc'><span class='gi gi-teal ico-proof'></span><span class='gt'><b>Protocols & formal/ (Lean 4.37.1)</b><small>mcp · a2a · agent/opa · 51 Theorems (0 sorry)</small></span></div>"]:::security
+        DB["<div class='gc'><span class='gi gi-slate ico-server'></span><span class='gt'><b>state/{{sqlite,postgres}}</b><small>WAL · FTS5 · Cron Leases<br/>HMAC Audit Chain</small></span></div>"]:::storage
+        PROTO["<div class='gc'><span class='gi gi-teal ico-proof'></span><span class='gt'><b>Governance & formal/</b><small>mcp · a2a · agent/opa<br/>51 Lean 4.37.1 Theorems</small></span></div>"]:::security
     end
 
     CMD --> CLI
@@ -413,13 +413,11 @@ flowchart TB
     TRN ~~~ PROTO
     PROTO -.->|"verifies & gates"| AGT
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
-    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
-    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1557B0,stroke-width:2px,color:#0D1117
+    classDef control fill:#FFFFFF,stroke:#B45309,stroke-width:2px,color:#0D1117
+    classDef security fill:#FFFFFF,stroke:#137333,stroke-width:2px,color:#0D1117
+    classDef ai fill:#FFFFFF,stroke:#7627BB,stroke-width:2px,color:#0D1117
+    classDef storage fill:#FFFFFF,stroke:#37474F,stroke-width:2px,color:#0D1117
 ```
 
 Load-bearing property: `internal/agent` depends only on the standard library, `internal/tools` (through its narrow interface), and its own subpackages. Every provider, every store, and every transport depends on `agent` — never the reverse.
