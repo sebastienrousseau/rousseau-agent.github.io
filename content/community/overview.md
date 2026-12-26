@@ -185,7 +185,7 @@ t_built_with: "Built with"
 
 ## Overview
 
-rousseau-agent is an independent, source-available project (FSL-1.1-Apache-2.0). There is no SaaS behind it and no licence server: the paid Enterprise / Team Edition runs in the same binary and is switched on by an offline, signed licence key (see the [commercial model](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md)). The community is small on purpose — this makes it easy to know who's who.
+rousseau-agent is an independent, open-source project dual-licensed under **Apache-2.0 OR MIT** (from `v0.0.18`; releases `v0.0.4` to `v0.0.17` remain under FSL-1.1-Apache-2.0). There is no SaaS behind it and no licence server: the paid Enterprise / Team Edition runs in the same binary and is switched on by an offline, Ed25519-signed licence key (see the [commercial model](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/COMMERCIAL.md)). The community is small on purpose — this makes it easy to know who's who.
 
 <aside class="admonition" data-type="tip"><span class="admonition-title">Where to start</span><p>New here? Read <a href="/community/contributing/">Contributing</a>, then browse the <a href="/community/showcase/">showcase</a> for real deployments, then say hi on GitHub Discussions.</p></aside>
 
@@ -206,10 +206,10 @@ rousseau-agent is an independent, source-available project (FSL-1.1-Apache-2.0).
 
 ## What we ship
 
-- Source under the [FSL-1.1-Apache-2.0](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE); each version becomes Apache-2.0 two years after its release.
-- Signed, reproducible releases with SLSA-3 provenance and CycloneDX SBOMs.
-- Reference Podman Quadlet unit.
-- Extensive test coverage; every commit runs against Go 1.26 on ubuntu-latest and macos-latest.
+- Source dual-licensed under [Apache-2.0 OR MIT](https://github.com/sebastienrousseau/rousseau-agent/blob/main/LICENSE) from `v0.0.18` (releases `v0.0.4` to `v0.0.17` remain under FSL-1.1-Apache-2.0).
+- Signed, reproducible releases with SLSA-3 provenance, cosign keyless signatures, CycloneDX SBOMs, `.deb`/`.rpm` packages, and a sub-40 MB `:lite` image.
+- Reference Podman Quadlet unit and Helm chart.
+- Extensive test coverage; every commit runs against Go 1.26 on ubuntu-latest and macos-latest with real `nsjail` and gVisor `runsc` sandbox smoke tests and OpenSSF Scorecard verification.
 
 ## What we don't ship
 
