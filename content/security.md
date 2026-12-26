@@ -37,8 +37,8 @@ theme-color: "26, 58, 138"
 url: "https://rousseau-agent.com"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 changefreq: "weekly"
-description: "rousseau-agent security posture: SLSA-3 provenance, cosign signatures, CycloneDX SBOM, dropped capabilities, seccomp, trust model, cryptography inventory, disclosure SLA."
-keywords: "security, SLSA-3, cosign, sigstore, SBOM, CycloneDX, seccomp, drop capabilities, trust model, disclosure, CVSS, coordinated disclosure"
+description: "rousseau-agent security posture: 51 Lean 4 formal proofs, 96.5% zero-exemption coverage, SLSA-3 provenance, cosign signatures, CycloneDX SBOM, seccomp, trust model, disclosure SLA."
+keywords: "security, formal verification, Lean 4, SLSA-3, cosign, sigstore, SBOM, CycloneDX, seccomp, drop capabilities, trust model, disclosure, CVSS"
 layout: "page"
 permalink: "https://rousseau-agent.com/security/"
 subtitle: "Supply chain, runtime, and trust boundaries — honestly stated."
@@ -349,9 +349,27 @@ Every setting below is set on the reference Quadlet unit and belongs in any cont
 
 No custom cryptographic primitives are implemented in this project.
 
+## Formal verification (Lean 4) &amp; 96.5% zero-exemption coverage
+
+Shipped in `v0.0.22`, `rousseau-agent` pairs runtime tests with a pure **Lean 4.37.1** formal proof suite (`formal/`, zero external dependencies, zero `sorry`/`admit`, zero custom axioms) enforced as a required branch-protection check (`lean4 formal proofs`) on `main`.
+
+| Pillar | Lean 4 Module | Proved Invariants | Theorems |
+|---|---|---|---|
+| **Functionalities** | `RousseauFormal/Functionalities.lean` | Cross-transport sender-key isolation &amp; injectivity, append-only v2 store, compression preservation, v1↔v2 migration round-trip, `Decide` bounds | 8 |
+| **Speed** | `RousseauFormal/Speed.lean` | Single O(1) memory recall per multi-tool turn, O(1) WAL append vs. O(N) rewrite, linear O(T) vs. quadratic O(T²) cumulative writes | 5 |
+| **Performance** | `RousseauFormal/Performance.lean` | Bounded parallel tool fan-out, PostgreSQL pool invariants, 1 vs. 3 fsyncs/turn, `:lite` build-tag size monotonicity | 6 |
+| **Resilience** | `RousseauFormal/Resilience.lean` | Monotonic bounded reconnect backoff `[5s, 15s, 30s, 60s]`, bounded jitter, circuit-breaker safety/liveness/reset, bounded retry termination | 8 |
+| **Stability** | `RousseauFormal/Stability.lean` | `LoopGuard` halting guarantee, `TurnLimiter` semaphore bound &amp; leak-free round-trip, HA `CronLease` single-fire mutual exclusion &amp; expiry liveness | 6 |
+| **Security** | `RousseauFormal/Security.lean` | Fail-closed `RiskApprover` &amp; approver chain deny absorption, daily USD budget hard cap &amp; UTC midnight reset, `fsguard` root containment &amp; deny monotonicity, HMAC audit chain tamper-evidence, governance provider guard, offline Ed25519 licence fail-closed | 12 |
+| **Efficiency** | `RousseauFormal/Efficiency.lean` | Token-bucket capacity conservation &amp; burst ceiling, `max_tool_output_bytes` cap, active compression window bound | 6 |
+
+Every pillar is cross-checked against production Go code by 18 `-race` runtime conformance tests in `test/conformance/lean_conformance_test.go`. Run the formal proof checker locally with `make verify-lean`.
+
+Alongside formal proofs, `scripts/coverage-gate.sh` enforces a **95% repo-wide and per-package statement coverage floor** with **zero core package exemptions** (**96.5% total** across the codebase, verified on every PR against a live PostgreSQL 16 service).
+
 ## Disclosure
 
-Report privately through [GitHub private vulnerability reporting](https://github.com/sebastienrousseau/rousseau-agent.github.io/security/advisories/new). Do **not** open a public issue for security-affecting reports.
+Report privately through [GitHub private vulnerability reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new). Do **not** open a public issue for security-affecting reports.
 
 Include:
 

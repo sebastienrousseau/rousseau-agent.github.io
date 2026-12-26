@@ -12,7 +12,7 @@ charset: "utf-8"
 cname: "rousseau-agent.com"
 copyright: "Copyright © 2026 Sebastien Rousseau. Released under the MIT License."
 date: "July 13, 2026"
-description: "The self-hosted, container-native coding agent. 9 chat transports, 5 LLM providers, SLSA-3 provenance, cosign-signed releases, MCP-native. Zero telemetry."
+description: "The self-hosted, container-native Go AI agent daemon. 9 chat transports, 6 LLM providers, Lean 4 formal proofs, 96.5% coverage, SLSA-3 provenance, cosign, MCP & A2A. Zero telemetry."
 download: ""
 format-detection: "telephone=no"
 hreflang: "en"
@@ -89,7 +89,7 @@ msapplication-navbutton-color: "rgb(26,58,138)"
 # Twitter Card
 twitter_card: "summary_large_image"
 twitter_creator: "rousseauagent"
-twitter_description: "The self-hosted, container-native coding agent. 9 chat transports, 5 LLM providers, SLSA-3, cosign, MCP-native."
+twitter_description: "Self-hosted Go AI agent daemon: 9 chat transports, 6 LLM providers, 51 Lean 4 formal proofs, 96.5% coverage, SLSA-3, cosign, MCP & A2A. Zero telemetry."
 twitter_image: ""
 twitter_image_alt: "rousseau-agent logo"
 twitter_site: "rousseauagent"
@@ -219,7 +219,7 @@ badge_6: "Go 1.26+"
 
 <section class="landing-features" aria-labelledby="features-heading">
 <h2 class="visually-hidden" id="features-heading">Features</h2>
-<article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="✓"></span><h3>Enterprise-hardened</h3><p>SLSA Level 3 provenance, cosign-signed checksums, CycloneDX SBOM, reproducible builds, rootless Podman with dropped capabilities.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◐"></span><h3>Multi-modal reach</h3><p>Nine chat transports behind one daemon — WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email, SMS. No public HTTP surface required.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="⚙"></span><h3>Model-agnostic</h3><p>Five LLM provider families behind one <code>agent.Provider</code> interface — claudecli, Anthropic, AWS Bedrock, Google Vertex AI, OpenAI-compatible.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◇"></span><h3>MCP-native</h3><p>Ships a Model Context Protocol server over stdio. Any MCP-compatible client — Claude Desktop, Continue, Codeium — can drive rousseau's tools and sessions.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◎"></span><h3>Zero telemetry</h3><p>No SaaS control plane, no license server, no analytics endpoint, no unique identifiers. The only outbound traffic is the LLM call and the transport you enabled.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="▤"></span><h3>Single static binary</h3><p>Go 1.26+, <code>CGO_ENABLED=0</code>, embeds <code>modernc.org/sqlite</code>. No libc, no interpreter runtime. Runs identically on macOS, Linux, and Windows.</p></article></section>
+<article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="✓"></span><h3>Formally verified &amp; enterprise-hardened</h3><p>51 machine-checked Lean 4.37.1 proofs across 7 pillars, 96.5% zero-exemption test coverage, SLSA Level 3 provenance, cosign-signed checksums, CycloneDX SBOM, and rootless Podman with dropped capabilities.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◐"></span><h3>Multi-modal reach</h3><p>Nine chat transports behind one daemon — WhatsApp, Signal, Telegram, Matrix, Slack, Discord, iMessage, Email, SMS. No public HTTP surface required.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="⚙"></span><h3>Model-agnostic</h3><p>Six LLM provider families behind one <code>agent.Provider</code> interface — claudecli, Anthropic, AWS Bedrock, Google Vertex AI, OpenAI-compatible, and Ollama.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◇"></span><h3>MCP-native</h3><p>Ships a Model Context Protocol server over stdio. Any MCP-compatible client — Claude Desktop, Continue, Codeium — can drive rousseau's tools and sessions.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="◎"></span><h3>Zero telemetry</h3><p>No SaaS control plane, no license server, no analytics endpoint, no unique identifiers. The only outbound traffic is the LLM call and the transport you enabled.</p></article><article class="landing-feature"><span class="landing-feature-icon" aria-hidden="true" data-icon="▤"></span><h3>Single static binary</h3><p>Go 1.26+, <code>CGO_ENABLED=0</code>, embeds <code>modernc.org/sqlite</code>. No libc, no interpreter runtime. Runs identically on macOS, Linux, and Windows.</p></article></section>
 
 ## Get running in five minutes
 

@@ -231,9 +231,21 @@ If you find a test that only fails under `-race`, that is a bug in the code unde
 
 ## Coverage floor
 
-The current coverage floor is **75% total**. Core packages (`internal/agent`, `internal/tools`, `internal/state/sqlite`) sit at 85–100% and are held there by the pre-existing test suite; new code in those packages should not lower them.
+The enforced coverage floor is **95% repo-wide and 95% per package** with **zero core package exemptions** (`scripts/coverage-gate.sh`, currently **96.5%** total). Only uncoverable `func main()` entrypoints (`cmd/rousseau` and `examples/*`) remain exempt.
 
-A CI job runs after `go test -race -covermode=atomic ./... -coverprofile=coverage.out` and inspects `coverage.out`. Failing the floor fails the build.
+CI runs `go test -race -count=1 -covermode=atomic -coverprofile=coverage.out ./...` against a live PostgreSQL 16 service, enforces `scripts/coverage-gate.sh coverage.out 95 95`, and checks that `.github/badges/coverage.json` stays within `0.5pp` of the measured total.
+
+## Formal verification (Lean 4) &amp; conformance tests
+
+In addition to Go unit, integration, fuzz, red-team, and soak tests, `formal/` ships **51 machine-checked Lean 4.37.1 theorems** across seven pillars (`Functionalities`, `Speed`, `Performance`, `Resilience`, `Stability`, `Security`, `Efficiency`) with zero third-party dependencies, zero `sorry`, and zero custom axioms.
+
+Run the proof suite locally:
+
+```sh
+make verify-lean
+```
+
+Runtime conformance tests in `test/conformance/lean_conformance_test.go` exercise the production Go packages against every Lean-proved invariant under `-race`. The `lean4 formal proofs` workflow is a required status check on `main`.
 
 ## Fake generators
 
