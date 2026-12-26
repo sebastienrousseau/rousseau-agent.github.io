@@ -188,21 +188,23 @@ fr_current: ""
 
 `rousseau chat` abre uma TUI Bubble Tea com três regiões:
 
-```
-+------------------------------------------------------+
-|                       Header                         |  session title
-+------------------------------------------------------+
-|                                                      |
-|                                                      |
-|                     Viewport                         |  scrollable history
-|          (messages, streamed reply preview)          |
-|                                                      |
-|                                                      |
-+------------------------------------------------------+
-|                     Textarea                         |  input, Enter to send
-+------------------------------------------------------+
-| status: idle | spinner | streaming | error           |
-+------------------------------------------------------+
+```mermaid
+flowchart TD
+    subgraph TUI["Bubble Tea Terminal Interface (rousseau chat)"]
+        H["<b>Header Bar</b><br/><small>Active session ID · Provider · Model · Cost</small>"]:::ingress
+        V["<b>Scrollable Viewport</b><br/><small>Turn history · Markdown · Tool approvals · Stream preview</small>"]:::control
+        I["<b>Input Textarea</b><br/><small>Multi-line prompt composer · Enter send · Ctrl+C cancel</small>"]:::security
+        S["<b>Status Footer</b><br/><small>idle · spinner · streaming · tool approval · error</small>"]:::storage
+    end
+
+    H --> V --> I --> S
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 Roda no modo alt-screen do Bubble Tea — a TUI assume o buffer do terminal e o restaura na saída.

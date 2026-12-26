@@ -190,20 +190,39 @@ fr_current: ""
 
 ```mermaid
 flowchart TB
-    User["Chat Transport User<br/>9 Transports (E2EE / TLS)"]
-    User -->|"inbound"| Transport
+    User["<b>Chat Transport Users</b><br/><small>WhatsApp · Signal · Slack · Discord · Matrix · Telegram · iMessage</small>"]:::ingress
 
-    subgraph Container["Rootless Podman Container (ReadOnly · DropCap=all · UID 1000 · Seccomp)"]
-        Transport["Transport Adapter"] --> Router["Router · Allowlist<br/>Daily Per-Sender Budget"]
-        Router --> Agent["Governed Agent<br/>Turn Loop"]
-        Agent <-->|"fail-closed"| Gate["OPA Policy<br/>Approver · Toolgate"]
-        Agent -->|"approved call"| Sandbox["Tool Registry<br/>nsjail / gVisor Sandbox"]
-        Agent -->|"append-only v2"| Audit["SQLite / Postgres<br/>HMAC-SHA256 Audit Chain"]
+    subgraph Container["Rootless Podman Boundary (ReadOnly · DropCap=all · UID 1000 · Seccomp)"]
+        Transport["<b>Transport Adapter</b><br/><small>Zero inbound HTTP surface</small>"]:::ingress
+        Router["<b>Router + Allowlist</b><br/><small>Rate Limit · Daily USD Budget</small>"]:::control
+        Agent["<b>Governed Agent Loop</b><br/><small>Per-sender Turn Supervisor</small>"]:::control
+        Gate["<b>Fail-Closed Policy Gate</b><br/><small>OPA · Pattern Approver · Toolgate</small>"]:::security
+        Sandbox["<b>Isolated Tool Execution</b><br/><small>nsjail 3.4 · gVisor runsc</small>"]:::security
+        Audit["<b>Tamper-Evident Ledger</b><br/><small>Schema-v2 HMAC-SHA256 · Redacted slog</small>"]:::storage
     end
 
-    Agent -->|"outbound TLS"| LLM["6 LLM Providers<br/>Anthropic · Bedrock · Vertex<br/>OpenAI · Ollama · claudecli"]
-    Sandbox -->|"RW bind mount (:Z)"| Workspace["/workspace &amp;<br/>~/.local/share/rousseau"]
-    Audit -.->|"Enterprise SIEM"| SIEM["SIEM Audit Egress<br/>Splunk · Datadog · OTLP"]
+    subgraph External["Controlled Egress & Mounted Volumes"]
+        direction LR
+        LLM["<b>6 LLM Providers</b><br/><small>Outbound TLS 1.2/1.3 only</small>"]:::ai
+        Vol["<b>SELinux Mounts (:Z) & SIEM</b><br/><small>/workspace · ~/.local/share/rousseau · Splunk / OTLP</small>"]:::storage
+    end
+
+    User -->|"E2EE / TLS"| Transport
+    Transport --> Router
+    Router --> Agent
+    Agent <-->|"pre-exec check"| Gate
+    Gate -->|"approved"| Sandbox
+    Agent --> Audit
+    Agent -->|"TLS 1.3"| LLM
+    Sandbox -->|"scoped RW"| Vol
+    Audit -.->|"signed evidence"| Vol
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 容器边界内的一切都在 rousseau 控制之下。聊天传输入口到达时已完成 E2EE 加密（WhatsApp）或 TLS 加密（Slack、Discord、Matrix、Telegram、Email、SMS）。LLM 提供方出站为 TLS。绑定挂载是守护进程访问宿主文件系统的唯一途径。

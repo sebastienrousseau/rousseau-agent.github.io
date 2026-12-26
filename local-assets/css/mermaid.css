@@ -1,21 +1,24 @@
 /* SPDX-License-Identifier: MIT
- * MermaidJS diagram styling tuned to the Opensource theme tokens
- * (charcoal #1C1C1E, signal/burnt orange #7F2805 / #FFA683, stone #D8D4CC,
- * paper #F0EEE9). Sized for effortless full-column legibility in light & dark.
+ * Google-Cloud-Architecture-grade MermaidJS styling for rousseau-agent.com.
+ * Tinted semantic architectural zones (Ingress, Control Plane, Security/Governance,
+ * AI/LLM, Persistence/Audit) with elevated crisp service cards, bold/muted
+ * typography hierarchy, full-column sizing, and WCAG AA/AAA contrast in both
+ * light and dark modes.
  */
 
 pre.mermaid {
-  background: var(--surface, #FAF9F6) !important;
+  background: var(--bg, #FFFFFF) !important;
   border: 1px solid var(--line-soft, #D8D4CC) !important;
-  border-radius: 12px !important;
-  padding: 1.75rem 1.25rem !important;
-  margin: 1.75rem auto !important;
+  border-radius: 14px !important;
+  padding: 1.5rem 1rem !important;
+  margin: 2rem auto !important;
   width: 100% !important;
   max-width: 100% !important;
   overflow-x: auto;
   text-align: center;
+  box-shadow: 0 2px 12px rgb(28 28 30 / 6%);
   color: var(--ink, #1C1C1E);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -28,104 +31,487 @@ pre.mermaid svg {
   margin: 0 auto;
 }
 
-/* Flowchart nodes and clusters */
+/* Default elevated architecture service card */
 pre.mermaid svg .node rect,
 pre.mermaid svg .node circle,
 pre.mermaid svg .node ellipse,
-pre.mermaid svg .node polygon,
-pre.mermaid svg .node path {
-  fill: var(--bg, #F0EEE9) !important;
-  stroke: var(--accent, #7F2805) !important;
-  stroke-width: 1.75px !important;
+pre.mermaid svg .node polygon {
+  fill: #FFFFFF;
+  stroke: #5F6368;
+  stroke-width: 2px;
+  rx: 8px;
+  ry: 8px;
+  filter: drop-shadow(0 2px 4px rgb(28 28 30 / 8%));
 }
 
+/* Default architectural zone container (GCP-style dashed boundary) */
 pre.mermaid svg .cluster rect {
-  fill: var(--bg-soft, #E7E3DC) !important;
-  stroke: var(--line, #7E7972) !important;
+  fill: #F4F6F8 !important;
+  stroke: #9AA0A6 !important;
   stroke-width: 1.5px !important;
-  rx: 10px;
-  ry: 10px;
+  stroke-dasharray: 6 4;
+  rx: 12px;
+  ry: 12px;
 }
 
+/* Semantic GCP-style tinted architectural zone containers — Light Mode */
+pre.mermaid svg .cluster[id*="Edge"] rect,
+pre.mermaid svg .cluster[id*="Apple"] rect,
+pre.mermaid svg .cluster[id*="Inbound"] rect,
+pre.mermaid svg .cluster[id*="Before"] rect,
+pre.mermaid svg .cluster[id*="Entry"] rect {
+  fill: #EEF4FD !important;
+  stroke: #4285F4 !important;
+}
+
+pre.mermaid svg .cluster[id*="Control"] rect,
+pre.mermaid svg .cluster[id*="Podman"] rect,
+pre.mermaid svg .cluster[id*="Host"] rect,
+pre.mermaid svg .cluster[id*="Engine"] rect,
+pre.mermaid svg .cluster[id*="TUI"] rect {
+  fill: #FEF5EC !important;
+  stroke: #EA8600 !important;
+}
+
+pre.mermaid svg .cluster[id*="Security"] rect,
+pre.mermaid svg .cluster[id*="Container"] rect,
+pre.mermaid svg .cluster[id*="Daemon"] rect,
+pre.mermaid svg .cluster[id*="Core"] rect,
+pre.mermaid svg .cluster[id*="After"] rect {
+  fill: #EDF8F0 !important;
+  stroke: #1E8E3E !important;
+}
+
+pre.mermaid svg .cluster[id*="Intelligence"] rect,
+pre.mermaid svg .cluster[id*="Cloud"] rect,
+pre.mermaid svg .cluster[id*="Outbound"] rect {
+  fill: #F6EEFE !important;
+  stroke: #9334E6 !important;
+}
+
+pre.mermaid svg .cluster[id*="Data"] rect,
+pre.mermaid svg .cluster[id*="External"] rect,
+pre.mermaid svg .cluster[id*="Local"] rect,
+pre.mermaid svg .cluster[id*="Adapters"] rect {
+  fill: #F2F4F7 !important;
+  stroke: #5F6368 !important;
+}
+
+pre.mermaid svg .cluster-label span,
+pre.mermaid svg .cluster-label p,
+pre.mermaid svg .cluster-label div {
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.015em;
+  color: #1C1C1E !important;
+  fill: #1C1C1E !important;
+}
+
+/* Semantic GCP service cards — Light Mode (crisp white cards + vivid borders) */
+pre.mermaid svg .node.ingress rect,
+pre.mermaid svg .node.ingress polygon {
+  fill: #FFFFFF !important;
+  stroke: #1A73E8 !important;
+  stroke-width: 2.5px !important;
+}
+
+pre.mermaid svg .node.control rect,
+pre.mermaid svg .node.control polygon {
+  fill: #FFFFFF !important;
+  stroke: #D97706 !important;
+  stroke-width: 2.5px !important;
+}
+
+pre.mermaid svg .node.security rect,
+pre.mermaid svg .node.security polygon {
+  fill: #FFFFFF !important;
+  stroke: #188038 !important;
+  stroke-width: 2.5px !important;
+}
+
+pre.mermaid svg .node.ai rect,
+pre.mermaid svg .node.ai polygon {
+  fill: #FFFFFF !important;
+  stroke: #8430CE !important;
+  stroke-width: 2.5px !important;
+}
+
+pre.mermaid svg .node.storage rect,
+pre.mermaid svg .node.storage polygon {
+  fill: #FFFFFF !important;
+  stroke: #455A64 !important;
+  stroke-width: 2.5px !important;
+}
+
+pre.mermaid svg .node.alert rect,
+pre.mermaid svg .node.alert polygon {
+  fill: #FCE8E6 !important;
+  stroke: #C5221F !important;
+  stroke-width: 2.5px !important;
+}
+
+/* Card typography hierarchy (bold service title + clean muted specification) */
 pre.mermaid svg .nodeLabel,
 pre.mermaid svg .nodeLabel span,
 pre.mermaid svg .nodeLabel p,
 pre.mermaid svg .nodeLabel div,
-pre.mermaid svg .cluster-label span,
-pre.mermaid svg .cluster-label div,
-pre.mermaid svg .cluster-label p,
 pre.mermaid svg .label,
 pre.mermaid svg .label text,
 pre.mermaid svg text {
-  color: var(--ink, #1C1C1E) !important;
-  fill: var(--ink, #1C1C1E) !important;
+  color: #1C1C1E !important;
+  fill: #1C1C1E !important;
   font-weight: 500;
 }
 
-pre.mermaid svg .cluster-label span,
-pre.mermaid svg .cluster-label p {
-  font-weight: 700 !important;
+pre.mermaid svg .nodeLabel b,
+pre.mermaid svg .nodeLabel strong {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #111317 !important;
 }
 
-/* Flowchart edges and edge labels */
+pre.mermaid svg .nodeLabel small {
+  font-size: 13px;
+  font-weight: 400;
+  color: #3C4043 !important;
+}
+
+/* Edges, arrowheads & labels */
 pre.mermaid svg .edgePath .path,
 pre.mermaid svg .flowchart-link {
-  stroke: var(--ink-soft, #3A3936) !important;
-  stroke-width: 1.75px !important;
+  stroke: #455A64 !important;
+  stroke-width: 2px !important;
 }
 
 pre.mermaid svg .arrowheadPath,
 pre.mermaid svg marker path,
 pre.mermaid svg marker polygon {
-  fill: var(--ink-soft, #3A3936) !important;
-  stroke: var(--ink-soft, #3A3936) !important;
+  fill: #455A64 !important;
+  stroke: #455A64 !important;
 }
 
 pre.mermaid svg .edgeLabel rect,
 pre.mermaid svg .edgeLabel foreignObject div,
 pre.mermaid svg .edgeLabel span,
 pre.mermaid svg .edgeLabel p {
-  background-color: var(--surface, #FAF9F6) !important;
-  fill: var(--surface, #FAF9F6) !important;
-  color: var(--ink, #1C1C1E) !important;
-  padding: 2px 6px;
+  background-color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  color: #1C1C1E !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 2px 7px;
   border-radius: 4px;
 }
 
 /* Sequence diagrams */
 pre.mermaid svg .actor {
-  fill: var(--bg, #F0EEE9) !important;
-  stroke: var(--accent, #7F2805) !important;
-  stroke-width: 1.75px !important;
+  fill: #EEF4FD !important;
+  stroke: #1A73E8 !important;
+  stroke-width: 2px !important;
+  rx: 8px;
+  ry: 8px;
 }
 
 pre.mermaid svg text.actor > tspan,
 pre.mermaid svg .messageText,
 pre.mermaid svg .labelText > tspan,
 pre.mermaid svg .loopText > tspan,
-pre.mermaid svg .noteText > tspan {
-  fill: var(--ink, #1C1C1E) !important;
+pre.mermaid svg .noteText > tspan,
+pre.mermaid svg .sequenceNumber {
+  fill: #1C1C1E !important;
   stroke: none !important;
+}
+
+pre.mermaid svg .sequenceNumber {
+  fill: #FFFFFF !important;
+  font-weight: 700;
 }
 
 pre.mermaid svg .actor-line,
 pre.mermaid svg .loopLine {
-  stroke: var(--line, #7E7972) !important;
+  stroke: #80868B !important;
 }
 
 pre.mermaid svg .messageLine0,
 pre.mermaid svg .messageLine1 {
-  stroke: var(--ink-soft, #3A3936) !important;
-  stroke-width: 1.75px !important;
+  stroke: #3C4043 !important;
+  stroke-width: 2px !important;
   fill: none !important;
 }
 
 pre.mermaid svg .note {
-  fill: var(--accent-soft, #FBE3D8) !important;
-  stroke: var(--accent, #7F2805) !important;
+  fill: #FEF5EC !important;
+  stroke: #EA8600 !important;
 }
 
 pre.mermaid svg .labelBox {
-  fill: var(--bg-soft, #E7E3DC) !important;
-  stroke: var(--line, #7E7972) !important;
+  fill: #F2F4F7 !important;
+  stroke: #80868B !important;
+}
+
+/* Dark Mode Overrides (explicit [data-theme="dark"] + OS dark preference) */
+[data-theme="dark"] pre.mermaid {
+  background: #1A1B1E !important;
+  border-color: #3A3A3C !important;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 50%);
+}
+
+[data-theme="dark"] pre.mermaid svg .node rect,
+[data-theme="dark"] pre.mermaid svg .node polygon {
+  fill: #24262B;
+  stroke: #9AA0A6;
+}
+
+[data-theme="dark"] pre.mermaid svg .cluster rect {
+  fill: #22252A !important;
+  stroke: #5F6368 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Edge"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Apple"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Inbound"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Before"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Entry"] rect {
+  fill: #152236 !important;
+  stroke: #669DF6 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Control"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Podman"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Host"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Engine"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="TUI"] rect {
+  fill: #2B1F14 !important;
+  stroke: #F6AD55 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Security"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Container"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Daemon"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Core"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="After"] rect {
+  fill: #13291D !important;
+  stroke: #5BB974 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Intelligence"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Cloud"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Outbound"] rect {
+  fill: #241833 !important;
+  stroke: #C58AF9 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Data"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="External"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Local"] rect,
+[data-theme="dark"] pre.mermaid svg .cluster[id*="Adapters"] rect {
+  fill: #22252A !important;
+  stroke: #9AA0A6 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .node.ingress rect,
+[data-theme="dark"] pre.mermaid svg .node.ingress polygon {
+  fill: #1E2430 !important;
+  stroke: #8AB4F8 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .node.control rect,
+[data-theme="dark"] pre.mermaid svg .node.control polygon {
+  fill: #2B211A !important;
+  stroke: #FFA683 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .node.security rect,
+[data-theme="dark"] pre.mermaid svg .node.security polygon {
+  fill: #1A2A21 !important;
+  stroke: #81C995 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .node.ai rect,
+[data-theme="dark"] pre.mermaid svg .node.ai polygon {
+  fill: #271E33 !important;
+  stroke: #D7AEFB !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .node.storage rect,
+[data-theme="dark"] pre.mermaid svg .node.storage polygon {
+  fill: #26282D !important;
+  stroke: #BDC1C6 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .node.alert rect,
+[data-theme="dark"] pre.mermaid svg .node.alert polygon {
+  fill: #3D1C1C !important;
+  stroke: #F28B82 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .nodeLabel,
+[data-theme="dark"] pre.mermaid svg .nodeLabel span,
+[data-theme="dark"] pre.mermaid svg .nodeLabel p,
+[data-theme="dark"] pre.mermaid svg .nodeLabel div,
+[data-theme="dark"] pre.mermaid svg .nodeLabel b,
+[data-theme="dark"] pre.mermaid svg .nodeLabel strong,
+[data-theme="dark"] pre.mermaid svg .cluster-label span,
+[data-theme="dark"] pre.mermaid svg .cluster-label p,
+[data-theme="dark"] pre.mermaid svg .cluster-label div,
+[data-theme="dark"] pre.mermaid svg .label,
+[data-theme="dark"] pre.mermaid svg .label text,
+[data-theme="dark"] pre.mermaid svg text,
+[data-theme="dark"] pre.mermaid svg text.actor > tspan,
+[data-theme="dark"] pre.mermaid svg .messageText,
+[data-theme="dark"] pre.mermaid svg .labelText > tspan,
+[data-theme="dark"] pre.mermaid svg .loopText > tspan,
+[data-theme="dark"] pre.mermaid svg .noteText > tspan {
+  color: #F4F3EF !important;
+  fill: #F4F3EF !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .nodeLabel small {
+  color: #C8CCD2 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .edgePath .path,
+[data-theme="dark"] pre.mermaid svg .flowchart-link,
+[data-theme="dark"] pre.mermaid svg .messageLine0,
+[data-theme="dark"] pre.mermaid svg .messageLine1 {
+  stroke: #D8D4CC !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .arrowheadPath,
+[data-theme="dark"] pre.mermaid svg marker path,
+[data-theme="dark"] pre.mermaid svg marker polygon {
+  fill: #D8D4CC !important;
+  stroke: #D8D4CC !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .edgeLabel rect,
+[data-theme="dark"] pre.mermaid svg .edgeLabel foreignObject div,
+[data-theme="dark"] pre.mermaid svg .edgeLabel span,
+[data-theme="dark"] pre.mermaid svg .edgeLabel p {
+  background-color: #1A1B1E !important;
+  fill: #1A1B1E !important;
+  color: #F4F3EF !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .actor {
+  fill: #172B44 !important;
+  stroke: #8AB4F8 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .note {
+  fill: #3A2317 !important;
+  stroke: #FFA683 !important;
+}
+
+[data-theme="dark"] pre.mermaid svg .labelBox {
+  fill: #2B2D31 !important;
+  stroke: #7D7973 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) pre.mermaid {
+    background: #1A1B1E !important;
+    border-color: #3A3A3C !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .cluster rect {
+    fill: #22252A !important;
+    stroke: #5F6368 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Edge"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Apple"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Inbound"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Before"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Entry"] rect {
+    fill: #152236 !important;
+    stroke: #669DF6 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Control"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Podman"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Host"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Engine"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="TUI"] rect {
+    fill: #2B1F14 !important;
+    stroke: #F6AD55 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Security"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Container"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Daemon"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Core"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="After"] rect {
+    fill: #13291D !important;
+    stroke: #5BB974 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Intelligence"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Cloud"] rect,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster[id*="Outbound"] rect {
+    fill: #241833 !important;
+    stroke: #C58AF9 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .node.ingress rect,
+  html:not([data-theme="light"]) pre.mermaid svg .node.ingress polygon {
+    fill: #1E2430 !important;
+    stroke: #8AB4F8 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .node.control rect,
+  html:not([data-theme="light"]) pre.mermaid svg .node.control polygon {
+    fill: #2B211A !important;
+    stroke: #FFA683 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .node.security rect,
+  html:not([data-theme="light"]) pre.mermaid svg .node.security polygon {
+    fill: #1A2A21 !important;
+    stroke: #81C995 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .node.ai rect,
+  html:not([data-theme="light"]) pre.mermaid svg .node.ai polygon {
+    fill: #271E33 !important;
+    stroke: #D7AEFB !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .node.storage rect,
+  html:not([data-theme="light"]) pre.mermaid svg .node.storage polygon {
+    fill: #26282D !important;
+    stroke: #BDC1C6 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .node.alert rect,
+  html:not([data-theme="light"]) pre.mermaid svg .node.alert polygon {
+    fill: #3D1C1C !important;
+    stroke: #F28B82 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .nodeLabel,
+  html:not([data-theme="light"]) pre.mermaid svg .nodeLabel span,
+  html:not([data-theme="light"]) pre.mermaid svg .nodeLabel p,
+  html:not([data-theme="light"]) pre.mermaid svg .nodeLabel b,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster-label span,
+  html:not([data-theme="light"]) pre.mermaid svg .cluster-label p,
+  html:not([data-theme="light"]) pre.mermaid svg text {
+    color: #F4F3EF !important;
+    fill: #F4F3EF !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .nodeLabel small {
+    color: #C8CCD2 !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .edgePath .path,
+  html:not([data-theme="light"]) pre.mermaid svg .flowchart-link,
+  html:not([data-theme="light"]) pre.mermaid svg .messageLine0,
+  html:not([data-theme="light"]) pre.mermaid svg .messageLine1 {
+    stroke: #D8D4CC !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .arrowheadPath,
+  html:not([data-theme="light"]) pre.mermaid svg marker path,
+  html:not([data-theme="light"]) pre.mermaid svg marker polygon {
+    fill: #D8D4CC !important;
+    stroke: #D8D4CC !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .edgeLabel rect,
+  html:not([data-theme="light"]) pre.mermaid svg .edgeLabel foreignObject div,
+  html:not([data-theme="light"]) pre.mermaid svg .edgeLabel span,
+  html:not([data-theme="light"]) pre.mermaid svg .edgeLabel p {
+    background-color: #1A1B1E !important;
+    fill: #1A1B1E !important;
+    color: #F4F3EF !important;
+  }
+  html:not([data-theme="light"]) pre.mermaid svg .actor {
+    fill: #172B44 !important;
+    stroke: #8AB4F8 !important;
+  }
 }

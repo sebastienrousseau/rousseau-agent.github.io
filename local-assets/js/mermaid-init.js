@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT
  * Lazy-loads MermaidJS v10 ONLY on pages with <pre class="mermaid"> blocks,
- * matches Opensource theme tokens in light and dark mode, sizes SVGs for
- * full-column legibility, re-renders on theme toggle, and deduplicates SVG IDs.
+ * applies Google-Cloud-Architecture-style responsive full-width sizing,
+ * live light/dark re-rendering, and WCAG F77 SVG ID deduplication.
  */
 (async function rousseauMermaidInit() {
   "use strict";
@@ -22,69 +22,59 @@
   function themeVars(dark) {
     if (dark) {
       return {
-        fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-        fontSize: "16px",
-        primaryColor: "#252527",
-        primaryTextColor: "#F0EEE9",
-        primaryBorderColor: "#FFA683",
-        secondaryColor: "#2C2C2F",
-        tertiaryColor: "#1C1C1E",
+        fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        fontSize: "15.5px",
+        primaryColor: "#24262B",
+        primaryTextColor: "#F4F3EF",
+        primaryBorderColor: "#8AB4F8",
         lineColor: "#D8D4CC",
-        textColor: "#F0EEE9",
-        clusterBkg: "#232325",
-        clusterBorder: "#7D7973",
-        actorBkg: "#252527",
-        actorBorder: "#FFA683",
-        actorTextColor: "#F0EEE9",
-        actorLineColor: "#7D7973",
-        noteBkgColor: "#3D2318",
+        textColor: "#F4F3EF",
+        clusterBkg: "#22252A",
+        clusterBorder: "#5F6368",
+        actorBkg: "#172B44",
+        actorBorder: "#8AB4F8",
+        actorTextColor: "#F4F3EF",
+        actorLineColor: "#80868B",
+        noteBkgColor: "#3A2317",
         noteBorderColor: "#FFA683",
-        noteTextColor: "#F0EEE9",
-        labelBoxBkgColor: "#232325",
-        labelBoxBorderColor: "#7D7973",
-        labelTextColor: "#F0EEE9",
-        edgeLabelBackground: "#252527"
+        noteTextColor: "#F4F3EF",
+        edgeLabelBackground: "#1A1B1E"
       };
     }
     return {
-      fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-      fontSize: "16px",
-      primaryColor: "#F0EEE9",
+      fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      fontSize: "15.5px",
+      primaryColor: "#FFFFFF",
       primaryTextColor: "#1C1C1E",
-      primaryBorderColor: "#7F2805",
-      secondaryColor: "#E7E3DC",
-      tertiaryColor: "#FAF9F6",
-      lineColor: "#3A3936",
+      primaryBorderColor: "#1A73E8",
+      lineColor: "#455A64",
       textColor: "#1C1C1E",
-      clusterBkg: "#E7E3DC",
-      clusterBorder: "#7E7972",
-      actorBkg: "#F0EEE9",
-      actorBorder: "#7F2805",
+      clusterBkg: "#F4F6F8",
+      clusterBorder: "#9AA0A6",
+      actorBkg: "#EEF4FD",
+      actorBorder: "#1A73E8",
       actorTextColor: "#1C1C1E",
-      actorLineColor: "#7E7972",
-      noteBkgColor: "#FBE3D8",
-      noteBorderColor: "#7F2805",
+      actorLineColor: "#80868B",
+      noteBkgColor: "#FEF5EC",
+      noteBorderColor: "#EA8600",
       noteTextColor: "#1C1C1E",
-      labelBoxBkgColor: "#E7E3DC",
-      labelBoxBorderColor: "#7E7972",
-      labelTextColor: "#1C1C1E",
-      edgeLabelBackground: "#FAF9F6"
+      edgeLabelBackground: "#FFFFFF"
     };
   }
 
   function sizeSvgs() {
     document.querySelectorAll("pre.mermaid svg").forEach(function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal : null;
+      var vbW = vb && vb.width ? vb.width : 0;
       svg.removeAttribute("height");
-      var vb = svg.getAttribute("viewBox");
-      if (!vb) return;
-      var parts = vb.trim().split(/[\s,]+/).map(Number);
-      if (parts.length !== 4 || !parts[2] || !parts[3]) return;
-      var vbW = parts[2];
-      // Render at generous readable scale without overscaling narrow 1-column graphs.
-      var targetMax = Math.max(540, Math.min(Math.round(vbW * 1.15), 820));
+      svg.removeAttribute("width");
       svg.style.width = "100%";
-      svg.style.maxWidth = targetMax + "px";
       svg.style.height = "auto";
+      if (vbW > 0 && vbW < 480) {
+        svg.style.maxWidth = Math.max(Math.round(vbW * 1.25), 540) + "px";
+      } else {
+        svg.style.maxWidth = "100%";
+      }
     });
   }
 
@@ -139,17 +129,17 @@
           htmlLabels: true,
           useMaxWidth: false,
           curve: "basis",
-          nodeSpacing: 40,
-          rankSpacing: 50,
+          nodeSpacing: 36,
+          rankSpacing: 46,
           padding: 16
         },
         sequence: {
           useMaxWidth: false,
           mirrorActors: false,
-          actorMargin: 50,
-          width: 190,
-          height: 56,
-          boxMargin: 12,
+          actorMargin: 52,
+          width: 210,
+          height: 58,
+          boxMargin: 14,
           messageMargin: 40
         }
       });

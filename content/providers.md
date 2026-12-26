@@ -187,11 +187,38 @@ fr_current: ""
 ## Model-agnostic provider & routing architecture
 
 ```mermaid
-flowchart TD
-    Loop["Agent Turn Loop<br/>Provider + StructuredCompleter"] --> Router["Semantic Router<br/>53.3% cost savings · 0pp quality drop"]
-    Router --> Retry["Circuit Breaker +<br/>Jittered Exponential Backoff"]
-    Retry --> Cloud["Managed Cloud APIs<br/>Anthropic · AWS Bedrock<br/>Google Vertex AI · OpenAI"]
-    Retry --> Local["Local &amp; Air-Gapped<br/>claudecli subprocess<br/>Ollama · vLLM · LM Studio"]
+flowchart TB
+    subgraph Control["Routing & Resilience Control Plane"]
+        direction LR
+        Loop["<b>Agent Turn Loop</b><br/><small>agent.Provider & StructuredCompleter</small>"]:::control
+        Router["<b>Semantic Model Router</b><br/><small>53.3% savings · Circuit Breaker · Backoff</small>"]:::security
+    end
+
+    subgraph Cloud["Managed Cloud LLM APIs (TLS 1.3)"]
+        P1["<b>Anthropic API</b><br/><small>Prompt Caching</small>"]:::ai
+        P2["<b>AWS Bedrock</b><br/><small>IAM / STS Auth</small>"]:::ai
+        P3["<b>Google Vertex AI</b><br/><small>ADC / Service Account</small>"]:::ai
+        P4["<b>OpenAI-Compatible</b><br/><small>OpenAI · OpenRouter</small>"]:::ai
+        P1 ~~~ P3
+        P2 ~~~ P4
+    end
+
+    subgraph Local["Local & Air-Gapped Inference"]
+        direction LR
+        P5["<b>claudecli</b><br/><small>Local Subprocess</small>"]:::storage
+        P6["<b>Ollama / vLLM</b><br/><small>Zero External Egress</small>"]:::storage
+    end
+
+    Loop --> Router
+    Router --> Cloud
+    Router --> Local
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 ## The Provider interface

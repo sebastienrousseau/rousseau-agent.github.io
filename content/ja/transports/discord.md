@@ -272,25 +272,25 @@ Gateway はステートフルです。
 sequenceDiagram
     participant C as rousseau<br/>Discord Adapter
     participant G as Discord<br/>Gateway v10
-    participant A as Governed<br/>Agent Loop
+    participant A as Governed Agent<br/>OPA + Sandbox
 
-    C->>G: WebSocket Connect (TLS)
+    C->>G: WebSocket Connect (TLS 1.3)
     G-->>C: HELLO (heartbeat_interval)
-    C->>G: IDENTIFY (token + intents)
-    G-->>C: READY (session_id)
+    C->>G: IDENTIFY (bot token + intents)
+    G-->>C: READY (session_id, user)
 
-    loop Every heartbeat_interval
+    loop Keepalive Heartbeat
         C->>G: HEARTBEAT
         G-->>C: HEARTBEAT_ACK
     end
 
-    G-->>C: MESSAGE_CREATE (allowlisted)
-    C->>A: Router.Handle (supervisor + OPA)
-    A-->>C: Governed reply text
-    C->>G: HTTPS POST channel reply
+    G-->>C: MESSAGE_CREATE (allowlisted guild/user)
+    C->>A: Router.Handle (per-sender supervisor + budget)
+    A-->>C: Governed reply + HMAC audit entry
+    C->>G: HTTPS POST channel/thread reply
 
-    G-->>C: Disconnect (code 4009)
-    C->>G: Jittered Backoff -> RESUME
+    G-->>C: Disconnect (code 4009 session timeout)
+    C->>G: Jittered Exponential Backoff -> RESUME
 ```
 
 クライアントは `heartbeat_ack` を追跡します。ACK が欠落するとソケットが閉じ、プロセスが終了します。systemd あるいはコンテナランタイムが再起動します。

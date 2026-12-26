@@ -202,35 +202,55 @@ label_made_with: "Construit avec Static Site Generator"
 
 ## Layered picture
 
-```
-+--------------------------------------------------------------------+
-|                                CLI                                |
-|  chat  whatsapp  slack  discord  ...  mcp  cron  skills  doctor   |
-+--------------------------------+-----------------------------------+
-                                 |
-+--------------------------------v-----------------------------------+
-|                              Router                               |
-|                  (per-JID session, allowlist, dispatch)           |
-+---------------+---------------+-------------------+---------------+
-                |                                   |
-       transport.Transport                    agent.Agent
-       Start / Stop / Deliver                Turn / TurnStream
-                |                                   |
-     +----------+----------+              +---------+-----------+
-     |  9 concrete adapters |              |    agent.Provider  |
-     +---------------------+              |    5 concrete impls |
-                                          +---------+-----------+
-                                                    |
-                                          +---------v-----------+
-                                          |   tools.Registry   |
-                                          |   tools.Tool iface |
-                                          +---------+-----------+
-                                                    |
-                                          +---------v-----------+
-                                          |     state.Store    |
-                                          | SQLite: sessions, |
-                                          | jidmap, FTS5, cron|
-                                          +---------------------+
+```mermaid
+flowchart TB
+    subgraph Edge["1 · Operator & Chat Ingress"]
+        direction LR
+        CLI["<b>CLI & Bubble Tea TUI</b><br/><small>chat · setup · doctor · evidence · mcp · cron</small>"]:::ingress
+        Adapters["<b>9 Chat Transports</b><br/><small>WhatsApp · Signal · Telegram · Matrix · Slack<br/>Discord · iMessage · Email · SMS</small>"]:::ingress
+    end
+
+    subgraph Control["2 · Routing & Governed Control Plane"]
+        direction LR
+        Router["<b>Router & Per-Sender Supervisor</b><br/><small>Allowlist · 10r/1m Rate Limit · pause / steer / cancel</small>"]:::control
+        Agent["<b>Agent Turn Loop (agent.Agent)</b><br/><small>Single O(1) FTS5 Recall · Compression · Daily Budget</small>"]:::control
+    end
+
+    subgraph Security["3 · Fail-Closed Policy & Formal Verification"]
+        direction LR
+        Policy["<b>OPA · Approver · Toolgate</b><br/><small>RBAC · Multi-Party Approvals · Redacting slog</small>"]:::security
+        Tools["<b>Sandboxed Tools & 51 Lean 4 Proofs</b><br/><small>nsjail 3.4 / gVisor · 7 Pillars · 96.55% Coverage</small>"]:::security
+    end
+
+    subgraph Intelligence["4 · Model-Agnostic LLM Layer"]
+        direction LR
+        CloudLLM["<b>Cloud LLM APIs (TLS 1.3)</b><br/><small>Anthropic · AWS Bedrock · Vertex AI · OpenAI</small>"]:::ai
+        LocalLLM["<b>Local & Semantic Routing</b><br/><small>Ollama · claudecli · Semantic Router (53.3% savings)</small>"]:::ai
+    end
+
+    subgraph Data["5 · Persistence & Compliance Evidence"]
+        direction LR
+        Store["<b>Append-Only Schema-v2 Store</b><br/><small>SQLite (1 fsync/turn) · Postgres · Cron Leases</small>"]:::storage
+        Audit["<b>HMAC-SHA256 Audit & Evidence</b><br/><small>EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001</small>"]:::storage
+    end
+
+    CLI --> Router
+    Adapters -->|"E2EE / TLS"| Router
+    Router --> Agent
+    Agent <-->|"fail-closed"| Policy
+    Policy -->|"approved"| Tools
+    Agent <-->|"TLS 1.3"| CloudLLM
+    Agent <-->|"local / routed"| LocalLLM
+    Agent --> Store
+    Store --> Audit
+    Tools -.->|"invariants"| Store
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 ## Package roles
@@ -240,7 +260,7 @@ label_made_with: "Construit avec Static Site Generator"
 | `internal/agent` | Session, Message, Turn, agent loop, Provider / Tool / Approver / Compressor / SkillsProvider / RecallProvider interfaces. | stdlib + `internal/tools` (interface only). |
 | `internal/tools` | Tool interface + concurrency-safe Registry. | stdlib. |
 | `internal/tools/builtin` | `read`, `write`, `edit`, `grep`, `bash`. | `internal/tools`. |
-| `internal/llm/{anthropic,bedrock,claudecli,openai,vertex}` | Concrete `agent.Provider` implementations. | `internal/agent`. |
+| `internal/llm/{anthropic,bedrock,claudecli,openai,vertex,ollama}` | Concrete `agent.Provider` implementations. | `internal/agent`. |
 | `internal/state` | Store interface + Summary type. | stdlib. |
 | `internal/state/sqlite` | SQLite implementation, WAL, FTS5, cron table, JID map. | `internal/state`, `modernc.org/sqlite`. |
 | `internal/transport` | Transport interface + Router. | `internal/agent`, `internal/state`. |
@@ -374,18 +394,46 @@ See [Testing](/fr/developer-guide/testing/) for the injection pattern.
 
 ```mermaid
 flowchart TB
-    CMD["cmd/rousseau<br/>Entry Point"] --> CLI["internal/cli<br/>Cobra CLI &amp; Setup Wizard"]
-    CLI --> CFG["internal/config<br/>YAML &amp; Env Precedence"]
-    CLI --> AGT["internal/agent<br/>Turn Loop · Compressor<br/>Decide · Daily Budget"]
-    CLI --> PROTO["Protocols &amp; Schedules<br/>internal/transport (9)<br/>internal/mcp · internal/a2a<br/>internal/cron"]
+    subgraph Entry["1 · Binary Entry & CLI Wiring"]
+        direction LR
+        CMD["<b>cmd/rousseau</b><br/><small>Signal handling · Cobra Execute</small>"]:::ingress
+        CLI["<b>internal/cli & internal/config</b><br/><small>Wire-up · YAML / Env / Flag precedence</small>"]:::control
+    end
 
-    AGT --> GOV["Governance &amp; Safety<br/>agent/opa · approval · rbac<br/>internal/toolgate"]
-    AGT --> TLS["Sandboxed Execution<br/>tools/builtin · sandbox<br/>fsguard · integrations"]
-    AGT --> LLM["6 LLM Providers<br/>Anthropic · Bedrock · Vertex<br/>OpenAI · Ollama · claudecli"]
-    AGT --> ST["State &amp; Audit<br/>state/sqlite · state/postgres<br/>observability/audit_egress"]
+    subgraph Core["2 · Consumer-Owned Interfaces (Zero Upward Imports)"]
+        direction LR
+        AGT["<b>internal/agent & internal/tools</b><br/><small>Turn · Session · Provider · Tool · fsguard · sandbox</small>"]:::security
+        ST["<b>internal/state</b><br/><small>Store interface · Schema v2 · Guarded migrations</small>"]:::storage
+    end
 
-    FORMAL["formal/<br/>51 Pure Lean 4.37.1 Theorems<br/>7 Pillars · 0 sorry"] -.->|"machine-checked"| AGT
-    FORMAL -.->|"conformance tests"| ST
+    subgraph Adapters["3 · Pluggable Providers & Transports"]
+        direction LR
+        LLM["<b>internal/llm/* (6 Providers)</b><br/><small>anthropic · bedrock · vertex · openai · ollama · claudecli</small>"]:::ai
+        TRN["<b>internal/transport/* (9 Adapters)</b><br/><small>whatsapp · signal · telegram · matrix · slack · discord · imessage · email · sms</small>"]:::ingress
+    end
+
+    subgraph Data["4 · Storage, Protocols & Formal Proofs"]
+        direction LR
+        DB["<b>internal/state/{sqlite,postgres}</b><br/><small>WAL · FTS5 · Cron Leases · HMAC Audit Chain</small>"]:::storage
+        PROTO["<b>Governance & formal/ (Lean 4.37.1)</b><br/><small>mcp · a2a · agent/opa · 51 Theorems (0 sorry)</small>"]:::security
+    end
+
+    CMD --> CLI
+    CLI --> AGT
+    CLI --> TRN
+    CLI --> PROTO
+    LLM -->|"implements"| AGT
+    TRN -->|"dispatches to"| AGT
+    DB -->|"implements"| ST
+    AGT --> ST
+    PROTO -.->|"verifies & gates"| AGT
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 Load-bearing property: `internal/agent` depends only on the standard library, `internal/tools` (through its narrow interface), and its own subpackages. Every provider, every store, and every transport depends on `agent` — never the reverse.

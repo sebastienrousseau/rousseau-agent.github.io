@@ -329,13 +329,20 @@ Cuando llega una nota de voz, el resolvedor estándar devuelve `SkipEmptyText` (
 
 ```mermaid
 flowchart TD
-    In["Inbound WhatsApp Audio<br/>(E2EE via whatsmeow)"] --> DL["Downloader.Download<br/>bytes + mimetype"]
-    DL --> TR["Local whisper.cpp<br/>Transcriber.Transcribe"]
-    TR --> Text["Re-enter handleTextMessage<br/>(Body = transcript)"]
-    Text --> Allow{"JID on allowlist?"}
-    Allow -->|"no"| Drop["Reject &amp; log<br/>router.transport.rejected"]
-    Allow -->|"yes"| Turn["Per-Sender Supervisor<br/>-&gt; Governed Agent Turn"]
-    Turn --> Reply["Deliver E2EE<br/>WhatsApp Reply"]
+    In["<b>Inbound WhatsApp Voice Note</b><br/><small>E2EE via whatsmeow</small>"]:::ingress --> DL["<b>Downloader.Download</b><br/><small>Encrypted media bytes + mimetype</small>"]:::control
+    DL --> TR["<b>Local whisper.cpp Transcriber</b><br/><small>Zero audio leaves your perimeter</small>"]:::ai
+    TR --> Text["<b>handleTextMessage</b><br/><small>Transcript injected as Body</small>"]:::control
+    Text --> Allow{"JID on<br/>allowlist?"}
+    Allow -->|"no"| Drop["<b>Rejected & Logged</b><br/><small>router.transport.rejected</small>"]:::alert
+    Allow -->|"yes"| Turn["<b>Per-Sender Supervisor</b><br/><small>OPA · Sandbox · Governed Turn</small>"]:::security
+    Turn --> Reply["<b>E2EE WhatsApp Reply</b><br/><small>Audit logged in Schema-v2 store</small>"]:::storage
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 Si no hay un transcriptor configurado, el servicio registra `whatsapp.audio_ignored reason=transcriber_not_configured` y descarta el mensaje. Las notas de voz nunca disparan una respuesta de "silencio" — un mensaje entrante vacío produce un mensaje saliente vacío.

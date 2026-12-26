@@ -228,25 +228,34 @@ pleasantries. Return only the summary — no preamble.
 
 ```mermaid
 flowchart TD
-    subgraph Before["Before Compression (68 messages)"]
-        B1["msg[0..59]: Older Turns<br/>(60 messages)"]
-        B2["msg[60..67]: Recent Verbatim Tail<br/>(8 messages)"]
+    subgraph Before["1 · Active Session Window (68 Messages)"]
+        direction LR
+        B1["<b>msg[0..59] · Older Turns</b><br/><small>60 messages approaching context budget</small>"]:::ingress
+        B2["<b>msg[60..67] · Recent Tail</b><br/><small>8 most recent turns kept verbatim</small>"]:::control
     end
 
-    subgraph Engine["LLMCompressor.Compress"]
-        Sum["Summarise Older Window"]
-        Keep["Retain Full History in<br/>Append-Only Schema-v2 Store"]
+    subgraph Engine["2 · LLMCompressor.Compress"]
+        direction LR
+        Sum["<b>Structured Summarisation</b><br/><small>Folds older turns into synthetic prefix</small>"]:::ai
+        Keep["<b>Append-Only Schema-v2 Store</b><br/><small>Original 60 messages preserved intact</small>"]:::storage
     end
 
-    subgraph After["After Compression (9 active messages)"]
-        A1["msg[0]: Synthetic<br/>[rousseau-compressed] Summary"]
-        A2["CacheableMessages<br/>Prompt-Cache Boundary"]
-        A3["msg[1..8]: Verbatim Tail<br/>(8 messages)"]
+    subgraph After["3 · Compressed Prompt Window (9 Messages)"]
+        direction LR
+        A1["<b>msg[0] · Compressed Summary</b><br/><small>Pinned CacheableMessages prefix</small>"]:::security
+        A2["<b>msg[1..8] · Verbatim Tail</b><br/><small>Full fidelity for active tool loop</small>"]:::control
     end
 
-    B1 --> Sum --> A1 --> A2 --> A3
-    B1 -.->|"never deleted"| Keep
-    B2 --> A3
+    B1 --> Sum --> A1 --> A2
+    B1 -.->|"audit retention"| Keep
+    B2 --> A2
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 ## マーカー

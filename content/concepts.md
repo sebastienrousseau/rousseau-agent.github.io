@@ -184,127 +184,78 @@ fr_current: ""
 # End of theme chrome.
 ---
 
-<figure class="arch-diagram" role="figure" aria-label="rousseau-agent turn dispatch across transport, agent, provider, tools">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" class="diagram">
-  <title>Turn dispatch flow</title>
-  <desc>A message enters at the transport, is routed to the Agent, which calls the Provider, potentially issues tool calls, and returns a reply.</desc>
-  <style>
-    .box{stroke:#1a3a8a;stroke-width:2;rx:8}
-    .txt{font-family:'Inter',system-ui,sans-serif;font-size:14px;text-anchor:middle;font-weight:600}
-    .txt-sub{font-family:'Inter',system-ui,sans-serif;font-size:10px;text-anchor:middle}
-    .arrow{stroke:#4b5563;stroke-width:2;fill:none;marker-end:url(#arw)}
-    .dot{fill:#41d1ff;r:5}
-    @keyframes fly{
-      0%,10%{cx:60;opacity:0}
-      15%{opacity:1}
-      30%{cx:200;cy:60}
-      50%{cx:360;cy:150}
-      65%{cx:520;cy:150}
-      75%{cx:520;cy:220}
-      85%{cx:360;cy:220}
-      95%{cx:200;cy:220}
-      100%{cx:60;opacity:0}
-    }
-    @media (prefers-reduced-motion:reduce){.dot{animation:none;opacity:.6}}
-    .dot-animated{animation:fly 6s ease-in-out infinite}
-  </style>
-  <defs>
-    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#4b5563"/>
-    </marker>
-  </defs>
-
-  <!-- Boxes -->
-  <rect class="box" x="20" y="35" width="120" height="50" fill="#7aa4ff"/>
-  <text class="txt" x="80" y="60" fill="#fff">Transport</text>
-  <text class="txt-sub" x="80" y="76" fill="#e5e7eb">slack · whatsapp · …</text>
-
-  <rect class="box" x="160" y="35" width="120" height="50" fill="#41d1ff"/>
-  <text class="txt" x="220" y="60" fill="#0f1424">Router</text>
-  <text class="txt-sub" x="220" y="76" fill="#1a3a8a">allowlist · session</text>
-
-  <rect class="box" x="300" y="125" width="120" height="50" fill="#7aa4ff"/>
-  <text class="txt" x="360" y="150" fill="#fff">Agent loop</text>
-  <text class="txt-sub" x="360" y="166" fill="#e5e7eb">Session · Turn</text>
-
-  <rect class="box" x="460" y="125" width="120" height="50" fill="#a4c1ff"/>
-  <text class="txt" x="520" y="150" fill="#122a63">Provider</text>
-  <text class="txt-sub" x="520" y="166" fill="#122a63">claudecli · anthropic</text>
-
-  <rect class="box" x="460" y="195" width="120" height="50" fill="#f0abfc"/>
-  <text class="txt" x="520" y="220" fill="#4a044e">Tool call</text>
-  <text class="txt-sub" x="520" y="236" fill="#4a044e">read · edit · bash</text>
-
-  <rect class="box" x="300" y="195" width="120" height="50" fill="#a5d6ff"/>
-  <text class="txt" x="360" y="220" fill="#0b5e93">Session store</text>
-  <text class="txt-sub" x="360" y="236" fill="#0b5e93">SQLite + FTS5</text>
-
-  <rect class="box" x="140" y="195" width="120" height="50" fill="#7ce38b"/>
-  <text class="txt" x="200" y="220" fill="#065f46">Reply</text>
-  <text class="txt-sub" x="200" y="236" fill="#065f46">to transport</text>
-
-  <!-- Arrows -->
-  <path class="arrow" d="M140 60 L160 60"/>
-  <path class="arrow" d="M220 90 Q220 120 300 150"/>
-  <path class="arrow" d="M420 150 L460 150"/>
-  <path class="arrow" d="M520 175 L520 195"/>
-  <path class="arrow" d="M460 220 L420 220"/>
-  <path class="arrow" d="M300 220 L260 220"/>
-  <path class="arrow" d="M140 210 Q80 180 80 90"/>
-
-  <!-- Animated packet -->
-  <circle class="dot dot-animated" cx="60" cy="60" r="5"/>
-</svg>
-<figcaption>A user message travels through the transport, agent loop, provider, tool, and back — animated at 6 s / cycle.</figcaption>
-</figure>
-
-
-## Architecture at a glance
-
 ```mermaid
-flowchart TD
-    T["9 Chat Transports<br/>WhatsApp · Signal · Telegram · Matrix<br/>Slack · Discord · iMessage · Email · SMS"]
-    T --> S["Per-Sender Turn Supervisor<br/>pause · steer · cancel"]
-    S --> R["Rate Limiter (10r/1m)<br/>&amp; Daily Per-Sender Budget"]
-    R --> A["Governed Agent Turn Loop<br/>Single O(1) FTS5 Recall"]
-    A <--> P["6 LLM Providers<br/>+ Semantic Router (53.3% savings)"]
-    A <--> G["Fail-Closed OPA + Toolgate<br/>+ nsjail / gVisor Sandbox"]
-    A --> D["Append-Only Schema-v2 Store<br/>SQLite (1 fsync/turn) or Postgres<br/>+ HMAC-SHA256 Audit Chain"]
-    D --> E["rousseau evidence<br/>EU AI Act · DORA · HIPAA<br/>SOC 2 · ISO 27001"]
+sequenceDiagram
+    autonumber
+    participant T as Chat Transport<br/>& Router
+    participant A as Governed Agent<br/>& OPA Toolgate
+    participant P as LLM Provider<br/>& Sandbox
+
+    T->>A: Allowlisted message (E2EE / TLS) + daily budget check
+    A->>A: Single O(1) FTS5 recall + skill & cache prep
+    A->>P: Complete(ctx, req) via Semantic Router
+    P-->>A: Assistant reply or tool_use request
+    alt Tool call requested
+        A->>A: Fail-closed OPA policy + pattern approval check
+        A->>P: Execute tool inside nsjail / gVisor sandbox
+        P-->>A: Bounded tool result
+    end
+    A->>A: Persist Schema-v2 turn (1 fsync) + HMAC-SHA256 audit
+    A-->>T: Deliver governed reply to sender
 ```
+
 
 ## Layered architecture
 
-```
-+---------------------------------------------------------------+
-|                             CLI                              |
-|  chat  whatsapp  slack  discord  ...  mcp  cron  skills      |
-+-------------------------+-------------------------------------+
-                          |
-+-------------------------v-------------------------------------+
-|                          Router                              |
-|          (per-JID session, allowlist, dispatch)              |
-+-------------+---------------------------+---------------------+
-              |                           |
-     Transport interface           agent.Agent
-     Start / Stop / Deliver        Turn / TurnStream
-              |                           |
-   +----------+----------+       +--------+--------+
-   | 9 concrete adapters |       | Provider iface  |
-   +---------------------+       | 5 concrete impls|
-                                 +--------+--------+
-                                          |
-                                 +--------v--------+
-                                 | Tools Registry  |
-                                 | read/write/edit |
-                                 | grep/bash + ext |
-                                 +--------+--------+
-                                          |
-                                 +--------v--------+
-                                 |  State (SQLite) |
-                                 | sessions, cron, |
-                                 | jidmap, FTS5    |
-                                 +-----------------+
+```mermaid
+flowchart TB
+    subgraph Edge["1 · Operator & Chat Ingress"]
+        direction LR
+        CLI["<b>CLI & Bubble Tea TUI</b><br/><small>chat · setup · doctor · evidence · mcp · cron</small>"]:::ingress
+        Adapters["<b>9 Chat Transports</b><br/><small>WhatsApp · Signal · Telegram · Matrix · Slack<br/>Discord · iMessage · Email · SMS</small>"]:::ingress
+    end
+
+    subgraph Control["2 · Routing & Governed Control Plane"]
+        direction LR
+        Router["<b>Router & Per-Sender Supervisor</b><br/><small>Allowlist · 10r/1m Rate Limit · pause / steer / cancel</small>"]:::control
+        Agent["<b>Agent Turn Loop (agent.Agent)</b><br/><small>Single O(1) FTS5 Recall · Compression · Daily Budget</small>"]:::control
+    end
+
+    subgraph Security["3 · Fail-Closed Policy & Formal Verification"]
+        direction LR
+        Policy["<b>OPA · Approver · Toolgate</b><br/><small>RBAC · Multi-Party Approvals · Redacting slog</small>"]:::security
+        Tools["<b>Sandboxed Tools & 51 Lean 4 Proofs</b><br/><small>nsjail 3.4 / gVisor · 7 Pillars · 96.55% Coverage</small>"]:::security
+    end
+
+    subgraph Intelligence["4 · Model-Agnostic LLM Layer"]
+        direction LR
+        CloudLLM["<b>Cloud LLM APIs (TLS 1.3)</b><br/><small>Anthropic · AWS Bedrock · Vertex AI · OpenAI</small>"]:::ai
+        LocalLLM["<b>Local & Semantic Routing</b><br/><small>Ollama · claudecli · Semantic Router (53.3% savings)</small>"]:::ai
+    end
+
+    subgraph Data["5 · Persistence & Compliance Evidence"]
+        direction LR
+        Store["<b>Append-Only Schema-v2 Store</b><br/><small>SQLite (1 fsync/turn) · Postgres · Cron Leases</small>"]:::storage
+        Audit["<b>HMAC-SHA256 Audit & Evidence</b><br/><small>EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001</small>"]:::storage
+    end
+
+    CLI --> Router
+    Adapters -->|"E2EE / TLS"| Router
+    Router --> Agent
+    Agent <-->|"fail-closed"| Policy
+    Policy -->|"approved"| Tools
+    Agent <-->|"TLS 1.3"| CloudLLM
+    Agent <-->|"local / routed"| LocalLLM
+    Agent --> Store
+    Store --> Audit
+    Tools -.->|"invariants"| Store
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 The `agent` package depends only on interfaces exposed by `tools`, on its own `Provider` types, and on the standard library. Concrete providers, stores, and transports depend on `agent` — never the reverse.

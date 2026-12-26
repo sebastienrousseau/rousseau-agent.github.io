@@ -186,36 +186,55 @@ fr_current: ""
 
 ## 分层架构
 
-```
-+---------------------------------------------------------------+
-|                             CLI                              |
-|  chat  whatsapp  slack  discord  ...  mcp  cron  skills      |
-+-------------------------+-------------------------------------+
-                          |
-+-------------------------v-------------------------------------+
-|                          Router                              |
-|          (per-JID session, allowlist, dispatch)              |
-+-------------+---------------------------+---------------------+
-              |                           |
-     Transport interface           agent.Agent
-     Start / Stop / Deliver        Turn / TurnStream
-              |                           |
-   +----------+----------+       +--------+--------+
-   | 9 concrete adapters |       | Provider iface  |
-   +---------------------+       | 5 concrete impls|
-                                 +--------+--------+
-                                          |
-                                 +--------v--------+
-                                 | Tools Registry  |
-                                 | read/write/edit |
-                                 | grep/bash + ext |
-                                 +--------+--------+
-                                          |
-                                 +--------v--------+
-                                 |  State (SQLite) |
-                                 | sessions, cron, |
-                                 | jidmap, FTS5    |
-                                 +-----------------+
+```mermaid
+flowchart TB
+    subgraph Edge["1 · Operator & Chat Ingress"]
+        direction LR
+        CLI["<b>CLI & Bubble Tea TUI</b><br/><small>chat · setup · doctor · evidence · mcp · cron</small>"]:::ingress
+        Adapters["<b>9 Chat Transports</b><br/><small>WhatsApp · Signal · Telegram · Matrix · Slack<br/>Discord · iMessage · Email · SMS</small>"]:::ingress
+    end
+
+    subgraph Control["2 · Routing & Governed Control Plane"]
+        direction LR
+        Router["<b>Router & Per-Sender Supervisor</b><br/><small>Allowlist · 10r/1m Rate Limit · pause / steer / cancel</small>"]:::control
+        Agent["<b>Agent Turn Loop (agent.Agent)</b><br/><small>Single O(1) FTS5 Recall · Compression · Daily Budget</small>"]:::control
+    end
+
+    subgraph Security["3 · Fail-Closed Policy & Formal Verification"]
+        direction LR
+        Policy["<b>OPA · Approver · Toolgate</b><br/><small>RBAC · Multi-Party Approvals · Redacting slog</small>"]:::security
+        Tools["<b>Sandboxed Tools & 51 Lean 4 Proofs</b><br/><small>nsjail 3.4 / gVisor · 7 Pillars · 96.55% Coverage</small>"]:::security
+    end
+
+    subgraph Intelligence["4 · Model-Agnostic LLM Layer"]
+        direction LR
+        CloudLLM["<b>Cloud LLM APIs (TLS 1.3)</b><br/><small>Anthropic · AWS Bedrock · Vertex AI · OpenAI</small>"]:::ai
+        LocalLLM["<b>Local & Semantic Routing</b><br/><small>Ollama · claudecli · Semantic Router (53.3% savings)</small>"]:::ai
+    end
+
+    subgraph Data["5 · Persistence & Compliance Evidence"]
+        direction LR
+        Store["<b>Append-Only Schema-v2 Store</b><br/><small>SQLite (1 fsync/turn) · Postgres · Cron Leases</small>"]:::storage
+        Audit["<b>HMAC-SHA256 Audit & Evidence</b><br/><small>EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001</small>"]:::storage
+    end
+
+    CLI --> Router
+    Adapters -->|"E2EE / TLS"| Router
+    Router --> Agent
+    Agent <-->|"fail-closed"| Policy
+    Policy -->|"approved"| Tools
+    Agent <-->|"TLS 1.3"| CloudLLM
+    Agent <-->|"local / routed"| LocalLLM
+    Agent --> Store
+    Store --> Audit
+    Tools -.->|"invariants"| Store
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 `agent` 包只依赖 `tools` 暴露的接口、它自身的 `Provider` 类型以及标准库。具体的提供方、存储和传输依赖 `agent`——绝不反向。

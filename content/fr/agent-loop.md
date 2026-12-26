@@ -214,23 +214,29 @@ La fonction `Agent.Turn` est définie dans `internal/agent/agent.go`. En prose, 
 
 ```mermaid
 flowchart TD
-    Start["Turn(ctx, session)"] --> Guard{"Session empty?"}
-    Guard -->|"yes"| ErrEmpty["Return ErrEmptySession"]
-    Guard -->|"no"| Recall["Single O(1) FTS5 Recall<br/>&amp; Skills Load"]
-    Recall --> Comp["LLMCompressor.Compress<br/>(sets CacheableMessages)"]
-    Comp --> Budget{"Daily per-sender<br/>budget OK?"}
-    Budget -->|"exceeded"| ErrBudget["Return ErrBudgetExceeded"]
-    Budget -->|"within limit"| Iter["Build Request<br/>System + Messages + Tools"]
-    Iter --> Call["provider.Complete(ctx, req)"]
-    Call --> Append["session.Append(resp.Message)"]
+    Start["<b>Turn(ctx, session)</b><br/><small>Entry per user message</small>"]:::ingress --> Guard{"Session empty?"}
+    Guard -->|"yes"| ErrEmpty["<b>ErrEmptySession</b><br/><small>Fail fast</small>"]:::alert
+    Guard -->|"no"| Recall["<b>Single O(1) Context Prep</b><br/><small>FTS5 Recall · Skills Load · Compressor</small>"]:::control
+    Recall --> Budget{"Daily per-sender<br/>budget OK?"}
+    Budget -->|"exceeded"| ErrBudget["<b>ErrBudgetExceeded</b><br/><small>Fail closed</small>"]:::alert
+    Budget -->|"within limit"| Iter["<b>Build LLM Request</b><br/><small>System · Messages · ToolDefs · Cache Hint</small>"]:::control
+    Iter --> Call["<b>provider.Complete(ctx, req)</b><br/><small>Semantic Router + Circuit Breaker</small>"]:::ai
+    Call --> Append["<b>session.Append(resp.Message)</b>"]:::storage
     Append --> Stop{"resp.StopReason"}
-    Stop -->|"StopEndTurn"| Save["Append-Only Schema-v2 Save<br/>+ HMAC-SHA256 Audit"] --> Done["Return Response"]
+    Stop -->|"StopEndTurn"| Save["<b>Schema-v2 Save + HMAC Audit</b><br/><small>1 fsync/turn · Redacted slog</small>"]:::storage --> Done["<b>Return Governed Reply</b>"]:::security
     Stop -->|"StopToolUse"| Policy{"OPA + Approver<br/>+ Toolgate"}
-    Policy -->|"denied"| Deny["Append Denial Result"] --> NextIter
-    Policy -->|"approved"| Exec["Execute Tools<br/>Parallel Read-Only /<br/>nsjail + gVisor Sandbox"] --> NextIter
-    NextIter{"Iterations &lt;<br/>MaxIterations?"}
+    Policy -->|"denied"| Deny["<b>Tool Denial Recorded</b><br/><small>Logged as tool.denied</small>"]:::alert --> NextIter
+    Policy -->|"approved"| Exec["<b>Sandboxed Tool Execution</b><br/><small>Bounded Parallel Read-Only · nsjail / gVisor</small>"]:::security --> NextIter
+    NextIter{"Iterations <<br/>MaxIterations?"}
     NextIter -->|"yes"| Iter
-    NextIter -->|"no"| ErrLoop["Return ErrMaxIterations<br/>or ErrToolLoop"]
+    NextIter -->|"no"| ErrLoop["<b>ErrMaxIterations / ErrToolLoop</b>"]:::alert
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 ### Backpressure et annulation

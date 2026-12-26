@@ -192,12 +192,32 @@ rousseau 仅使用 BlueBubbles 的 HTTP 端点（刻意避免使用 Socket.IO，
 
 ## 架构
 
-```
-+-----------+     iMessage      +---------+     HTTP      +-----------+
-| Apple ID  | <---------------> | macOS   | <-----------> | rousseau  |
-|  server   |                   | Blue    |               | daemon    |
-+-----------+                   | Bubbles |               |           |
-                                +---------+               +-----------+
+```mermaid
+flowchart TD
+    subgraph Apple["1 · Apple Perimeter"]
+        ID["<b>Apple iMessage Network</b><br/><small>End-to-end encrypted delivery</small>"]:::ingress
+    end
+
+    subgraph Host["2 · Operator macOS Host"]
+        BB["<b>BlueBubbles Server</b><br/><small>Local HTTP bridge on macOS</small>"]:::control
+    end
+
+    subgraph Daemon["3 · rousseau-agent Daemon (Linux / macOS)"]
+        direction LR
+        AD["<b>iMessage Adapter</b><br/><small>Outbound HTTP polling · Zero public ports</small>"]:::security
+        AG["<b>Governed Agent Loop</b><br/><small>Allowlist · OPA · Sandbox · Audit Chain</small>"]:::ai
+    end
+
+    ID <-->|"iMessage E2EE"| BB
+    BB <-->|"Local TLS / HTTP Poll"| AD
+    AD <--> AG
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 macOS 主机运行 BlueBubbles 并保持登录 iMessage。rousseau 按配置的频率轮询 BlueBubbles 的 `/api/v1/message` 端点，将新到达的消息转发给处理程序。

@@ -189,14 +189,28 @@ fr_current: ""
 ## Rootless Quadlet runtime topology
 
 ```mermaid
-flowchart TD
-    Systemd["systemd --user<br/>Quadlet Unit"] --> Podman["Rootless Podman<br/>UID 1000 keep-id · Network=pasta"]
-    subgraph Hardened["Hardened Runtime Boundary"]
-        Podman --> Bin["Static rousseau Binary<br/>CGO_ENABLED=0"]
-        Bin --> RO["ReadOnly=true · DropCapability=all<br/>NoNewPrivileges=true · Seccomp"]
-        Bin --> Tmp["/tmp tmpfs (64 MB)<br/>+ /readyz Heartbeat"]
+flowchart TB
+    Systemd["<b>systemd --user</b><br/><small>Podman Quadlet Unit (.container)</small>"]:::ingress
+
+    subgraph Podman["Rootless Podman Runtime (UID 1000 keep-id · Network=pasta)"]
+        Bin["<b>Static rousseau Binary</b><br/><small>CGO_ENABLED=0 · 25.2 MB lite / 80 MB full</small>"]:::control
+        Harden["<b>Kernel & Filesystem Hardening</b><br/><small>ReadOnly=true · DropCapability=all · Seccomp</small>"]:::security
+        Health["<b>Health & Ephemeral Scratch</b><br/><small>/tmp 64 MB tmpfs · /readyz File Heartbeat</small>"]:::storage
     end
-    Bin --> Mounts["SELinux Bind Mounts (:Z)<br/>/workspace &amp; ~/.local/share/rousseau"]
+
+    Mounts["<b>SELinux Bind Mounts (:Z)</b><br/><small>/workspace · ~/.local/share/rousseau</small>"]:::storage
+
+    Systemd --> Bin
+    Bin --- Harden
+    Bin --- Health
+    Bin --> Mounts
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
+    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
 ```
 
 ## Reference posture
