@@ -206,7 +206,7 @@ No. The reference deployment is rootless Podman + a systemd Quadlet unit on a si
 
 ### 5. What LLM does it use?
 
-Any of five backends: `claudecli` (default, inherits Claude Code auth), `anthropic`, `bedrock`, `vertex`, or an OpenAI-compatible endpoint (`openai`, `openrouter`, `ollama`).
+Any of six backends: `claudecli` (default, inherits Claude Code auth), `anthropic`, `bedrock`, `vertex`, `ollama`, or an OpenAI-compatible endpoint (`openai`, `openrouter`, `vllm`).
 
 ### 6. Does it require an API key?
 

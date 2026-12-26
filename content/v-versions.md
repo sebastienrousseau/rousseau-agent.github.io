@@ -184,11 +184,14 @@ fr_current: ""
 
 ## Archived snapshots
 
+- <a href="/v0.5/"><strong>v0.5</strong></a> — early single-transport baseline archive.
 - <a href="/v0.6/"><strong>v0.6</strong></a> — pre-Slack/Discord/SMS/iMessage/email era; 4 transports, 4 providers.
+- <a href="/v0.7-preview/"><strong>v0.7 preview</strong></a> — preview notes and upcoming milestones.
+- <a href="/versions/"><strong>Versions &amp; diffs</strong></a> — side-by-side release comparison.
 
 ## Reading order
 
 1. Start at [Quickstart](/quickstart/).
 2. Cross-check the [changelog](/changelog/) to see what shifted since the version you were running.
-3. Read [Migrations](/migrations/) between adjacent versions.
+3. Read [Migrations](/migrations/overview/) between adjacent versions.
 

@@ -236,3 +236,5 @@ Only text messages are handled. Media, stickers, and voice notes are ignored (a 
 | No updates arrive | Confirm the bot has been messaged at least once — Telegram does not deliver historic messages. |
 | 409 Conflict on getUpdates | Another instance is polling with the same token. Stop the other one. |
 | Allowlist rejects a real user | Log the `from.id` field; user IDs are numeric and do not match `@username`. |
+
+See the full CLI flags in [rousseau telegram command reference](/reference/commands/telegram/).

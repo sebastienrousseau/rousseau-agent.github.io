@@ -224,3 +224,12 @@ For the complete release history (`v0.0.1` through `v0.0.24`), see [`CHANGELOG.m
 
 - Bugs and feature requests: [GitHub Issues](https://github.com/sebastienrousseau/rousseau-agent/issues).
 - Security: [GitHub Private Vulnerability Reporting](https://github.com/sebastienrousseau/rousseau-agent/security/advisories/new) (see [/security/](/security/)).
+
+## Documentation versions & archives
+
+- [All documentation versions](/v-versions/)
+- [Versions & diffs](/versions/)
+- [v0.5 archive](/v0.5/)
+- [v0.6 archive](/v0.6/)
+- [v0.7 preview](/v0.7-preview/)
+- [Migrations overview](/migrations/overview/)

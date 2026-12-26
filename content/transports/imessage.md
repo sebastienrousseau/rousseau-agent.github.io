@@ -283,3 +283,5 @@ Do not expose BlueBubbles to the public internet unless you understand the auth 
 | Every historic message replays | `lastID` did not prime. Check permissions / auth. |
 | Outbound messages silently dropped | Wrong `chat_guid`. Look it up via `GET /api/v1/chat`. |
 | Messages arrive minutes late | Increase BlueBubbles's own polling frequency or lower `poll_interval`. |
+
+See the full CLI flags in [rousseau imessage command reference](/reference/commands/imessage/).

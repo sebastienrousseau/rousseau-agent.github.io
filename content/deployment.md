@@ -572,3 +572,5 @@ Never run two daemons against the same `state.path`. If corruption occurs, back 
 - `docker/example-nftables.rules` — sample egress ruleset.
 - `Makefile` — build automation.
 - systemd docs: [Quadlet](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html).
+
+See our [Carbon posture & efficiency reference](/reference/carbon/) for page-weight and runtime footprint budgets.

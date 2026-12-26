@@ -486,3 +486,5 @@ Log level too high. Set `log.level: info` (or `debug` for wire-level detail) and
 - `docker/example-nftables.rules` — sample egress ruleset.
 - `internal/agent/agent.go` — where the `tool.execute` and `tool.denied` events are emitted.
 - `internal/agent/approver.go` — approval-policy implementations.
+
+Review operational hardening checklists in [Best Practices Overview](/best-practices/overview/).

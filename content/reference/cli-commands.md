@@ -350,3 +350,9 @@ Cobra rejects unknown flags. If you copy a flag from a newer version, check `rou
 - `internal/cli/root.go` — Cobra command tree.
 - `internal/cli/*.go` — one file per subcommand.
 - `internal/config/config.go` — `Load` and default resolution.
+
+## Transport command references
+
+- [rousseau telegram](/reference/commands/telegram/)
+- [rousseau sms](/reference/commands/sms/)
+- [rousseau imessage](/reference/commands/imessage/)
