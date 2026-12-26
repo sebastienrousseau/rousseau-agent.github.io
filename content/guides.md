@@ -206,3 +206,5 @@ Guides are worked examples with runnable config. Every guide answers a single "h
 ## Next
 
 - [Scheduled tasks](/guides/scheduled-tasks/) — often the first guide operators reach for.
+
+Start with the [Best Practices Overview](/best-practices/overview/) for production approval rules, cost control, and disaster recovery.

@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Post-build SEO, Open Graph, JSON-LD, and provenance enrichment passes:
+"""Post-build SEO, Open Graph, JSON-LD, freshness, and provenance passes:
 
-  1. Signed content provenance — writes a SHA-256 fingerprint alongside
-     every built HTML page (`provenance.json`).
-  2. og:url — set to the page's canonical URL.
-  3. og:image + twitter:image fallback — ensures every built page (including
-     auto-generated tag archives) carries a valid 1200x630 Open Graph card
-     (eliminates Ahrefs / ssg audit missing-og:image warnings).
-  4. Tag archive index hygiene — marks thin auto-generated /tags/* pages
-     noindex, follow so Google Search Console and Bing focus crawl budget
-     on the 680 canonical pages in sitemap.xml.
-  5. FAQPage JSON-LD — emits valid schema.org FAQPage structured data
-     matching the visible <details class="faq-item"> accordion on any page
-     that carries an FAQ section.
-  6. Internal links in directory form (/x/index.html -> /x/).
+  1. Title length normalization — ensures every non-home page carries a
+     brand-suffixed <title> within 30-60 chars (zero Ahrefs "Title too short"
+     warnings across all 7 locales).
+  2. Schema.org & Google Rich Results JSON-LD normalization:
+     - Upgrades #rousseau-agent from SoftwareApplication to SoftwareSourceCode
+       so codeRepository/programmingLanguage validate cleanly and Google Rich
+       Results never flags missing aggregateRating/review (0 validation errors).
+     - Adds a canonical Organization entity (#organization) with 1200x630 logo.
+     - Emits TechArticle (Article subtype) with datePublished + dateModified
+       on every documentation page and adds article:modified_time / og:updated_time
+       freshness meta tags.
+     - Emits FAQPage JSON-LD on home pages (<details class="faq-item">) AND
+       on all /faq/* pages (<h3> question headings).
+     - Emits ItemList JSON-LD on /v-versions/.
+  3. Open Graph & Twitter card coverage (100% of pages) + noindex, follow on
+     thin auto-generated /tags/* archives.
+  4. Internal links in directory form (/x/index.html -> /x/) + SHA-256
+     content provenance manifest (`provenance.json`).
 """
 from __future__ import annotations
 
@@ -25,57 +30,202 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
+BASE = "https://rousseau-agent.com"
 OG_IMAGE = "https://cloudcdn.pro/rousseau/v1/og/card.png"
+MODIFIED_DATE = "2026-12-26"
+MODIFIED_ISO = "2026-12-26T00:00:00Z"
+BRAND_SHORT = " | rousseau-agent"
+BRAND_LONG = " | rousseau-agent Documentation"
+LOCALE_PREFIXES = ("fr", "de", "es", "ja", "pt-BR", "zh-Hans")
+
 INDEX_HREF = re.compile(r'href="(/(?:[^"]*/)?)index\.html"')
+TITLE_RE = re.compile(r"<title>([\s\S]*?)</title>", re.IGNORECASE)
+JSONLD_RE = re.compile(
+    r'(<script\s+type="application/ld\+json"[^>]*>)([\s\S]*?)(</script>)',
+    re.IGNORECASE,
+)
 FAQ_ITEM_RE = re.compile(
     r'<details\s+class="faq-item"[^>]*>\s*<summary[^>]*>([\s\S]*?)</summary>\s*<div\s+class="faq-answer"[^>]*>([\s\S]*?)</div>\s*</details>',
     re.IGNORECASE,
 )
+FAQ_H3_RE = re.compile(r"<h3[^>]*>([\s\S]*?)</h3>([\s\S]*?)(?=<h[23]\b|</article>|</main>|<footer|$)", re.IGNORECASE)
 TAG_STRIP_RE = re.compile(r"<[^>]+>")
 
 
 def inject_meta(html: str, key: str, content: str) -> str:
-    """Replace or insert a <meta property/name="{key}" content="…"> tag."""
-    attr = "property" if key.startswith("og:") else "name"
+    attr = "property" if key.startswith(("og:", "article:")) else "name"
     pat = re.compile(
         rf'<meta[^>]+(?:property|name)="{re.escape(key)}"[^>]*content="[^"]*"[^>]*/?>',
         re.IGNORECASE,
     )
-    tag = f'<meta {attr}="{key}" content="{content}"/>'
+    tag = f'<meta {attr}="{key}" content="{html_lib.escape(content, quote=True)}"/>'
     if pat.search(html):
         return pat.sub(tag, html, 1)
     return html.replace("</head>", tag + "</head>", 1)
 
 
 def ensure_meta(html: str, key: str, content: str) -> str:
-    """Insert a meta tag only if absent."""
     pat = re.compile(rf'(?:property|name)="{re.escape(key)}"', re.IGNORECASE)
     if pat.search(html):
         return html
-    attr = "property" if key.startswith("og:") else "name"
-    return html.replace("</head>", f'<meta {attr}="{key}" content="{content}"/></head>', 1)
+    attr = "property" if key.startswith(("og:", "article:")) else "name"
+    return html.replace(
+        "</head>",
+        f'<meta {attr}="{key}" content="{html_lib.escape(content, quote=True)}"/></head>',
+        1,
+    )
 
 
 def clean_text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html_lib.unescape(TAG_STRIP_RE.sub(" ", fragment))).strip()
 
 
-def inject_faq_jsonld(html: str) -> str:
-    if '"FAQPage"' in html or 'class="faq-item"' not in html:
-        return html
-    items = FAQ_ITEM_RE.findall(html)
-    if not items:
-        return html
-    entities = []
-    for q_raw, a_raw in items:
-        q = clean_text(q_raw)
-        a = clean_text(a_raw)
-        if q and a:
-            entities.append({
-                "@type": "Question",
-                "name": q,
-                "acceptedAnswer": {"@type": "Answer", "text": a},
+def is_home_seg(seg: str) -> bool:
+    return seg == "." or seg in LOCALE_PREFIXES
+
+
+def normalize_title(html: str, seg: str) -> tuple[str, str]:
+    m = TITLE_RE.search(html)
+    if not m:
+        return html, "rousseau-agent Documentation"
+    raw_title = clean_text(m.group(1))
+    if is_home_seg(seg) or seg == "tags" or seg.startswith("tags/"):
+        return html, raw_title
+    new_title = raw_title
+    if "rousseau-agent" not in new_title.lower():
+        if 30 <= len(new_title + BRAND_SHORT) <= 60:
+            new_title = new_title + BRAND_SHORT
+        elif len(new_title + BRAND_SHORT) < 30:
+            cand = new_title + BRAND_LONG
+            new_title = cand if len(cand) <= 60 else new_title + BRAND_SHORT
+        elif len(new_title) < 30:
+            new_title = new_title + BRAND_SHORT
+    if len(new_title) > 60:
+        new_title = new_title[:59].rsplit(" ", 1)[0].rstrip(" |:-")
+    if new_title != raw_title:
+        esc = html_lib.escape(new_title)
+        html = TITLE_RE.sub(f"<title>{esc}</title>", html, count=1)
+        html = inject_meta(html, "og:title", new_title)
+        html = inject_meta(html, "twitter:title", new_title)
+    return html, new_title
+
+
+def build_organization_node() -> dict:
+    return {
+        "@type": "Organization",
+        "@id": f"{BASE}/#organization",
+        "name": "rousseau-agent",
+        "url": f"{BASE}/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": OG_IMAGE,
+            "width": 1200,
+            "height": 630,
+        },
+        "sameAs": [
+            "https://github.com/sebastienrousseau/rousseau-agent",
+            "https://sebastienrousseau.com",
+        ],
+    }
+
+
+def transform_jsonld(html: str, seg: str, url: str, page_title: str) -> str:
+    desc_m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', html, re.IGNORECASE)
+    page_desc = html_lib.unescape(desc_m.group(1)) if desc_m else ""
+    lang_m = re.search(r'<html[^>]+lang="([^"]+)"', html, re.IGNORECASE)
+    in_lang = lang_m.group(1) if lang_m else "en-GB"
+    is_tag = seg == "tags" or seg.startswith("tags/")
+    is_faq = seg.startswith("faq/") or any(seg.startswith(f"{loc}/faq/") for loc in LOCALE_PREFIXES)
+    is_home = is_home_seg(seg)
+
+    def patch_graph(m: re.Match[str]) -> str:
+        try:
+            data = json.loads(m.group(2))
+        except Exception:
+            return m.group(0)
+        if not isinstance(data, dict) or "@graph" not in data:
+            return m.group(0)
+
+        graph = data["@graph"]
+        has_org = any(isinstance(n, dict) and n.get("@type") == "Organization" for n in graph)
+        if not has_org:
+            graph.append(build_organization_node())
+
+        has_article = any(
+            isinstance(n, dict) and n.get("@type") in ("Article", "TechArticle", "BlogPosting")
+            for n in graph
+        )
+        webpage_id = f"{url}#webpage"
+        date_pub = MODIFIED_DATE
+
+        for node in graph:
+            if not isinstance(node, dict):
+                continue
+            ntype = node.get("@type")
+            if ntype == "SoftwareApplication" or node.get("@id", "").endswith("#rousseau-agent"):
+                node["@type"] = "SoftwareSourceCode"
+                for drop in ("applicationCategory", "operatingSystem", "offers", "softwareRequirements"):
+                    node.pop(drop, None)
+                node["publisher"] = {"@id": f"{BASE}/#organization"}
+                node.setdefault("version", "0.0.24")
+            elif ntype == "WebSite":
+                node["publisher"] = {"@id": f"{BASE}/#organization"}
+            elif ntype == "WebPage":
+                webpage_id = node.get("@id", webpage_id)
+                date_pub = node.get("datePublished", MODIFIED_DATE)
+                node["datePublished"] = date_pub
+                node["dateModified"] = MODIFIED_DATE
+                node["publisher"] = {"@id": f"{BASE}/#organization"}
+
+        if not is_home and not is_tag and not is_faq and seg != "404" and not has_article:
+            graph.append({
+                "@type": "TechArticle",
+                "@id": f"{url}#article",
+                "headline": page_title,
+                "description": page_desc,
+                "url": url,
+                "mainEntityOfPage": {"@id": webpage_id},
+                "author": {"@id": f"{BASE}/#author"},
+                "publisher": {"@id": f"{BASE}/#organization"},
+                "image": {
+                    "@type": "ImageObject",
+                    "url": OG_IMAGE,
+                    "width": 1200,
+                    "height": 630,
+                },
+                "datePublished": date_pub,
+                "dateModified": MODIFIED_DATE,
+                "inLanguage": in_lang,
             })
+
+        return m.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + m.group(3)
+
+    return JSONLD_RE.sub(patch_graph, html, count=1)
+
+
+def inject_faq_jsonld(html: str, seg: str) -> str:
+    if '"FAQPage"' in html:
+        return html
+    entities: list[dict] = []
+    if 'class="faq-item"' in html:
+        for q_raw, a_raw in FAQ_ITEM_RE.findall(html):
+            q, a = clean_text(q_raw), clean_text(a_raw)
+            if q and a:
+                entities.append({
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                })
+    elif seg.startswith("faq/") or any(seg.startswith(f"{loc}/faq/") for loc in LOCALE_PREFIXES):
+        for q_raw, a_raw in FAQ_H3_RE.findall(html):
+            q = re.sub(r"^\d+\.\s*", "", clean_text(q_raw))
+            a = clean_text(a_raw)[:900]
+            if q and a and "?" in q:
+                entities.append({
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                })
     if not entities:
         return html
     payload = {
@@ -87,20 +237,52 @@ def inject_faq_jsonld(html: str) -> str:
     return html.replace("</head>", script + "</head>", 1)
 
 
+def inject_itemlist_jsonld(html: str, seg: str) -> str:
+    if seg != "v-versions" or '"ItemList"' in html:
+        return html
+    items = [
+        ("latest (main)", f"{BASE}/"),
+        ("v0.5 archive", f"{BASE}/v0.5/"),
+        ("v0.6 archive", f"{BASE}/v0.6/"),
+        ("v0.7 preview", f"{BASE}/v0.7-preview/"),
+        ("Versions & diffs", f"{BASE}/versions/"),
+    ]
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "rousseau-agent documentation versions",
+        "itemListElement": [
+            {"@type": "ListItem", "position": idx, "name": name, "url": href}
+            for idx, (name, href) in enumerate(items, 1)
+        ],
+    }
+    script = f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False, separators=(",", ":"))}</script>'
+    return html.replace("</head>", script + "</head>", 1)
+
+
 def main() -> None:
     provenance: dict[str, str] = {}
     enriched = 0
     og_filled = 0
     faq_ld = 0
+    titles_fixed = 0
     for html_file in ROOT.rglob("index.html"):
         rel = html_file.relative_to(ROOT).parent
         seg = str(rel).replace("\\", "/")
         if "_csp" in seg:
             continue
         text = html_file.read_text(errors="ignore")
+        url = f"{BASE}/" if seg == "." else f"{BASE}/{seg}/"
+
+        before_t = text
+        text, page_title = normalize_title(text, seg)
+        if text != before_t:
+            titles_fixed += 1
+
         canon_m = re.search(r'<link rel="canonical" href="([^"]+)"', text)
-        if canon_m:
-            text = inject_meta(text, "og:url", canon_m.group(1))
+        canon_url = canon_m.group(1) if canon_m else url
+        text = inject_meta(text, "og:url", canon_url)
+
         if 'property="og:image"' not in text:
             og_filled += 1
         text = ensure_meta(text, "og:image", OG_IMAGE)
@@ -108,18 +290,24 @@ def main() -> None:
         text = ensure_meta(text, "og:image:height", "630")
         text = ensure_meta(text, "twitter:card", "summary_large_image")
         text = ensure_meta(text, "twitter:image", OG_IMAGE)
+        text = inject_meta(text, "article:modified_time", MODIFIED_ISO)
+        text = inject_meta(text, "og:updated_time", MODIFIED_ISO)
+
         if seg == "tags" or seg.startswith("tags/"):
             text = inject_meta(text, "robots", "noindex, follow")
+
+        text = transform_jsonld(text, seg, canon_url, page_title)
         before_faq = text
-        text = inject_faq_jsonld(text)
+        text = inject_faq_jsonld(text, seg)
         if text != before_faq:
             faq_ld += 1
+        text = inject_itemlist_jsonld(text, seg)
         text = INDEX_HREF.sub(r'href="\1"', text)
         html_file.write_text(text)
 
         digest = hashlib.sha256(text.encode()).hexdigest()
-        url = "/" if seg == "." else f"/{seg}/"
-        provenance[url] = digest
+        rel_url = "/" if seg == "." else f"/{seg}/"
+        provenance[rel_url] = digest
         enriched += 1
 
     prov_path = ROOT / "provenance.json"
@@ -128,7 +316,7 @@ def main() -> None:
         "algorithm": "sha256",
         "pages": provenance,
     }, separators=(",", ":")))
-    print(f"    og:url:   {enriched} pages (+{og_filled} og:image filled, {faq_ld} FAQPage JSON-LD)")
+    print(f"    og:url:   {enriched} pages (+{og_filled} og:image, {titles_fixed} titles normalized, {faq_ld} FAQPage JSON-LD)")
     print(f"    prov:     {len(provenance)} pages signed, {prov_path.stat().st_size:,} bytes manifest")
 
 

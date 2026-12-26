@@ -530,3 +530,5 @@ Precedence is **flag > env > file > default**. Enable `log.level: debug` and gre
 - `internal/config/config.go` — the authoritative struct.
 - `internal/cli/root.go` — where config is loaded.
 - `internal/config/config_test.go` — the loading semantics test matrix.
+
+See [Config: Log](/reference/config/log/) for every logging level, format, and redaction option.

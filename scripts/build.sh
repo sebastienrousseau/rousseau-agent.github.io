@@ -41,9 +41,10 @@ cp -u local-assets/js/* public/js/
 echo "==> Wiring MermaidJS diagrams on pages that contain fenced mermaid blocks"
 python3 scripts/inject-mermaid.py public
 
-echo "==> Installing service worker + manifest"
+echo "==> Installing service worker + manifest + IndexNow key"
 cp local-assets/sw.js public/sw.js
 cp local-assets/manifest.json public/manifest.json
+cp local-assets/7e4a9c2f8b1d4e60a3f5c9b2d8e1f4a7.txt public/7e4a9c2f8b1d4e60a3f5c9b2d8e1f4a7.txt
 
 echo "==> Building semantic search index (BM25)"
 python3 scripts/build-search-index.py

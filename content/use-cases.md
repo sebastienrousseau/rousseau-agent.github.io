@@ -216,3 +216,5 @@ These are illustrative, not exhaustive — rousseau's design generalises. If you
 - [On-call buddy](/use-cases/oncall-buddy/) — the most common story.
 - [Mobile PR review](/use-cases/mobile-review/) — the reason WhatsApp is the reference transport.
 - [Regulated industry](/use-cases/regulated-industry/) — the enterprise story.
+
+Inspect runtime efficiency and footprint targets in [Carbon posture](/reference/carbon/).

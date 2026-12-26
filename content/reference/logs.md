@@ -386,3 +386,5 @@ Prometheus/alertmanager rule sketch (via the `promtail` → Loki → alert pipel
 - [User Guide: Approval Policies](/user-guide/approval-policies/) — the source of `tool.denied`.
 - [Guides: Observability](/guides/observability/) — full pipeline recipe.
 - [Guides: Audit + approval policies](/guides/audit-approval-policies/) — treat these logs as an audit trail.
+
+Configure log levels and output format in [Config: Log](/reference/config/log/).

@@ -262,3 +262,5 @@ Returned message IDs are logged; delivery-status webhooks are **not** consumed (
 
 - Set `max_tokens` on your provider aggressively — SMS is cheap per message but bytes multiply fast if the model generates long replies (Twilio segments at 160 chars for GSM-7 or 70 for UCS-2).
 - Consider rewriting the outbound reply to be terse before handing it to the SMS transport. `agent.Options.SystemPrompt` is the right place.
+
+See the full CLI flags in [rousseau sms command reference](/reference/commands/sms/).

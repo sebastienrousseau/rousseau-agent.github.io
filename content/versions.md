@@ -215,3 +215,11 @@ fr_current: ""
 2. Check the [changelog](/changelog/) for the current commit.
 3. If migrating, follow [Migrations](/migrations/overview/) between adjacent versions.
 4. If auditing, verify content via [/reference/provenance/](/reference/provenance/) against `/provenance.json`.
+
+## Related version pages
+
+- [All documentation versions](/v-versions/)
+- [v0.5 archive](/v0.5/)
+- [v0.6 archive](/v0.6/)
+- [v0.7 preview](/v0.7-preview/)
+- [Changelog](/changelog/)
