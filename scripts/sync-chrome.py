@@ -2,13 +2,12 @@
 # SPDX-License-Identifier: MIT
 """Write the theme's chrome keys into every page's front matter.
 
-The layouts come from the Assistant theme in ssg-themes.github.io and
-carry no site of their own: the brand, the links, the sidebar and every
-interface label are front matter. ssg 0.0.77 gives layouts no site-wide
+The layouts come from the Opensource theme in ssg-themes.github.io and
+carry no site of their own: the brand, links, labels, hero fields and
+per-page headings are front matter. ssg 0.0.77 gives layouts no site-wide
 variables and no nested front matter, so each page carries the flat keys
-itself. This script keeps them in one place, chrome/chrome.toml (with the
-sidebar in chrome/sidebar.html), and writes them into a marked block at the
-end of each page's front matter:
+itself. This script keeps them in one place, chrome/chrome.toml, and writes
+them into a marked block at the end of each page's front matter:
 
     # Theme chrome: written by scripts/sync-chrome.py ...
     key: "value"
@@ -16,8 +15,10 @@ end of each page's front matter:
 
 A page's locale is its first content directory when that names a locale
 in the config, and the default locale otherwise. Keys are merged in this
-order, later wins: [all], [locale.<code>], [layout.<layout>.<code>],
-then [[paths]] entries whose glob matches the page path below its locale.
+order, later wins: auto-derived page fields (eyebrow, headline, lead,
+crumb_label, edit_url, issue_url), [all], [locale.<code>],
+[layout.<layout>.<code>], then [[paths]] entries whose glob matches the
+page path below its locale.
 
 Usage: sync-chrome.py [--check] [--config chrome/chrome.toml] [--content content]
   --check  write nothing; exit 1 if any page is out of date.
@@ -34,10 +35,12 @@ import re
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import quote
 
 BEGIN = "# Theme chrome: written by scripts/sync-chrome.py from chrome/chrome.toml; edit there."
 END = "# End of theme chrome."
 LAYOUT = re.compile(r'^layout:\s*"?([^"\n]+)"?\s*$', re.MULTILINE)
+FM_FIELD = re.compile(r'^([A-Za-z0-9_-]+):\s*(.*)$')
 
 
 def load_config(path: Path) -> dict:
@@ -68,11 +71,69 @@ def page_locale(rel: Path, config: dict) -> tuple[str, str]:
     return config["default"], "/".join(parts)
 
 
-def keys_for(rel: Path, layout: str, config: dict) -> dict[str, str]:
+def parse_own_frontmatter(text: str) -> dict[str, str]:
+    """Extracts top-level scalar YAML fields outside the managed chrome block."""
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "---":
+        return {}
+    close = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
+    fields: dict[str, str] = {}
+    inside = False
+    for line in lines[1:close]:
+        if line == BEGIN:
+            inside = True
+            continue
+        if line == END:
+            inside = False
+            continue
+        if inside:
+            continue
+        m = FM_FIELD.match(line)
+        if not m:
+            continue
+        k, raw = m.group(1), m.group(2).strip()
+        if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+            try:
+                val = json.loads(raw)
+            except Exception:
+                val = raw[1:-1]
+        elif len(raw) >= 2 and raw[0] == "'" and raw[-1] == "'":
+            val = raw[1:-1]
+        else:
+            val = raw
+        fields[k] = str(val)
+    return fields
+
+
+def derived_keys(rel: Path, layout: str, own: dict[str, str], config: dict) -> dict[str, str]:
+    """Derives Opensource theme page fields from the page's own front matter."""
+    out: dict[str, str] = {}
+    title = own.get("title", "").strip()
+    subtitle = own.get("subtitle", "").strip()
+    description = own.get("description", "").strip()
+    category = own.get("category", "").strip()
+    rel_posix = rel.as_posix()
+
+    if layout != "index":
+        out["eyebrow"] = category.replace("-", " ").title() if category else "Documentation"
+        out["headline"] = title or "rousseau-agent"
+        out["lead"] = subtitle or description
+        if layout == "page" and title:
+            out["crumb_label"] = title
+        docs_repo = config.get("all", {}).get("docs_repo_url", "")
+        if docs_repo and layout == "page":
+            out["edit_url"] = f"{docs_repo}/edit/main/content/{rel_posix}"
+            out["issue_url"] = f"{docs_repo}/issues/new?title={quote('Docs: ' + rel_posix)}"
+    return out
+
+
+def keys_for(rel: Path, layout: str, own: dict[str, str], config: dict) -> dict[str, str]:
     locale, below = page_locale(rel, config)
     merged: dict[str, str] = {}
+    merged.update(derived_keys(rel, layout, own, config))
     merged.update(config.get("all", {}))
     merged.update(config.get("locale", {}).get(locale, {}))
+    merged.update(config.get("layout", {}).get(layout, {}).get("default", {}))
     merged.update(config.get("layout", {}).get(layout, {}).get(locale, {}))
     for entry in config.get("paths", []):
         if any(fnmatch.fnmatch(below, pattern) for pattern in entry["match"]):
@@ -117,7 +178,8 @@ def sync(content: Path, config: dict, check: bool) -> list[Path]:
         text = page.read_text(encoding="utf-8")
         match = LAYOUT.search(text)
         layout = match.group(1).strip() if match else "page"
-        new = rewrite(text, keys_for(page.relative_to(content), layout, config))
+        own = parse_own_frontmatter(text)
+        new = rewrite(text, keys_for(page.relative_to(content), layout, own, config))
         if new != text:
             stale.append(page)
             if not check:

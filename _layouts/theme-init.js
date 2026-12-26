@@ -1,6 +1,11 @@
-/* SPDX-License-Identifier: MIT */
-/* Runs before first paint: drops `no-js` and restores a saved colour mode,
-   so a page opened in Light or Dark never flashes the system palette. */
+/*!
+ * Runs before first paint (loaded synchronously in <head>) so the stored
+ * theme is applied without a flash of the wrong palette.
+ *
+ * Only an explicit user choice is stamped onto <html>. When no choice has
+ * been stored the attribute is deliberately left off, so the stylesheet's
+ * `prefers-color-scheme` block decides and the page follows the OS.
+ */
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
@@ -8,9 +13,8 @@
     var saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') {
       root.setAttribute('data-theme', saved);
-      root.setAttribute('data-theme-mode', saved);
     }
-  } catch (error) {
-    /* Storage can be unavailable; the system preference remains usable. */
+  } catch (e) {
+    /* Private browsing or blocked storage: fall back to the OS preference. */
   }
 })();
