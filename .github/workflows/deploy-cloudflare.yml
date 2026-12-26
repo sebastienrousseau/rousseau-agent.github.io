@@ -81,3 +81,27 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: ${{ env.WRANGLER_VERSION }}
           command: deploy --env=production
+
+      - name: Notify IndexNow of published URLs
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          from pathlib import Path
+          key = "7e4a9c2f8b1d4e60a3f5c9b2d8e1f4a7"
+          urls = re.findall(r"<loc>([^<]+)</loc>", Path("public/sitemap.xml").read_text(encoding="utf-8"))
+          payload = json.dumps({
+              "host": "rousseau-agent.com",
+              "key": key,
+              "keyLocation": f"https://rousseau-agent.com/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print(f"IndexNow submitted {len(urls)} URLs -> HTTP {resp.status}")
+          PY
