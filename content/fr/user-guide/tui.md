@@ -206,14 +206,12 @@ label_made_with: "Construit avec Static Site Generator"
 
 ```mermaid
 flowchart TB
-    subgraph TUI["Bubble Tea Terminal Interface (rousseau chat · Alt-Screen)"]
-        direction TB
-        H["<div class='gc gc-wide'><span class='gi gi-blue ico-layout'></span><span class='gt'><b>Header Bar</b><small>Active session ID · Provider · Model · Running Cost</small></span></div>"]:::ingress
-        V["<div class='gc gc-wide'><span class='gi gi-amber ico-term'></span><span class='gt'><b>Scrollable Viewport (PgUp / PgDn)</b><small>Turn history · Markdown · Tool approvals · Stream preview</small></span></div>"]:::control
-        I["<div class='gc gc-wide'><span class='gi gi-green ico-code'></span><span class='gt'><b>Input Textarea (Enter send · Ctrl+C quit)</b><small>Multi-line prompt composer · Grows dynamically</small></span></div>"]:::security
-        S["<div class='gc gc-wide'><span class='gi gi-slate ico-heart'></span><span class='gt'><b>Status Footer</b><small>idle · spinner · streaming · tool approval · error</small></span></div>"]:::storage
-        H --> V --> I --> S
-    end
+    H["<div class='gc gc-wide'><span class='gi gi-blue ico-layout'></span><span class='gt'><b>Header Bar</b><small>Active session ID · Provider · Model · Running Cost</small></span></div>"]:::ingress
+    V["<div class='gc gc-wide'><span class='gi gi-amber ico-term'></span><span class='gt'><b>Scrollable Viewport (PgUp / PgDn)</b><small>Turn history · Markdown · Tool approvals · Stream preview</small></span></div>"]:::control
+    I["<div class='gc gc-wide'><span class='gi gi-green ico-code'></span><span class='gt'><b>Input Textarea (Enter send · Ctrl+C quit)</b><small>Multi-line prompt composer · Grows dynamically</small></span></div>"]:::security
+    S["<div class='gc gc-wide'><span class='gi gi-slate ico-heart'></span><span class='gt'><b>Status Footer</b><small>idle · spinner · streaming · tool approval · error</small></span></div>"]:::storage
+
+    H --> V --> I --> S
 
     classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
     classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E

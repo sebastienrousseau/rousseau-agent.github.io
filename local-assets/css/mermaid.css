@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT
  * Google-Cloud-Architecture-grade MermaidJS styling for rousseau-agent.com.
- * Golden-ratio spacing (phi = 1.618), tinted semantic architectural zones,
- * elevated service cards with crisp vector SVG icon tiles, zero text clipping,
- * sequence phase bands, state-machine styling, and WCAG AA/AAA contrast in
- * both light and dark modes.
+ * Consistent generous scale matching /user-guide/tui/ (44px icon tiles,
+ * 16px titles, 13.5px specs), golden-ratio spacing (phi = 1.618),
+ * tinted parent pre.mermaid canvas, zero dashed borders, clean borderless
+ * architectural zone bands, and WCAG AA/AAA contrast in light and dark modes.
  */
 
 /* =========================================================================
@@ -12,9 +12,9 @@
 .gc {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 20px 12px 14px;
-  min-width: 248px;
+  gap: 16px;
+  padding: 14px 22px 14px 16px;
+  min-width: 256px;
   text-align: left;
   box-sizing: border-box;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -23,31 +23,31 @@
 }
 
 .gc-wide {
-  min-width: 296px;
+  min-width: 310px;
 }
 
 .gc-compact {
-  min-width: 216px;
-  padding: 11px 16px 11px 12px;
+  min-width: 230px;
+  padding: 13px 18px 13px 14px;
 }
 
 .gi {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  box-shadow: 0 2px 6px rgb(28 28 30 / 18%);
+  box-shadow: 0 2px 8px rgb(28 28 30 / 16%);
 }
 
 .gi svg,
 pre.mermaid > svg .node .gi svg {
-  width: 20px !important;
-  height: 20px !important;
-  max-width: 20px !important;
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
   display: block;
   margin: 0 !important;
   overflow: visible;
@@ -57,7 +57,7 @@ pre.mermaid > svg .node .gi svg {
 pre.mermaid > svg .node .gi svg path {
   fill: none !important;
   stroke: #FFFFFF !important;
-  stroke-width: 2.1 !important;
+  stroke-width: 2.15 !important;
   stroke-linecap: round !important;
   stroke-linejoin: round !important;
 }
@@ -74,45 +74,52 @@ pre.mermaid > svg .node .gi svg path {
 .gt {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .gt b {
   display: block;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: #111317;
 }
 
 .gt small {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 450;
   line-height: 1.45;
   color: #4A4E54;
 }
 
 /* =========================================================================
- * 2. Diagram Canvas Frame (Golden-ratio padding: 2.25rem / 1.75rem)
+ * 2. Tinted Parent Diagram Canvas (pre.mermaid — no nested outer box!)
  * ========================================================================= */
 pre.mermaid {
-  background: var(--bg, #FFFFFF) !important;
-  border: 1px solid var(--line-soft, #DDD8CE) !important;
-  border-radius: 16px !important;
-  padding: 2.25rem 1.75rem !important;
+  background: #F4F7FB !important;
+  border: 1px solid #DDE5F0 !important;
+  border-radius: 18px !important;
+  padding: 2.5rem 2rem !important;
   margin: 2.25rem auto !important;
   width: 100% !important;
   max-width: 100% !important;
   overflow-x: auto;
   text-align: center;
-  box-shadow: 0 4px 20px rgb(28 28 30 / 6%);
+  box-shadow: 0 4px 20px rgb(28 28 30 / 5%);
   color: var(--ink, #1C1C1E);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.45;
 }
+
+/* Semantic parent container background tints (assigned by mermaid-init.js) */
+pre.mermaid.mermaid-warm   { background: #FFF7ED !important; border-color: #F6DFC2 !important; }
+pre.mermaid.mermaid-blue   { background: #F1F6FE !important; border-color: #D7E5FC !important; }
+pre.mermaid.mermaid-green  { background: #F0FAF3 !important; border-color: #D2ECDB !important; }
+pre.mermaid.mermaid-purple { background: #F8F3FE !important; border-color: #E6D5FA !important; }
+pre.mermaid.mermaid-slate  { background: #F3F5F8 !important; border-color: #DDE3EA !important; }
 
 pre.mermaid::before,
 pre.mermaid::after,
@@ -143,9 +150,9 @@ pre.mermaid > svg .node polygon {
   fill: #FFFFFF;
   stroke: #5F6368;
   stroke-width: 1.75px;
-  rx: 12px;
-  ry: 12px;
-  filter: drop-shadow(0 3px 8px rgb(28 28 30 / 8%));
+  rx: 14px;
+  ry: 14px;
+  filter: drop-shadow(0 3px 10px rgb(28 28 30 / 8%));
 }
 
 pre.mermaid > svg .node.ingress rect,
@@ -197,15 +204,15 @@ pre.mermaid > svg .node.decision polygon {
 }
 
 /* =========================================================================
- * 4. Tinted Architectural Zone Containers (GCP-Style Subgraphs)
+ * 4. Borderless Soft-Tinted Architectural Zone Bands (Zero dashed lines!)
  * ========================================================================= */
 pre.mermaid > svg .cluster rect {
-  fill: #F5F7FA !important;
-  stroke: #B0BEC5 !important;
-  stroke-width: 1.5px !important;
-  stroke-dasharray: 6 4;
-  rx: 14px;
-  ry: 14px;
+  fill: rgb(255 255 255 / 55%) !important;
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-dasharray: none !important;
+  rx: 16px;
+  ry: 16px;
 }
 
 pre.mermaid > svg .cluster[id*="Edge"] rect,
@@ -214,17 +221,14 @@ pre.mermaid > svg .cluster[id*="Inbound"] rect,
 pre.mermaid > svg .cluster[id*="Before"] rect,
 pre.mermaid > svg .cluster[id*="Entry"] rect,
 pre.mermaid > svg .cluster[id*="Voice"] rect {
-  fill: #EFF5FF !important;
-  stroke: #4285F4 !important;
+  fill: #E6F0FE !important;
 }
 
 pre.mermaid > svg .cluster[id*="Control"] rect,
 pre.mermaid > svg .cluster[id*="Podman"] rect,
 pre.mermaid > svg .cluster[id*="Host"] rect,
-pre.mermaid > svg .cluster[id*="Engine"] rect,
-pre.mermaid > svg .cluster[id*="TUI"] rect {
-  fill: #FFF6EC !important;
-  stroke: #EA8600 !important;
+pre.mermaid > svg .cluster[id*="Engine"] rect {
+  fill: #FDEFE0 !important;
 }
 
 pre.mermaid > svg .cluster[id*="Security"] rect,
@@ -233,30 +237,27 @@ pre.mermaid > svg .cluster[id*="Daemon"] rect,
 pre.mermaid > svg .cluster[id*="Core"] rect,
 pre.mermaid > svg .cluster[id*="After"] rect,
 pre.mermaid > svg .cluster[id*="GateZone"] rect {
-  fill: #EEF9F1 !important;
-  stroke: #1E8E3E !important;
+  fill: #E4F5E9 !important;
 }
 
 pre.mermaid > svg .cluster[id*="Intelligence"] rect,
 pre.mermaid > svg .cluster[id*="Cloud"] rect,
 pre.mermaid > svg .cluster[id*="Outbound"] rect {
-  fill: #F7F0FF !important;
-  stroke: #9334E6 !important;
+  fill: #F1E6FD !important;
 }
 
 pre.mermaid > svg .cluster[id*="Data"] rect,
 pre.mermaid > svg .cluster[id*="External"] rect,
 pre.mermaid > svg .cluster[id*="Local"] rect,
 pre.mermaid > svg .cluster[id*="Adapters"] rect {
-  fill: #F3F5F8 !important;
-  stroke: #607D8B !important;
+  fill: #E8EDF3 !important;
 }
 
 pre.mermaid > svg .cluster-label span,
 pre.mermaid > svg .cluster-label p,
 pre.mermaid > svg .cluster-label div {
   font-weight: 700 !important;
-  font-size: 13.5px !important;
+  font-size: 14.5px !important;
   letter-spacing: 0.015em;
   color: #1F242D !important;
   fill: #1F242D !important;
@@ -264,12 +265,12 @@ pre.mermaid > svg .cluster-label div {
 }
 
 /* =========================================================================
- * 5. Edges, Arrowheads & Edge Labels (Keep ~~~ invisible edges hidden!)
+ * 5. Edges, Arrowheads & Edge Labels
  * ========================================================================= */
 pre.mermaid > svg .edgePath .path:not(.edge-thickness-invisible),
 pre.mermaid > svg .flowchart-link:not(.edge-thickness-invisible) {
   stroke: #546E7A !important;
-  stroke-width: 2px !important;
+  stroke-width: 2.2px !important;
 }
 
 pre.mermaid > svg .edge-thickness-invisible,
@@ -298,20 +299,20 @@ pre.mermaid > svg .edgeLabel span.edgeLabel:not(:empty) {
   color: #263238 !important;
   border: 1px solid #CFD8DC;
   border-radius: 999px;
-  font-size: 12px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
-  padding: 2px 10px !important;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+  padding: 3px 12px !important;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 6%);
 }
 
 /* =========================================================================
  * 6. State Diagrams (agent-loop.md stateDiagram-v2)
  * ========================================================================= */
 pre.mermaid > svg .statediagram-state rect.basic {
-  rx: 10px;
-  ry: 10px;
+  rx: 12px;
+  ry: 12px;
   stroke-width: 2px !important;
-  filter: drop-shadow(0 2px 6px rgb(28 28 30 / 8%));
+  filter: drop-shadow(0 3px 8px rgb(28 28 30 / 8%));
 }
 
 pre.mermaid > svg g.stateGroup text,
@@ -319,33 +320,28 @@ pre.mermaid > svg .statediagram-state .nodeLabel {
   color: #1C1C1E !important;
   fill: #1C1C1E !important;
   font-weight: 600;
-  padding: 6px 12px;
+  font-size: 15px !important;
+  padding: 6px 14px;
 }
 
 pre.mermaid > svg .statediagram-cluster rect.outer {
-  fill: #EEF9F1 !important;
-  stroke: #1E8E3E !important;
-  stroke-width: 1.5px !important;
-  stroke-dasharray: 6 4;
-  rx: 14px;
-  ry: 14px;
-}
-
-pre.mermaid > svg .statediagram-cluster rect.inner {
-  fill: #F6FBF7 !important;
+  fill: #E4F5E9 !important;
   stroke: none !important;
+  stroke-dasharray: none !important;
+  rx: 16px;
+  ry: 16px;
 }
 
-pre.mermaid > svg .statediagram-state.stIngress rect.basic  { fill: #E8F0FE !important; stroke: #1A73E8 !important; }
-pre.mermaid > svg .statediagram-state.stControl rect.basic  { fill: #FFF3E0 !important; stroke: #E37400 !important; }
-pre.mermaid > svg .statediagram-state.stSecurity rect.basic { fill: #E6F4EA !important; stroke: #1E8E3E !important; }
-pre.mermaid > svg .statediagram-state.stAi rect.basic       { fill: #F3E8FD !important; stroke: #8430CE !important; }
-pre.mermaid > svg .statediagram-state.stStorage rect.basic  { fill: #ECEFF1 !important; stroke: #546E7A !important; }
-pre.mermaid > svg .statediagram-state.stAlert rect.basic    { fill: #FCE8E6 !important; stroke: #D93025 !important; }
+pre.mermaid > svg .statediagram-state.stIngress rect.basic  { fill: #FFFFFF !important; stroke: #1A73E8 !important; }
+pre.mermaid > svg .statediagram-state.stControl rect.basic  { fill: #FFFFFF !important; stroke: #E37400 !important; }
+pre.mermaid > svg .statediagram-state.stSecurity rect.basic { fill: #FFFFFF !important; stroke: #1E8E3E !important; }
+pre.mermaid > svg .statediagram-state.stAi rect.basic       { fill: #FFFFFF !important; stroke: #8430CE !important; }
+pre.mermaid > svg .statediagram-state.stStorage rect.basic  { fill: #FFFFFF !important; stroke: #546E7A !important; }
+pre.mermaid > svg .statediagram-state.stAlert rect.basic    { fill: #FFF5F5 !important; stroke: #D93025 !important; }
 
 pre.mermaid > svg .transition {
   stroke: #546E7A !important;
-  stroke-width: 2px !important;
+  stroke-width: 2.2px !important;
 }
 
 pre.mermaid > svg .state-start,
@@ -358,22 +354,22 @@ pre.mermaid > svg .state-end {
  * 7. Sequence Diagrams (concepts.md, transports/discord.md)
  * ========================================================================= */
 pre.mermaid > svg .actor {
-  fill: #EFF5FF !important;
+  fill: #FFFFFF !important;
   stroke: #1A73E8 !important;
   stroke-width: 2px !important;
-  rx: 10px;
-  ry: 10px;
-  filter: drop-shadow(0 2px 6px rgb(28 28 30 / 8%));
+  rx: 12px;
+  ry: 12px;
+  filter: drop-shadow(0 3px 8px rgb(28 28 30 / 8%));
 }
 
-pre.mermaid > svg .actor.actor-role-1 { fill: #EFF5FF !important; stroke: #1A73E8 !important; }
-pre.mermaid > svg .actor.actor-role-2 { fill: #EEF9F1 !important; stroke: #1E8E3E !important; }
-pre.mermaid > svg .actor.actor-role-3 { fill: #F7F0FF !important; stroke: #8430CE !important; }
+pre.mermaid > svg .actor.actor-role-1 { fill: #FFFFFF !important; stroke: #1A73E8 !important; }
+pre.mermaid > svg .actor.actor-role-2 { fill: #FFFFFF !important; stroke: #1E8E3E !important; }
+pre.mermaid > svg .actor.actor-role-3 { fill: #FFFFFF !important; stroke: #8430CE !important; }
 
 pre.mermaid > svg text.actor > tspan {
   fill: #111317 !important;
   font-weight: 700 !important;
-  font-size: 14px !important;
+  font-size: 14.5px !important;
 }
 
 pre.mermaid > svg .messageText,
@@ -390,10 +386,15 @@ pre.mermaid > svg .sequenceNumber {
   font-weight: 700 !important;
 }
 
-pre.mermaid > svg .actor-line,
+pre.mermaid > svg .actor-line {
+  stroke: #B0BEC5 !important;
+  stroke-width: 1.5px !important;
+}
+
 pre.mermaid > svg .loopLine {
   stroke: #90A4AE !important;
-  stroke-dasharray: 4 4;
+  stroke-width: 1.5px !important;
+  stroke-dasharray: none !important;
 }
 
 pre.mermaid > svg .messageLine0,
@@ -406,77 +407,77 @@ pre.mermaid > svg .messageLine1 {
 pre.mermaid > svg .activation0,
 pre.mermaid > svg .activation1,
 pre.mermaid > svg .activation2 {
-  fill: #E8F0FE !important;
+  fill: #E6F0FE !important;
   stroke: #1A73E8 !important;
   stroke-width: 1.5px !important;
 }
 
 pre.mermaid > svg .note {
   fill: #FFFFFF !important;
-  stroke: #CFD8DC !important;
-  rx: 8px;
-  ry: 8px;
+  stroke: #DDE5F0 !important;
+  rx: 10px;
+  ry: 10px;
 }
 
 pre.mermaid > svg .labelBox {
   fill: #FFFFFF !important;
-  stroke: #78909C !important;
-  rx: 6px;
+  stroke: #CFD8DC !important;
+  rx: 8px;
 }
 
 /* =========================================================================
  * 8. Dark Mode Overrides ([data-theme="dark"] + OS prefers-color-scheme)
  * ========================================================================= */
-[data-theme="dark"] pre.mermaid {
-  background: #181A1F !important;
-  border-color: #32363F !important;
-  box-shadow: 0 4px 24px rgb(0 0 0 / 50%);
-}
+[data-theme="dark"] pre.mermaid { background: #161A22 !important; border-color: #2A3140 !important; box-shadow: 0 4px 24px rgb(0 0 0 / 50%); }
+[data-theme="dark"] pre.mermaid.mermaid-warm   { background: #201A14 !important; border-color: #3A2E22 !important; }
+[data-theme="dark"] pre.mermaid.mermaid-blue   { background: #141C2A !important; border-color: #25344E !important; }
+[data-theme="dark"] pre.mermaid.mermaid-green  { background: #131F19 !important; border-color: #233B2E !important; }
+[data-theme="dark"] pre.mermaid.mermaid-purple { background: #1C1626 !important; border-color: #332746 !important; }
+[data-theme="dark"] pre.mermaid.mermaid-slate  { background: #191C22 !important; border-color: #2E333E !important; }
 
 [data-theme="dark"] .gt b { color: #F4F5F7; }
 [data-theme="dark"] .gt small { color: #B8C0CC; }
 
 [data-theme="dark"] pre.mermaid > svg .node rect,
-[data-theme="dark"] pre.mermaid > svg .node polygon {
-  fill: #22252C;
-  stroke: #788296;
-}
-
+[data-theme="dark"] pre.mermaid > svg .node polygon { fill: #222630; stroke: #788296; }
 [data-theme="dark"] pre.mermaid > svg .node.ingress rect,
-[data-theme="dark"] pre.mermaid > svg .node.ingress polygon { fill: #1D2534 !important; stroke: #669DF6 !important; }
+[data-theme="dark"] pre.mermaid > svg .node.ingress polygon { fill: #1D2636 !important; stroke: #669DF6 !important; }
 [data-theme="dark"] pre.mermaid > svg .node.control rect,
-[data-theme="dark"] pre.mermaid > svg .node.control polygon { fill: #292118 !important; stroke: #F6AD55 !important; }
+[data-theme="dark"] pre.mermaid > svg .node.control polygon { fill: #2A2219 !important; stroke: #F6AD55 !important; }
 [data-theme="dark"] pre.mermaid > svg .node.security rect,
-[data-theme="dark"] pre.mermaid > svg .node.security polygon { fill: #172920 !important; stroke: #5BB974 !important; }
+[data-theme="dark"] pre.mermaid > svg .node.security polygon { fill: #172B21 !important; stroke: #5BB974 !important; }
 [data-theme="dark"] pre.mermaid > svg .node.ai rect,
-[data-theme="dark"] pre.mermaid > svg .node.ai polygon { fill: #251B33 !important; stroke: #C58AF9 !important; }
+[data-theme="dark"] pre.mermaid > svg .node.ai polygon { fill: #261C36 !important; stroke: #C58AF9 !important; }
 [data-theme="dark"] pre.mermaid > svg .node.storage rect,
-[data-theme="dark"] pre.mermaid > svg .node.storage polygon { fill: #22262C !important; stroke: #9AA0A6 !important; }
+[data-theme="dark"] pre.mermaid > svg .node.storage polygon { fill: #232730 !important; stroke: #9AA0A6 !important; }
 [data-theme="dark"] pre.mermaid > svg .node.alert rect,
 [data-theme="dark"] pre.mermaid > svg .node.alert polygon { fill: #361B1D !important; stroke: #F28B82 !important; }
 [data-theme="dark"] pre.mermaid > svg .node.decision polygon { fill: #2E2414 !important; stroke: #F6AD55 !important; }
 
-[data-theme="dark"] pre.mermaid > svg .cluster rect { fill: #1E2128 !important; stroke: #5F6368 !important; }
+[data-theme="dark"] pre.mermaid > svg .cluster rect { fill: rgb(255 255 255 / 4%) !important; stroke: none !important; }
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Edge"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Apple"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Inbound"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Before"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Entry"] rect,
-[data-theme="dark"] pre.mermaid > svg .cluster[id*="Voice"] rect { fill: #131E30 !important; stroke: #669DF6 !important; }
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="Voice"] rect { fill: #19263D !important; }
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Control"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Podman"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Host"] rect,
-[data-theme="dark"] pre.mermaid > svg .cluster[id*="Engine"] rect,
-[data-theme="dark"] pre.mermaid > svg .cluster[id*="TUI"] rect { fill: #261C12 !important; stroke: #F6AD55 !important; }
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="Engine"] rect { fill: #2D2216 !important; }
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Security"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Container"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Daemon"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Core"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="After"] rect,
-[data-theme="dark"] pre.mermaid > svg .cluster[id*="GateZone"] rect { fill: #11241A !important; stroke: #5BB974 !important; }
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="GateZone"] rect { fill: #152D20 !important; }
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Intelligence"] rect,
 [data-theme="dark"] pre.mermaid > svg .cluster[id*="Cloud"] rect,
-[data-theme="dark"] pre.mermaid > svg .cluster[id*="Outbound"] rect { fill: #20162E !important; stroke: #C58AF9 !important; }
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="Outbound"] rect { fill: #271B38 !important; }
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="Data"] rect,
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="External"] rect,
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="Local"] rect,
+[data-theme="dark"] pre.mermaid > svg .cluster[id*="Adapters"] rect { fill: #222630 !important; }
 
 [data-theme="dark"] pre.mermaid > svg .cluster-label span,
 [data-theme="dark"] pre.mermaid > svg .cluster-label p,
@@ -504,34 +505,38 @@ pre.mermaid > svg .labelBox {
 [data-theme="dark"] pre.mermaid > svg marker polygon { fill: #B8C0CC !important; stroke: #B8C0CC !important; }
 
 [data-theme="dark"] pre.mermaid > svg .edgeLabel span.edgeLabel:not(:empty) {
-  background-color: #22252C !important;
+  background-color: #222630 !important;
   color: #F4F5F7 !important;
   border-color: #454B57;
 }
 
-[data-theme="dark"] pre.mermaid > svg .note { fill: #22252C !important; stroke: #454B57 !important; }
-[data-theme="dark"] pre.mermaid > svg .actor.actor-role-1 { fill: #172B44 !important; stroke: #669DF6 !important; }
-[data-theme="dark"] pre.mermaid > svg .actor.actor-role-2 { fill: #142B1E !important; stroke: #5BB974 !important; }
-[data-theme="dark"] pre.mermaid > svg .actor.actor-role-3 { fill: #261B38 !important; stroke: #C58AF9 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-cluster rect.outer { fill: #11241A !important; stroke: #5BB974 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-cluster rect.inner { fill: #162B20 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-state.stIngress rect.basic  { fill: #172B44 !important; stroke: #669DF6 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-state.stControl rect.basic  { fill: #2B1F14 !important; stroke: #F6AD55 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-state.stSecurity rect.basic { fill: #142B1E !important; stroke: #5BB974 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-state.stAi rect.basic       { fill: #261B38 !important; stroke: #C58AF9 !important; }
-[data-theme="dark"] pre.mermaid > svg .statediagram-state.stStorage rect.basic  { fill: #22262C !important; stroke: #9AA0A6 !important; }
+[data-theme="dark"] pre.mermaid > svg .note { fill: #222630 !important; stroke: #3A4150 !important; }
+[data-theme="dark"] pre.mermaid > svg .actor.actor-role-1 { fill: #1D2636 !important; stroke: #669DF6 !important; }
+[data-theme="dark"] pre.mermaid > svg .actor.actor-role-2 { fill: #172B21 !important; stroke: #5BB974 !important; }
+[data-theme="dark"] pre.mermaid > svg .actor.actor-role-3 { fill: #261C36 !important; stroke: #C58AF9 !important; }
+[data-theme="dark"] pre.mermaid > svg .statediagram-state.stIngress rect.basic  { fill: #1D2636 !important; stroke: #669DF6 !important; }
+[data-theme="dark"] pre.mermaid > svg .statediagram-state.stControl rect.basic  { fill: #2A2219 !important; stroke: #F6AD55 !important; }
+[data-theme="dark"] pre.mermaid > svg .statediagram-state.stSecurity rect.basic { fill: #172B21 !important; stroke: #5BB974 !important; }
+[data-theme="dark"] pre.mermaid > svg .statediagram-state.stAi rect.basic       { fill: #261C36 !important; stroke: #C58AF9 !important; }
+[data-theme="dark"] pre.mermaid > svg .statediagram-state.stStorage rect.basic  { fill: #232730 !important; stroke: #9AA0A6 !important; }
 [data-theme="dark"] pre.mermaid > svg .statediagram-state.stAlert rect.basic    { fill: #361B1D !important; stroke: #F28B82 !important; }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) pre.mermaid { background: #181A1F !important; border-color: #32363F !important; }
+  html:not([data-theme="light"]) pre.mermaid { background: #161A22 !important; border-color: #2A3140 !important; }
+  html:not([data-theme="light"]) pre.mermaid.mermaid-warm   { background: #201A14 !important; border-color: #3A2E22 !important; }
+  html:not([data-theme="light"]) pre.mermaid.mermaid-blue   { background: #141C2A !important; border-color: #25344E !important; }
+  html:not([data-theme="light"]) pre.mermaid.mermaid-green  { background: #131F19 !important; border-color: #233B2E !important; }
+  html:not([data-theme="light"]) pre.mermaid.mermaid-purple { background: #1C1626 !important; border-color: #332746 !important; }
+  html:not([data-theme="light"]) pre.mermaid.mermaid-slate  { background: #191C22 !important; border-color: #2E333E !important; }
   html:not([data-theme="light"]) .gt b { color: #F4F5F7; }
   html:not([data-theme="light"]) .gt small { color: #B8C0CC; }
-  html:not([data-theme="light"]) pre.mermaid > svg .node.ingress rect { fill: #1D2534 !important; stroke: #669DF6 !important; }
-  html:not([data-theme="light"]) pre.mermaid > svg .node.control rect { fill: #292118 !important; stroke: #F6AD55 !important; }
-  html:not([data-theme="light"]) pre.mermaid > svg .node.security rect { fill: #172920 !important; stroke: #5BB974 !important; }
-  html:not([data-theme="light"]) pre.mermaid > svg .node.ai rect { fill: #251B33 !important; stroke: #C58AF9 !important; }
-  html:not([data-theme="light"]) pre.mermaid > svg .node.storage rect { fill: #22262C !important; stroke: #9AA0A6 !important; }
+  html:not([data-theme="light"]) pre.mermaid > svg .node.ingress rect { fill: #1D2636 !important; stroke: #669DF6 !important; }
+  html:not([data-theme="light"]) pre.mermaid > svg .node.control rect { fill: #2A2219 !important; stroke: #F6AD55 !important; }
+  html:not([data-theme="light"]) pre.mermaid > svg .node.security rect { fill: #172B21 !important; stroke: #5BB974 !important; }
+  html:not([data-theme="light"]) pre.mermaid > svg .node.ai rect { fill: #261C36 !important; stroke: #C58AF9 !important; }
+  html:not([data-theme="light"]) pre.mermaid > svg .node.storage rect { fill: #232730 !important; stroke: #9AA0A6 !important; }
   html:not([data-theme="light"]) pre.mermaid > svg .node.alert rect { fill: #361B1D !important; stroke: #F28B82 !important; }
+  html:not([data-theme="light"]) pre.mermaid > svg .cluster rect { fill: rgb(255 255 255 / 4%) !important; stroke: none !important; }
   html:not([data-theme="light"]) pre.mermaid > svg .cluster-label span,
   html:not([data-theme="light"]) pre.mermaid > svg .nodeLabel,
   html:not([data-theme="light"]) pre.mermaid > svg text.actor > tspan,
@@ -542,7 +547,7 @@ pre.mermaid > svg .labelBox {
   html:not([data-theme="light"]) pre.mermaid > svg .messageLine0,
   html:not([data-theme="light"]) pre.mermaid > svg .messageLine1 { stroke: #B8C0CC !important; }
   html:not([data-theme="light"]) pre.mermaid > svg .edgeLabel span.edgeLabel:not(:empty) {
-    background-color: #22252C !important;
+    background-color: #222630 !important;
     color: #F4F5F7 !important;
     border-color: #454B57;
   }

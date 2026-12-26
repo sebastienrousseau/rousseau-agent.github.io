@@ -190,32 +190,32 @@ fr_current: ""
 flowchart TB
     subgraph Edge["1 · Operator & Chat Ingress"]
         direction LR
-        CLI["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>CLI & Bubble Tea TUI</b><small>chat · setup · doctor · evidence · mcp · cron</small></span></div>"]:::ingress
-        Adapters["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>9 Chat Transports</b><small>WhatsApp · Signal · Telegram · Matrix · Slack<br/>Discord · iMessage · Email · SMS</small></span></div>"]:::ingress
+        CLI["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>CLI & Bubble Tea TUI</b><small>chat · setup · doctor<br/>evidence · mcp · cron</small></span></div>"]:::ingress
+        Adapters["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>9 Chat Transports</b><small>WhatsApp · Signal · Telegram<br/>Matrix · Slack · Discord · iMessage</small></span></div>"]:::ingress
     end
 
     subgraph Control["2 · Routing & Governed Control Plane"]
         direction LR
-        Router["<div class='gc'><span class='gi gi-amber ico-route'></span><span class='gt'><b>Router & Turn Supervisor</b><small>Allowlist · 10r/1m Rate Limit · pause / steer / cancel</small></span></div>"]:::control
-        Agent["<div class='gc'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>Agent Turn Loop</b><small>Single O(1) FTS5 Recall · Compression · Daily Budget</small></span></div>"]:::control
+        Router["<div class='gc'><span class='gi gi-amber ico-route'></span><span class='gt'><b>Router & Supervisor</b><small>Allowlist · 10r/1m Limit<br/>pause / steer / cancel</small></span></div>"]:::control
+        Agent["<div class='gc'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>Agent Turn Loop</b><small>Single O(1) FTS5 Recall<br/>Compression · Daily Budget</small></span></div>"]:::control
     end
 
     subgraph Security["3 · Fail-Closed Policy & Formal Verification"]
         direction LR
-        Policy["<div class='gc'><span class='gi gi-green ico-shield'></span><span class='gt'><b>OPA · Approver · Toolgate</b><small>RBAC · Multi-Party Approvals · Redacting slog</small></span></div>"]:::security
-        Tools["<div class='gc'><span class='gi gi-green ico-proof'></span><span class='gt'><b>Sandbox & 51 Lean 4 Proofs</b><small>nsjail 3.4 / gVisor · 7 Pillars · 96.55% Coverage</small></span></div>"]:::security
+        Policy["<div class='gc'><span class='gi gi-green ico-shield'></span><span class='gt'><b>OPA · Approver · Toolgate</b><small>RBAC · Multi-Party Approvals<br/>Redacting slog</small></span></div>"]:::security
+        Tools["<div class='gc'><span class='gi gi-green ico-proof'></span><span class='gt'><b>Sandbox & 51 Lean Proofs</b><small>nsjail 3.4 / gVisor<br/>7 Pillars · 96.55% Coverage</small></span></div>"]:::security
     end
 
     subgraph Intelligence["4 · Model-Agnostic LLM Layer"]
         direction LR
-        CloudLLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>Cloud LLM APIs (TLS 1.3)</b><small>Anthropic · AWS Bedrock · Vertex AI · OpenAI</small></span></div>"]:::ai
-        LocalLLM["<div class='gc'><span class='gi gi-purple ico-server'></span><span class='gt'><b>Local & Semantic Routing</b><small>Ollama · claudecli · Semantic Router (53.3% savings)</small></span></div>"]:::ai
+        CloudLLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>Cloud LLM APIs (TLS 1.3)</b><small>Anthropic · AWS Bedrock<br/>Vertex AI · OpenAI</small></span></div>"]:::ai
+        LocalLLM["<div class='gc'><span class='gi gi-purple ico-server'></span><span class='gt'><b>Local & Semantic Routing</b><small>Ollama · claudecli<br/>Semantic Router (53.3% savings)</small></span></div>"]:::ai
     end
 
     subgraph Data["5 · Persistence & Compliance Evidence"]
         direction LR
-        Store["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>Append-Only Schema-v2 Store</b><small>SQLite (1 fsync/turn) · Postgres · Cron Leases</small></span></div>"]:::storage
-        Audit["<div class='gc'><span class='gi gi-teal ico-audit'></span><span class='gt'><b>HMAC-SHA256 Audit & Evidence</b><small>EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001</small></span></div>"]:::storage
+        Store["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>Schema-v2 Message Store</b><small>Append-only SQLite (1 fsync)<br/>Postgres · Cron Leases</small></span></div>"]:::storage
+        Audit["<div class='gc'><span class='gi gi-teal ico-audit'></span><span class='gt'><b>HMAC-SHA256 Audit & Packs</b><small>EU AI Act · DORA · HIPAA<br/>SOC 2 · ISO 27001</small></span></div>"]:::storage
     end
 
     CLI --> Router

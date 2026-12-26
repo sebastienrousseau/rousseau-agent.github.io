@@ -11,7 +11,20 @@
   if (!blocks.length) return;
 
   blocks.forEach(function (el) {
-    el.dataset.mermaidSrc = el.textContent || "";
+    var src = el.textContent || "";
+    el.dataset.mermaidSrc = src;
+    /* Apply semantic background tint directly on parent pre.mermaid container */
+    if (src.indexOf("Header Bar") !== -1 || src.indexOf("Podman Quadlet") !== -1) {
+      el.classList.add("mermaid-warm");
+    } else if (src.indexOf("Rootless Podman Boundary") !== -1 || src.indexOf("stateDiagram-v2") !== -1) {
+      el.classList.add("mermaid-green");
+    } else if (src.indexOf("Managed Cloud LLM") !== -1 || src.indexOf("LLMCompressor") !== -1) {
+      el.classList.add("mermaid-purple");
+    } else if (src.indexOf("sequenceDiagram") !== -1 || src.indexOf("Apple iMessage") !== -1 || src.indexOf("MCP 2026") !== -1) {
+      el.classList.add("mermaid-blue");
+    } else {
+      el.classList.add("mermaid-slate");
+    }
   });
 
   var SVG_NS = "http://www.w3.org/2000/svg";
@@ -105,8 +118,8 @@
       var w = parseFloat(rect.getAttribute("width") || "0");
       var h = parseFloat(rect.getAttribute("height") || "0");
       if (!w || !h) return;
-      var padX = 28;
-      var padY = 12;
+      var padX = 34;
+      var padY = 16;
       rect.setAttribute("x", String(x - padX / 2));
       rect.setAttribute("y", String(y - padY / 2));
       rect.setAttribute("width", String(w + padX));
@@ -191,7 +204,7 @@
     if (dark) {
       return {
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-        fontSize: "15px",
+        fontSize: "16px",
         primaryColor: "#22252C",
         primaryTextColor: "#F4F5F7",
         primaryBorderColor: "#669DF6",
@@ -245,8 +258,8 @@
       svg.removeAttribute("width");
       svg.style.width = "100%";
       svg.style.height = "auto";
-      if (vbW > 0 && vbW < 480) {
-        svg.style.maxWidth = Math.max(Math.round(vbW * 1.25), 560) + "px";
+      if (vbW > 0 && vbW < 520) {
+        svg.style.maxWidth = Math.max(Math.round(vbW * 1.2), 580) + "px";
       } else {
         svg.style.maxWidth = "100%";
       }
