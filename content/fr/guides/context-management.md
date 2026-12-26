@@ -243,35 +243,38 @@ Défini comme `defaultSummaryPrompt` dans `internal/agent/compressor.go`. Surcha
 Une session de 68 messages, `trigger_messages: 60`, `keep_recent: 8` :
 
 ```mermaid
-flowchart TD
+flowchart TB
     subgraph Before["1 · Active Session Window (68 Messages)"]
         direction LR
-        B1["<b>msg[0..59] · Older Turns</b><br/><small>60 messages approaching context budget</small>"]:::ingress
-        B2["<b>msg[60..67] · Recent Tail</b><br/><small>8 most recent turns kept verbatim</small>"]:::control
+        B1["<div class='gc'><span class='gi gi-blue ico-layers'></span><span class='gt'><b>msg[0..59] · Older Turns</b><small>60 messages approaching context budget</small></span></div>"]:::ingress
+        B2["<div class='gc'><span class='gi gi-amber ico-chat'></span><span class='gt'><b>msg[60..67] · Recent Tail</b><small>8 most recent turns kept verbatim</small></span></div>"]:::control
     end
 
     subgraph Engine["2 · LLMCompressor.Compress"]
         direction LR
-        Sum["<b>Structured Summarisation</b><br/><small>Folds older turns into synthetic prefix</small>"]:::ai
-        Keep["<b>Append-Only Schema-v2 Store</b><br/><small>Original 60 messages preserved intact</small>"]:::storage
+        Sum["<div class='gc'><span class='gi gi-purple ico-cpu'></span><span class='gt'><b>Structured Summarisation</b><small>Folds older turns into synthetic prefix</small></span></div>"]:::ai
+        Keep["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>Append-Only Schema-v2 Store</b><small>Original 60 messages preserved intact</small></span></div>"]:::storage
     end
 
     subgraph After["3 · Compressed Prompt Window (9 Messages)"]
         direction LR
-        A1["<b>msg[0] · Compressed Summary</b><br/><small>Pinned CacheableMessages prefix</small>"]:::security
-        A2["<b>msg[1..8] · Verbatim Tail</b><br/><small>Full fidelity for active tool loop</small>"]:::control
+        A1["<div class='gc'><span class='gi gi-green ico-shield'></span><span class='gt'><b>msg[0] · Compressed Summary</b><small>Pinned CacheableMessages prefix</small></span></div>"]:::security
+        A2["<div class='gc'><span class='gi gi-amber ico-check'></span><span class='gt'><b>msg[1..8] · Verbatim Tail</b><small>Full fidelity for active tool loop</small></span></div>"]:::control
     end
 
-    B1 --> Sum --> A1 --> A2
+    B1 -->|"compress"| Sum
     B1 -.->|"audit retention"| Keep
-    B2 --> A2
+    Sum --> A1
+    B2 -->|"preserved"| A2
+    A1 --> A2
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 ## Le marqueur

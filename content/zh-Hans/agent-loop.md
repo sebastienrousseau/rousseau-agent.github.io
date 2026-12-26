@@ -197,30 +197,72 @@ fr_current: ""
 `Agent.Turn` 函数定义在 `internal/agent/agent.go` 中。用文字描述，一次 turn 做了如下事情：
 
 ```mermaid
-flowchart TD
-    Start["<b>Turn(ctx, session)</b><br/><small>Entry per user message</small>"]:::ingress --> Guard{"Session empty?"}
-    Guard -->|"yes"| ErrEmpty["<b>ErrEmptySession</b><br/><small>Fail fast</small>"]:::alert
-    Guard -->|"no"| Recall["<b>Single O(1) Context Prep</b><br/><small>FTS5 Recall · Skills Load · Compressor</small>"]:::control
-    Recall --> Budget{"Daily per-sender<br/>budget OK?"}
-    Budget -->|"exceeded"| ErrBudget["<b>ErrBudgetExceeded</b><br/><small>Fail closed</small>"]:::alert
-    Budget -->|"within limit"| Iter["<b>Build LLM Request</b><br/><small>System · Messages · ToolDefs · Cache Hint</small>"]:::control
-    Iter --> Call["<b>provider.Complete(ctx, req)</b><br/><small>Semantic Router + Circuit Breaker</small>"]:::ai
-    Call --> Append["<b>session.Append(resp.Message)</b>"]:::storage
-    Append --> Stop{"resp.StopReason"}
-    Stop -->|"StopEndTurn"| Save["<b>Schema-v2 Save + HMAC Audit</b><br/><small>1 fsync/turn · Redacted slog</small>"]:::storage --> Done["<b>Return Governed Reply</b>"]:::security
-    Stop -->|"StopToolUse"| Policy{"OPA + Approver<br/>+ Toolgate"}
-    Policy -->|"denied"| Deny["<b>Tool Denial Recorded</b><br/><small>Logged as tool.denied</small>"]:::alert --> NextIter
-    Policy -->|"approved"| Exec["<b>Sandboxed Tool Execution</b><br/><small>Bounded Parallel Read-Only · nsjail / gVisor</small>"]:::security --> NextIter
-    NextIter{"Iterations <<br/>MaxIterations?"}
-    NextIter -->|"yes"| Iter
-    NextIter -->|"no"| ErrLoop["<b>ErrMaxIterations / ErrToolLoop</b>"]:::alert
+stateDiagram-v2
+    [*] --> TurnStart: User message arrives
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    state "Turn(ctx, session)" as TurnStart
+    state "Single O(1) Context Prep (FTS5 · Skills · Compressor)" as ContextPrep
+    state "Build LLM Request (System · Tools · Cache)" as BuildReq
+    state "provider.Complete (Semantic Router · Breaker)" as LLMCall
+    state "session.Append(resp.Message)" as AppendMsg
+    state "OPA + Approver + Toolgate (Fail-Closed)" as PolicyEval
+    state "Sandboxed Tool Execution (nsjail / gVisor)" as ToolExec
+    state "Tool Denial Recorded (tool.denied)" as ToolDeny
+    state "Schema-v2 Save + HMAC Audit (1 fsync)" as PersistTurn
+    state "Return Governed Reply" as Done
+    state "ErrEmptySession (Fail Fast)" as ErrEmpty
+    state "ErrBudgetExceeded (Fail Closed)" as ErrBudget
+    state "ErrMaxIterations / ErrToolLoop" as ErrLoop
+
+    state empty_check <<choice>>
+    state budget_check <<choice>>
+    state stop_reason <<choice>>
+    state policy_gate <<choice>>
+    state iter_check <<choice>>
+
+    TurnStart --> empty_check
+    empty_check --> ErrEmpty: session empty
+    empty_check --> ContextPrep: valid session
+
+    ContextPrep --> budget_check
+    budget_check --> ErrBudget: budget exceeded
+    budget_check --> BuildReq: within daily limit
+
+    BuildReq --> LLMCall
+    LLMCall --> AppendMsg
+    AppendMsg --> stop_reason
+
+    stop_reason --> PersistTurn: StopEndTurn
+    stop_reason --> PolicyEval: StopToolUse
+
+    PolicyEval --> policy_gate
+    policy_gate --> ToolExec: approved
+    policy_gate --> ToolDeny: denied
+
+    ToolExec --> iter_check
+    ToolDeny --> iter_check
+    iter_check --> BuildReq: under MaxIterations
+    iter_check --> ErrLoop: max iterations / loop
+
+    PersistTurn --> Done
+    Done --> [*]
+    ErrEmpty --> [*]
+    ErrBudget --> [*]
+    ErrLoop --> [*]
+
+    classDef stIngress fill:#E8F0FE,stroke:#1A73E8,color:#1C1C1E
+    classDef stControl fill:#FFF3E0,stroke:#E37400,color:#1C1C1E
+    classDef stSecurity fill:#E6F4EA,stroke:#1E8E3E,color:#1C1C1E
+    classDef stAi fill:#F3E8FD,stroke:#8430CE,color:#1C1C1E
+    classDef stStorage fill:#ECEFF1,stroke:#546E7A,color:#1C1C1E
+    classDef stAlert fill:#FCE8E6,stroke:#D93025,color:#1C1C1E
+
+    class TurnStart stIngress
+    class ContextPrep,BuildReq stControl
+    class LLMCall stAi
+    class PolicyEval,ToolExec,Done stSecurity
+    class AppendMsg,PersistTurn stStorage
+    class ErrEmpty,ErrBudget,ErrLoop,ToolDeny stAlert
 ```
 
 ### 背压与取消

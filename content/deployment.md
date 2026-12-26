@@ -190,27 +190,33 @@ fr_current: ""
 
 ```mermaid
 flowchart TB
-    Systemd["<b>systemd --user</b><br/><small>Podman Quadlet Unit (.container)</small>"]:::ingress
-
-    subgraph Podman["Rootless Podman Runtime (UID 1000 keep-id · Network=pasta)"]
-        Bin["<b>Static rousseau Binary</b><br/><small>CGO_ENABLED=0 · 25.2 MB lite / 80 MB full</small>"]:::control
-        Harden["<b>Kernel & Filesystem Hardening</b><br/><small>ReadOnly=true · DropCapability=all · Seccomp</small>"]:::security
-        Health["<b>Health & Ephemeral Scratch</b><br/><small>/tmp 64 MB tmpfs · /readyz File Heartbeat</small>"]:::storage
+    subgraph Entry["1 · Host Service Supervisor"]
+        Systemd["<div class='gc gc-wide'><span class='gi gi-blue ico-cpu'></span><span class='gt'><b>systemd --user</b><small>Podman Quadlet Unit (.container)</small></span></div>"]:::ingress
     end
 
-    Mounts["<b>SELinux Bind Mounts (:Z)</b><br/><small>/workspace · ~/.local/share/rousseau</small>"]:::storage
+    subgraph Podman["2 · Rootless Podman Runtime (UID 1000 keep-id · Network=pasta)"]
+        direction TB
+        Bin["<div class='gc gc-wide'><span class='gi gi-amber ico-box'></span><span class='gt'><b>Static rousseau Binary</b><small>CGO_ENABLED=0 · 25.2 MB lite / 80 MB full</small></span></div>"]:::control
+        Harden["<div class='gc gc-compact'><span class='gi gi-green ico-shield'></span><span class='gt'><b>Kernel & FS Hardening</b><small>ReadOnly=true · DropCap=all · Seccomp</small></span></div>"]:::security
+        Health["<div class='gc gc-compact'><span class='gi gi-teal ico-heart'></span><span class='gt'><b>Health & Ephemeral Scratch</b><small>/tmp 64 MB tmpfs · /readyz Heartbeat</small></span></div>"]:::storage
+        Bin --- Harden
+        Bin --- Health
+    end
 
-    Systemd --> Bin
-    Bin --- Harden
-    Bin --- Health
-    Bin --> Mounts
+    subgraph Data["3 · Scoped SELinux Bind Mounts (:Z)"]
+        Mounts["<div class='gc gc-wide'><span class='gi gi-slate ico-disk'></span><span class='gt'><b>Host Persistent Volumes</b><small>/workspace · ~/.local/share/rousseau</small></span></div>"]:::storage
+    end
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    Systemd -->|"supervises"| Bin
+    Bin -->|"scoped RW"| Mounts
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 ## Reference posture

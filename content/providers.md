@@ -188,37 +188,39 @@ fr_current: ""
 
 ```mermaid
 flowchart TB
-    subgraph Control["Routing & Resilience Control Plane"]
+    subgraph Control["1 · Routing & Resilience Control Plane"]
         direction LR
-        Loop["<b>Agent Turn Loop</b><br/><small>agent.Provider & StructuredCompleter</small>"]:::control
-        Router["<b>Semantic Model Router</b><br/><small>53.3% savings · Circuit Breaker · Backoff</small>"]:::security
+        Loop["<div class='gc'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>Agent Turn Loop</b><small>agent.Provider & StructuredCompleter</small></span></div>"]:::control
+        Router["<div class='gc'><span class='gi gi-green ico-route'></span><span class='gt'><b>Semantic Model Router</b><small>53.3% savings · Circuit Breaker · Backoff</small></span></div>"]:::security
+        Loop --> Router
     end
 
-    subgraph Cloud["Managed Cloud LLM APIs (TLS 1.3)"]
-        P1["<b>Anthropic API</b><br/><small>Prompt Caching</small>"]:::ai
-        P2["<b>AWS Bedrock</b><br/><small>IAM / STS Auth</small>"]:::ai
-        P3["<b>Google Vertex AI</b><br/><small>ADC / Service Account</small>"]:::ai
-        P4["<b>OpenAI-Compatible</b><br/><small>OpenAI · OpenRouter</small>"]:::ai
+    subgraph Cloud["2 · Managed Cloud LLM APIs (TLS 1.3)"]
+        direction LR
+        P1["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>Anthropic API</b><small>Prompt Caching · Claude 4.x</small></span></div>"]:::ai
+        P2["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>AWS Bedrock</b><small>IAM / STS Auth · Enterprise VPC</small></span></div>"]:::ai
+        P3["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>Google Vertex AI</b><small>ADC / Service Account · GCP</small></span></div>"]:::ai
+        P4["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>OpenAI-Compatible</b><small>OpenAI · OpenRouter · vLLM</small></span></div>"]:::ai
         P1 ~~~ P3
         P2 ~~~ P4
     end
 
-    subgraph Local["Local & Air-Gapped Inference"]
+    subgraph Local["3 · Local & Air-Gapped Inference"]
         direction LR
-        P5["<b>claudecli</b><br/><small>Local Subprocess</small>"]:::storage
-        P6["<b>Ollama / vLLM</b><br/><small>Zero External Egress</small>"]:::storage
+        P5["<div class='gc'><span class='gi gi-slate ico-term'></span><span class='gt'><b>claudecli</b><small>Local Subprocess Provider</small></span></div>"]:::storage
+        P6["<div class='gc'><span class='gi gi-teal ico-server'></span><span class='gt'><b>Ollama / vLLM</b><small>Zero External Network Egress</small></span></div>"]:::storage
     end
 
-    Loop --> Router
-    Router --> Cloud
-    Router --> Local
+    Router -->|"cloud APIs (TLS 1.3)"| Cloud
+    Router -.->|"local / zero egress"| Local
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 ## The Provider interface

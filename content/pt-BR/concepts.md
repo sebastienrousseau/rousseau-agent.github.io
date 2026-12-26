@@ -190,51 +190,52 @@ fr_current: ""
 flowchart TB
     subgraph Edge["1 · Operator & Chat Ingress"]
         direction LR
-        CLI["<b>CLI & Bubble Tea TUI</b><br/><small>chat · setup · doctor · evidence · mcp · cron</small>"]:::ingress
-        Adapters["<b>9 Chat Transports</b><br/><small>WhatsApp · Signal · Telegram · Matrix · Slack<br/>Discord · iMessage · Email · SMS</small>"]:::ingress
+        CLI["<div class='gc'><span class='gi gi-blue ico-term'></span><span class='gt'><b>CLI & Bubble Tea TUI</b><small>chat · setup · doctor · evidence · mcp · cron</small></span></div>"]:::ingress
+        Adapters["<div class='gc'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>9 Chat Transports</b><small>WhatsApp · Signal · Telegram · Matrix · Slack<br/>Discord · iMessage · Email · SMS</small></span></div>"]:::ingress
     end
 
     subgraph Control["2 · Routing & Governed Control Plane"]
         direction LR
-        Router["<b>Router & Per-Sender Supervisor</b><br/><small>Allowlist · 10r/1m Rate Limit · pause / steer / cancel</small>"]:::control
-        Agent["<b>Agent Turn Loop (agent.Agent)</b><br/><small>Single O(1) FTS5 Recall · Compression · Daily Budget</small>"]:::control
+        Router["<div class='gc'><span class='gi gi-amber ico-route'></span><span class='gt'><b>Router & Turn Supervisor</b><small>Allowlist · 10r/1m Rate Limit · pause / steer / cancel</small></span></div>"]:::control
+        Agent["<div class='gc'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>Agent Turn Loop</b><small>Single O(1) FTS5 Recall · Compression · Daily Budget</small></span></div>"]:::control
     end
 
     subgraph Security["3 · Fail-Closed Policy & Formal Verification"]
         direction LR
-        Policy["<b>OPA · Approver · Toolgate</b><br/><small>RBAC · Multi-Party Approvals · Redacting slog</small>"]:::security
-        Tools["<b>Sandboxed Tools & 51 Lean 4 Proofs</b><br/><small>nsjail 3.4 / gVisor · 7 Pillars · 96.55% Coverage</small>"]:::security
+        Policy["<div class='gc'><span class='gi gi-green ico-shield'></span><span class='gt'><b>OPA · Approver · Toolgate</b><small>RBAC · Multi-Party Approvals · Redacting slog</small></span></div>"]:::security
+        Tools["<div class='gc'><span class='gi gi-green ico-proof'></span><span class='gt'><b>Sandbox & 51 Lean 4 Proofs</b><small>nsjail 3.4 / gVisor · 7 Pillars · 96.55% Coverage</small></span></div>"]:::security
     end
 
     subgraph Intelligence["4 · Model-Agnostic LLM Layer"]
         direction LR
-        CloudLLM["<b>Cloud LLM APIs (TLS 1.3)</b><br/><small>Anthropic · AWS Bedrock · Vertex AI · OpenAI</small>"]:::ai
-        LocalLLM["<b>Local & Semantic Routing</b><br/><small>Ollama · claudecli · Semantic Router (53.3% savings)</small>"]:::ai
+        CloudLLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>Cloud LLM APIs (TLS 1.3)</b><small>Anthropic · AWS Bedrock · Vertex AI · OpenAI</small></span></div>"]:::ai
+        LocalLLM["<div class='gc'><span class='gi gi-purple ico-server'></span><span class='gt'><b>Local & Semantic Routing</b><small>Ollama · claudecli · Semantic Router (53.3% savings)</small></span></div>"]:::ai
     end
 
     subgraph Data["5 · Persistence & Compliance Evidence"]
         direction LR
-        Store["<b>Append-Only Schema-v2 Store</b><br/><small>SQLite (1 fsync/turn) · Postgres · Cron Leases</small>"]:::storage
-        Audit["<b>HMAC-SHA256 Audit & Evidence</b><br/><small>EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001</small>"]:::storage
+        Store["<div class='gc'><span class='gi gi-slate ico-db'></span><span class='gt'><b>Append-Only Schema-v2 Store</b><small>SQLite (1 fsync/turn) · Postgres · Cron Leases</small></span></div>"]:::storage
+        Audit["<div class='gc'><span class='gi gi-teal ico-audit'></span><span class='gt'><b>HMAC-SHA256 Audit & Evidence</b><small>EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001</small></span></div>"]:::storage
     end
 
     CLI --> Router
     Adapters -->|"E2EE / TLS"| Router
     Router --> Agent
-    Agent <-->|"fail-closed"| Policy
+    Agent -->|"fail-closed"| Policy
     Policy -->|"approved"| Tools
-    Agent <-->|"TLS 1.3"| CloudLLM
-    Agent <-->|"local / routed"| LocalLLM
-    Agent --> Store
-    Store --> Audit
-    Tools -.->|"invariants"| Store
+    Policy -.->|"TLS 1.3"| CloudLLM
+    Tools -.->|"local / routed"| LocalLLM
+    CloudLLM -->|"turn output"| Store
+    LocalLLM -->|"turn output"| Store
+    Store -->|"HMAC chain"| Audit
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 O pacote `agent` depende apenas de interfaces expostas por `tools`, de seus próprios tipos `Provider` e da biblioteca padrão. Providers, stores e transportes concretos dependem de `agent` — nunca o contrário.

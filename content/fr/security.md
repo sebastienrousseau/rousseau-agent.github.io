@@ -206,39 +206,44 @@ label_made_with: "Construit avec Static Site Generator"
 
 ```mermaid
 flowchart TB
-    User["<b>Chat Transport Users</b><br/><small>WhatsApp · Signal · Slack · Discord · Matrix · Telegram · iMessage</small>"]:::ingress
-
-    subgraph Container["Rootless Podman Boundary (ReadOnly · DropCap=all · UID 1000 · Seccomp)"]
-        Transport["<b>Transport Adapter</b><br/><small>Zero inbound HTTP surface</small>"]:::ingress
-        Router["<b>Router + Allowlist</b><br/><small>Rate Limit · Daily USD Budget</small>"]:::control
-        Agent["<b>Governed Agent Loop</b><br/><small>Per-sender Turn Supervisor</small>"]:::control
-        Gate["<b>Fail-Closed Policy Gate</b><br/><small>OPA · Pattern Approver · Toolgate</small>"]:::security
-        Sandbox["<b>Isolated Tool Execution</b><br/><small>nsjail 3.4 · gVisor runsc</small>"]:::security
-        Audit["<b>Tamper-Evident Ledger</b><br/><small>Schema-v2 HMAC-SHA256 · Redacted slog</small>"]:::storage
+    subgraph Edge["1 · Untrusted Chat Ingress (E2EE / TLS Only)"]
+        User["<div class='gc gc-wide'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>Chat Transport Users</b><small>WhatsApp · Signal · Slack · Discord · Matrix · Telegram · iMessage</small></span></div>"]:::ingress
     end
 
-    subgraph External["Controlled Egress & Mounted Volumes"]
+    subgraph Container["2 · Rootless Podman Boundary (ReadOnly · DropCap=all · UID 1000 · Seccomp)"]
+        direction TB
+        Transport["<div class='gc'><span class='gi gi-blue ico-plug'></span><span class='gt'><b>Transport Adapter</b><small>Zero inbound HTTP ports</small></span></div>"]:::ingress
+        Router["<div class='gc'><span class='gi gi-amber ico-route'></span><span class='gt'><b>Router + Allowlist</b><small>Rate Limit · Daily USD Budget</small></span></div>"]:::control
+        Agent["<div class='gc'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>Governed Agent Loop</b><small>Per-sender Turn Supervisor</small></span></div>"]:::control
+        Gate["<div class='gc'><span class='gi gi-green ico-shield'></span><span class='gt'><b>Fail-Closed Policy Gate</b><small>OPA · Pattern Approver · Toolgate</small></span></div>"]:::security
+        Sandbox["<div class='gc'><span class='gi gi-green ico-lock'></span><span class='gt'><b>Isolated Tool Execution</b><small>nsjail 3.4 · gVisor runsc</small></span></div>"]:::security
+        Audit["<div class='gc'><span class='gi gi-teal ico-audit'></span><span class='gt'><b>Tamper-Evident Ledger</b><small>Schema-v2 HMAC-SHA256 · Redacted slog</small></span></div>"]:::storage
+
+        Transport --> Router
+        Router --> Agent
+        Agent <-->|"pre-exec check"| Gate
+        Gate -->|"approved"| Sandbox
+        Agent --> Audit
+    end
+
+    subgraph External["3 · Controlled Outbound Egress & Scoped Volumes"]
         direction LR
-        LLM["<b>6 LLM Providers</b><br/><small>Outbound TLS 1.2/1.3 only</small>"]:::ai
-        Vol["<b>SELinux Mounts (:Z) & SIEM</b><br/><small>/workspace · ~/.local/share/rousseau · Splunk / OTLP</small>"]:::storage
+        LLM["<div class='gc'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>6 LLM Providers</b><small>Outbound TLS 1.2 / 1.3 only</small></span></div>"]:::ai
+        Vol["<div class='gc'><span class='gi gi-slate ico-disk'></span><span class='gt'><b>SELinux Mounts (:Z) & SIEM</b><small>/workspace · sessions.db · Splunk / OTLP</small></span></div>"]:::storage
     end
 
     User -->|"E2EE / TLS"| Transport
-    Transport --> Router
-    Router --> Agent
-    Agent <-->|"pre-exec check"| Gate
-    Gate -->|"approved"| Sandbox
-    Agent --> Audit
-    Agent -->|"TLS 1.3"| LLM
     Sandbox -->|"scoped RW"| Vol
+    Agent -->|"TLS 1.3"| LLM
     Audit -.->|"signed evidence"| Vol
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 Tout ce qui se trouve dans le cadre du conteneur est sous contrôle de rousseau. L'entrée depuis le transport de chat arrive déjà chiffrée E2EE (WhatsApp) ou en TLS (Slack, Discord, Matrix, Telegram, Email, SMS). La sortie vers le fournisseur LLM est en TLS. Les bind mounts sont le seul accès du daemon au système de fichiers hôte.

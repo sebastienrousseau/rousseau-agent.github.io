@@ -328,21 +328,35 @@ Volume=%h/.local/share/rousseau:/home/rousseau/.local/share/rousseau:rw,Z
 当语音消息到达时，标准解析器返回 `SkipEmptyText`（无文本内容）。`Dispatch` 会针对音频消息专门检测此情况——若配置了 `Transcriber`——按下列路径处理：
 
 ```mermaid
-flowchart TD
-    In["<b>Inbound WhatsApp Voice Note</b><br/><small>E2EE via whatsmeow</small>"]:::ingress --> DL["<b>Downloader.Download</b><br/><small>Encrypted media bytes + mimetype</small>"]:::control
-    DL --> TR["<b>Local whisper.cpp Transcriber</b><br/><small>Zero audio leaves your perimeter</small>"]:::ai
-    TR --> Text["<b>handleTextMessage</b><br/><small>Transcript injected as Body</small>"]:::control
-    Text --> Allow{"JID on<br/>allowlist?"}
-    Allow -->|"no"| Drop["<b>Rejected & Logged</b><br/><small>router.transport.rejected</small>"]:::alert
-    Allow -->|"yes"| Turn["<b>Per-Sender Supervisor</b><br/><small>OPA · Sandbox · Governed Turn</small>"]:::security
-    Turn --> Reply["<b>E2EE WhatsApp Reply</b><br/><small>Audit logged in Schema-v2 store</small>"]:::storage
+flowchart TB
+    subgraph Voice["1 · Local Zero-Egress Voice Pipeline"]
+        direction TB
+        In["<div class='gc gc-wide'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>Inbound WhatsApp Voice Note</b><small>E2EE delivery via whatsmeow</small></span></div>"]:::ingress
+        DL["<div class='gc gc-wide'><span class='gi gi-amber ico-disk'></span><span class='gt'><b>Downloader.Download</b><small>Encrypted media bytes + mimetype</small></span></div>"]:::control
+        TR["<div class='gc gc-wide'><span class='gi gi-purple ico-mic'></span><span class='gt'><b>Local whisper.cpp Transcriber</b><small>Zero audio leaves your perimeter</small></span></div>"]:::ai
+        In --> DL --> TR
+    end
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    subgraph GateZone["2 · Allowlist & Governed Turn"]
+        direction TB
+        Allow{"JID on allowlist?"}:::decision
+        Drop["<div class='gc gc-compact'><span class='gi gi-red ico-alert'></span><span class='gt'><b>Rejected & Logged</b><small>router.transport.rejected</small></span></div>"]:::alert
+        Turn["<div class='gc gc-compact'><span class='gi gi-green ico-shield'></span><span class='gt'><b>Per-Sender Supervisor</b><small>OPA · Sandbox · Governed Turn</small></span></div>"]:::security
+        Reply["<div class='gc gc-wide'><span class='gi gi-teal ico-check'></span><span class='gt'><b>E2EE WhatsApp Reply</b><small>Persisted in Schema-v2 store</small></span></div>"]:::storage
+
+        Allow -->|"no"| Drop
+        Allow -->|"yes"| Turn --> Reply
+    end
+
+    TR -->|"transcript body"| Allow
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 若未配置转录器，守护进程会记录 `whatsapp.audio_ignored reason=transcriber_not_configured` 并丢弃消息。语音消息不会触发"静默"回复——空入站产生空出站。

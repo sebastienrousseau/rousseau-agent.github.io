@@ -189,22 +189,23 @@ fr_current: ""
 `rousseau chat` 打开一个带三个区域的 Bubble Tea TUI：
 
 ```mermaid
-flowchart TD
-    subgraph TUI["Bubble Tea Terminal Interface (rousseau chat)"]
-        H["<b>Header Bar</b><br/><small>Active session ID · Provider · Model · Cost</small>"]:::ingress
-        V["<b>Scrollable Viewport</b><br/><small>Turn history · Markdown · Tool approvals · Stream preview</small>"]:::control
-        I["<b>Input Textarea</b><br/><small>Multi-line prompt composer · Enter send · Ctrl+C cancel</small>"]:::security
-        S["<b>Status Footer</b><br/><small>idle · spinner · streaming · tool approval · error</small>"]:::storage
+flowchart TB
+    subgraph TUI["Bubble Tea Terminal Interface (rousseau chat · Alt-Screen)"]
+        direction TB
+        H["<div class='gc gc-wide'><span class='gi gi-blue ico-layout'></span><span class='gt'><b>Header Bar</b><small>Active session ID · Provider · Model · Running Cost</small></span></div>"]:::ingress
+        V["<div class='gc gc-wide'><span class='gi gi-amber ico-term'></span><span class='gt'><b>Scrollable Viewport (PgUp / PgDn)</b><small>Turn history · Markdown · Tool approvals · Stream preview</small></span></div>"]:::control
+        I["<div class='gc gc-wide'><span class='gi gi-green ico-code'></span><span class='gt'><b>Input Textarea (Enter send · Ctrl+C quit)</b><small>Multi-line prompt composer · Grows dynamically</small></span></div>"]:::security
+        S["<div class='gc gc-wide'><span class='gi gi-slate ico-heart'></span><span class='gt'><b>Status Footer</b><small>idle · spinner · streaming · tool approval · error</small></span></div>"]:::storage
+        H --> V --> I --> S
     end
 
-    H --> V --> I --> S
-
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 在 Bubble Tea 的 alt-screen 模式下运行 —— TUI 接管终端缓冲区并在退出时恢复。

@@ -193,31 +193,32 @@ rousseau は BlueBubbles の HTTP エンドポイントのみを使用します 
 ## アーキテクチャ
 
 ```mermaid
-flowchart TD
+flowchart TB
     subgraph Apple["1 · Apple Perimeter"]
-        ID["<b>Apple iMessage Network</b><br/><small>End-to-end encrypted delivery</small>"]:::ingress
+        ID["<div class='gc gc-wide'><span class='gi gi-blue ico-chat'></span><span class='gt'><b>Apple iMessage Network</b><small>End-to-end encrypted delivery</small></span></div>"]:::ingress
     end
 
     subgraph Host["2 · Operator macOS Host"]
-        BB["<b>BlueBubbles Server</b><br/><small>Local HTTP bridge on macOS</small>"]:::control
+        BB["<div class='gc gc-wide'><span class='gi gi-amber ico-server'></span><span class='gt'><b>BlueBubbles Server</b><small>Local HTTP bridge running on macOS</small></span></div>"]:::control
     end
 
     subgraph Daemon["3 · rousseau-agent Daemon (Linux / macOS)"]
         direction LR
-        AD["<b>iMessage Adapter</b><br/><small>Outbound HTTP polling · Zero public ports</small>"]:::security
-        AG["<b>Governed Agent Loop</b><br/><small>Allowlist · OPA · Sandbox · Audit Chain</small>"]:::ai
+        AD["<div class='gc'><span class='gi gi-green ico-plug'></span><span class='gt'><b>iMessage Adapter</b><small>Outbound HTTP poll · Zero public ports</small></span></div>"]:::security
+        AG["<div class='gc'><span class='gi gi-purple ico-cpu'></span><span class='gt'><b>Governed Agent Loop</b><small>Allowlist · OPA · Sandbox · Audit Chain</small></span></div>"]:::ai
+        AD <--> AG
     end
 
     ID <-->|"iMessage E2EE"| BB
     BB <-->|"Local TLS / HTTP Poll"| AD
-    AD <--> AG
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 macOS ホストは BlueBubbles を実行し、iMessage にサインインしたままにしておきます。rousseau は BlueBubbles の `/api/v1/message` エンドポイントを設定されたペースでポーリングし、新規到着分をハンドラーに転送します。

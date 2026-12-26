@@ -286,27 +286,40 @@ La Gateway est à état :
 
 ```mermaid
 sequenceDiagram
-    participant C as rousseau<br/>Discord Adapter
-    participant G as Discord<br/>Gateway v10
-    participant A as Governed Agent<br/>OPA + Sandbox
+    autonumber
+    participant C as rousseau Discord Adapter
+    participant G as Discord Gateway v10
+    participant A as Governed Agent & OPA
 
-    C->>G: WebSocket Connect (TLS 1.3)
-    G-->>C: HELLO (heartbeat_interval)
-    C->>G: IDENTIFY (bot token + intents)
-    G-->>C: READY (session_id, user)
-
-    loop Keepalive Heartbeat
-        C->>G: HEARTBEAT
-        G-->>C: HEARTBEAT_ACK
+    rect rgb(239, 245, 255)
+        Note over C,G: 1 · WebSocket Handshake & Identify
+        C->>+G: WebSocket Connect (TLS 1.3)
+        G-->>C: HELLO (heartbeat_interval)
+        C->>G: IDENTIFY (bot token + intents)
+        G-->>-C: READY (session_id, user)
     end
 
-    G-->>C: MESSAGE_CREATE (allowlisted guild/user)
-    C->>A: Router.Handle (per-sender supervisor + budget)
-    A-->>C: Governed reply + HMAC audit entry
-    C->>G: HTTPS POST channel/thread reply
+    rect rgb(243, 245, 248)
+        Note over C,G: 2 · Keepalive Heartbeat Loop
+        loop Every heartbeat_interval
+            C->>G: HEARTBEAT (last_seq)
+            G-->>C: HEARTBEAT_ACK
+        end
+    end
 
-    G-->>C: Disconnect (code 4009 session timeout)
-    C->>G: Jittered Exponential Backoff -> RESUME
+    rect rgb(238, 249, 241)
+        Note over C,A: 3 · Allowlisted Message Turn
+        G-->>+C: MESSAGE_CREATE (allowlisted guild / user)
+        C->>+A: Router.Handle (per-sender supervisor + budget)
+        A-->>-C: Governed reply + HMAC audit entry
+        C->>-G: HTTPS POST channel / thread reply
+    end
+
+    rect rgb(255, 246, 236)
+        Note over C,G: 4 · Resilient Reconnect
+        G-->>C: Disconnect (code 4009 session timeout)
+        C->>G: Jittered Exponential Backoff -> RESUME
+    end
 ```
 
 Le client suit `heartbeat_ack`. Si un ack est manqué, la socket se ferme et le processus se termine — systemd ou le runtime de conteneur redémarre.

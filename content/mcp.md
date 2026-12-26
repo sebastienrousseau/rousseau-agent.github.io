@@ -190,30 +190,32 @@ fr_current: ""
 
 ```mermaid
 flowchart TB
-    subgraph Inbound["Inbound · rousseau as MCP 2026-07-28 Server"]
-        Clients["<b>External MCP Hosts</b><br/><small>Claude Desktop · IDEs · CLI Clients</small>"]:::ingress
-        Server["<b>rousseau mcp Server</b><br/><small>JSON-RPC 2.0 · stdio & Streamable HTTP</small>"]:::control
-        Gate["<b>Fail-Closed Governance</b><br/><small>OPA Policy · Toolgate · Sandbox</small>"]:::security
-        Builtins["<b>Built-In Tools & Workspace</b><br/><small>read · write · edit · grep · bash</small>"]:::storage
-        Clients -->|"JSON-RPC 2.0"| Server
-        Server --> Gate
-        Gate --> Builtins
+    subgraph Inbound["1 · Inbound — rousseau as MCP 2026-07-28 Server"]
+        direction TB
+        Clients["<div class='gc gc-wide'><span class='gi gi-blue ico-plug'></span><span class='gt'><b>External MCP Hosts</b><small>Claude Desktop · IDEs · CLI Clients</small></span></div>"]:::ingress
+        Server["<div class='gc gc-wide'><span class='gi gi-amber ico-server'></span><span class='gt'><b>rousseau mcp Server</b><small>JSON-RPC 2.0 · stdio & Streamable HTTP</small></span></div>"]:::control
+        Gate["<div class='gc gc-wide'><span class='gi gi-green ico-shield'></span><span class='gt'><b>Fail-Closed Governance</b><small>OPA Policy · Toolgate · Sandbox</small></span></div>"]:::security
+        Builtins["<div class='gc gc-wide'><span class='gi gi-slate ico-term'></span><span class='gt'><b>Built-In Tools & Workspace</b><small>read · write · edit · grep · bash</small></span></div>"]:::storage
+        Clients -->|"JSON-RPC 2.0"| Server --> Gate --> Builtins
     end
 
-    subgraph Outbound["Outbound · rousseau as MCP Client"]
-        Agent["<b>rousseau Agent Turn Loop</b><br/><small>mcp.clients.* configuration</small>"]:::control
-        Auth["<b>OAuth 2.1 PKCE</b><br/><small>0600 Encrypted Token Store</small>"]:::security
-        Ext["<b>External MCP Tool Servers</b><br/><small>Streamable HTTP · Tool Annotations</small>"]:::ai
-        Agent --> Auth
-        Auth -->|"HTTPS"| Ext
+    subgraph Outbound["2 · Outbound — rousseau as MCP Client"]
+        direction TB
+        Agent["<div class='gc gc-wide'><span class='gi gi-amber ico-cpu'></span><span class='gt'><b>rousseau Agent Turn Loop</b><small>mcp.clients.* configuration</small></span></div>"]:::control
+        Auth["<div class='gc gc-wide'><span class='gi gi-green ico-key'></span><span class='gt'><b>OAuth 2.1 PKCE Auth</b><small>0600 Encrypted Token Store</small></span></div>"]:::security
+        Ext["<div class='gc gc-wide'><span class='gi gi-purple ico-cloud'></span><span class='gt'><b>External MCP Tool Servers</b><small>Streamable HTTP · Tool Annotations</small></span></div>"]:::ai
+        Agent --> Auth -->|"HTTPS"| Ext
     end
 
-    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2.5px,color:#1C1C1E
-    classDef control fill:#FFFFFF,stroke:#D97706,stroke-width:2.5px,color:#1C1C1E
-    classDef security fill:#FFFFFF,stroke:#188038,stroke-width:2.5px,color:#1C1C1E
-    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2.5px,color:#1C1C1E
-    classDef storage fill:#FFFFFF,stroke:#455A64,stroke-width:2.5px,color:#1C1C1E
-    classDef alert fill:#FCE8E6,stroke:#C5221F,stroke-width:2.5px,color:#1C1C1E
+    Builtins ~~~ Agent
+
+    classDef ingress fill:#FFFFFF,stroke:#1A73E8,stroke-width:2px,color:#1C1C1E
+    classDef control fill:#FFFFFF,stroke:#E37400,stroke-width:2px,color:#1C1C1E
+    classDef security fill:#FFFFFF,stroke:#1E8E3E,stroke-width:2px,color:#1C1C1E
+    classDef ai fill:#FFFFFF,stroke:#8430CE,stroke-width:2px,color:#1C1C1E
+    classDef storage fill:#FFFFFF,stroke:#546E7A,stroke-width:2px,color:#1C1C1E
+    classDef alert fill:#FFF5F5,stroke:#D93025,stroke-width:2px,color:#1C1C1E
+    classDef decision fill:#FEF7E0,stroke:#E37400,stroke-width:2px,color:#1C1C1E
 ```
 
 ## Wire format
