@@ -327,18 +327,15 @@ Volume=%h/.local/share/rousseau:/home/rousseau/.local/share/rousseau:rw,Z
 
 Wenn eine Sprachnachricht eintrifft, gibt der Standard-Resolver `SkipEmptyText` zurück (kein Text-Inhalt). `Dispatch` erkennt dies speziell für Audio-Nachrichten und – falls ein `Transcriber` konfiguriert ist – durchläuft folgenden Pfad:
 
-```
-Eingehende Audio-Nachricht
-  │
-  ├── Downloader.Download(ctx, audioMsg)
-  │     • bytes []byte, mimetype string, err error
-  │     • Loggt whatsapp.audio_downloaded bei Erfolg
-  │
-  ├── Transcriber.Transcribe(ctx, audio, mimetype)
-  │     • Gibt Klartext-Transkription zurück
-  │     • Loggt whatsapp.transcribed mit Dauer
-  │
-  └── Wiedereintritt in handleTextMessage mit der Transkription als `Body`
+```mermaid
+flowchart TD
+    In["Inbound WhatsApp Audio Message (E2EE via whatsmeow)"] --> DL["Downloader.Download(ctx, audioMsg)"]
+    DL -->|"bytes + mimetype · log whatsapp.audio_downloaded"| TR["Local whisper.cpp Transcriber.Transcribe"]
+    TR -->|"plain text · log whatsapp.transcribed"| Text["Re-enter handleTextMessage(Body = transcript)"]
+    Text --> Allow{"JID on allowlist?"}
+    Allow -->|"no"| Drop["Reject & log router.transport.rejected"]
+    Allow -->|"yes"| Turn["Per-Sender Supervisor -> Governed Agent Turn"]
+    Turn --> Reply["Deliver E2EE WhatsApp Reply"]
 ```
 
 Ist kein Transkribierer konfiguriert, loggt der Daemon `whatsapp.audio_ignored reason=transcriber_not_configured` und verwirft die Nachricht. Sprachnachrichten lösen nie eine "Stille"-Antwort aus – ein leerer Eingang erzeugt einen leeren Ausgang.

@@ -259,6 +259,19 @@ fr_current: ""
 </figure>
 
 
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    T["9 Chat Transports"] --> S["Per-Sender Supervisor (pause / steer / cancel)"]
+    S --> R["Rate Limit + Daily Budget"]
+    R --> A["Governed Agent Loop"]
+    A <--> P["6 LLM Providers + Semantic Router"]
+    A <--> G["Fail-Closed OPA + Toolgate + nsjail/gVisor"]
+    A --> D["Schema-v2 SQLite/Postgres + HMAC Audit"]
+    D --> E["rousseau evidence (EU AI Act · DORA · HIPAA · SOC 2 · ISO 27001)"]
+```
+
 ## Layered architecture
 
 ```

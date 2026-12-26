@@ -356,45 +356,24 @@ type RecallProvider interface {
 
 ## パッケージ依存関係グラフ
 
-```
-cmd/rousseau/               (entry point)
-    │
-    ▼
-internal/cli/               (Cobra command tree)
-    │
-    ├───▶ internal/config/  (Viper-driven config)
-    ├───▶ internal/agent/   (Turn loop, session, provider iface, approver, compressor)
-    │        │
-    │        └───▶ internal/tools/           (Tool iface + Registry)
-    │                    │
-    │                    └───▶ internal/tools/builtin/   (read, write, edit, grep, bash)
-    │
-    ├───▶ internal/llm/anthropic/  ─────┐
-    ├───▶ internal/llm/bedrock/    ─────┤
-    ├───▶ internal/llm/claudecli/  ─────┼─▶ implements agent.Provider
-    ├───▶ internal/llm/openai/     ─────┤
-    ├───▶ internal/llm/vertex/     ─────┘
-    │
-    ├───▶ internal/transport/           (Transport iface + Router)
-    │        │
-    │        ├───▶ whatsapp/    (whatsmeow)
-    │        ├───▶ slack/       (Socket Mode)
-    │        ├───▶ discord/     (Gateway v10)
-    │        ├───▶ telegram/    (Bot API)
-    │        ├───▶ matrix/      (Client-Server)
-    │        ├───▶ signal/      (signal-cli JSON-RPC)
-    │        ├───▶ email/       (IMAP + SMTP)
-    │        ├───▶ sms/         (Twilio / Vonage REST)
-    │        └───▶ imessage/    (BlueBubbles)
-    │
-    ├───▶ internal/cron/        (scheduled prompts)
-    ├───▶ internal/mcp/         (JSON-RPC 2.0 server)
-    ├───▶ internal/skills/      (agentskills.io loader)
-    ├───▶ internal/state/       (Store iface)
-    │        │
-    │        └───▶ internal/state/sqlite/   (WAL, FTS5)
-    │
-    └───▶ internal/tui/         (Bubble Tea model)
+```mermaid
+flowchart TB
+    CMD["cmd/rousseau (Entry Point)"] --> CLI["internal/cli (Cobra Commands & Setup Wizard)"]
+    CLI --> CFG["internal/config (YAML + Env Precedence)"]
+    CLI --> AGT["internal/agent (Turn Loop · Compressor · Decide · Budget)"]
+    CLI --> TRN["internal/transport (Router + 9 Chat Transports)"]
+    CLI --> MCP["internal/mcp (MCP 2026-07-28 Server & OAuth 2.1 Client)"]
+    CLI --> A2A["internal/a2a (A2A v1.0.1 + RFC 8785 JCS)"]
+    CLI --> CRON["internal/cron (Persistent SQLite/Postgres Leases)"]
+
+    AGT --> GOV["internal/agent/{opa,approval,rbac,subagent} + internal/toolgate"]
+    AGT --> TLS["internal/tools/{builtin,sandbox,fsguard,integrations}"]
+    AGT --> LLM["internal/llm/* (6 Providers: Anthropic · Bedrock · Vertex · OpenAI · Ollama · claudecli)"]
+    AGT --> ST["internal/state/{sqlite,postgres} (Append-Only Schema v2)"]
+    AGT --> OBS["internal/observability/{redact,audit_egress}"]
+
+    FORMAL["formal/ (51 Pure Lean 4.37.1 Theorems · 7 Pillars)"] -.->|"machine-checked invariants"| AGT
+    FORMAL -.->|"conformance tests"| ST
 ```
 
 ロードベアリング特性: `internal/agent` は標準ライブラリ、`internal/tools` (その狭いインターフェースを通じて)、および独自のサブパッケージにのみ依存します。すべてのプロバイダ、すべてのストア、すべてのトランスポートは `agent` に依存します — 逆はありません。

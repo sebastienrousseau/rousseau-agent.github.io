@@ -32,9 +32,14 @@ HL=$(ls public/highlight.*.css 2>/dev/null | head -1)
 echo "==> Slimming syntax-highlight spans to the styled scope names"
 python3 scripts/slim-highlight.py public
 
-echo "==> Copying local fonts to public/fonts/"
-mkdir -p public/fonts
+echo "==> Copying local fonts, CSS and JS assets to public/"
+mkdir -p public/fonts public/css public/js
 cp -u local-assets/fonts/* public/fonts/
+cp -u local-assets/css/* public/css/
+cp -u local-assets/js/* public/js/
+
+echo "==> Wiring MermaidJS diagrams on pages that contain fenced mermaid blocks"
+python3 scripts/inject-mermaid.py public
 
 echo "==> Installing service worker + manifest"
 cp local-assets/sw.js public/sw.js

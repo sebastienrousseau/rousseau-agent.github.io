@@ -268,23 +268,29 @@ Read Messages (1024) OR Send Messages (2048) OR Read Message History (65536) = 6
 
 El Gateway mantiene estado:
 
-```
-Cliente                       Discord Gateway
-  │
-  │   ────  Connect  ────▶
-  │   ◀── HELLO (heartbeat_interval)
-  │
-  │   ───── IDENTIFY (token, intents) ────▶
-  │   ◀── READY (session_id, user)
-  │
-  │   ─── Heartbeat cada N ms ─▶
-  │   ◀── HEARTBEAT_ACK
-  │
-  │   ◀── MESSAGE_CREATE (un usuario escribió)
-  │   ─── (rousseau procesa + envía respuesta con POST)
-  │
-  │   ◀── Disconnect (código 4009: sesión expirada)
-  │   ─── RESUME (session_id) o re-IDENTIFY
+```mermaid
+sequenceDiagram
+    participant C as rousseau (Discord Adapter)
+    participant G as Discord Gateway v10
+    participant A as Governed Agent Loop
+
+    C->>G: WebSocket Connect (TLS)
+    G-->>C: HELLO (heartbeat_interval)
+    C->>G: IDENTIFY (bot token + intents)
+    G-->>C: READY (session_id, user)
+
+    loop Every heartbeat_interval
+        C->>G: HEARTBEAT
+        G-->>C: HEARTBEAT_ACK
+    end
+
+    G-->>C: MESSAGE_CREATE (allowlisted guild/user)
+    C->>A: Router.Handle (per-sender supervisor + OPA)
+    A-->>C: Governed reply text
+    C->>G: HTTPS POST channel reply
+
+    G-->>C: Disconnect (code 4009 session timeout)
+    C->>G: Jittered Backoff -> RESUME (session_id) or re-IDENTIFY
 ```
 
 El cliente rastrea `heartbeat_ack`. Si se pierde un ACK, el socket se cierra y el proceso termina; systemd o el runtime del contenedor se encargan de reiniciarlo.

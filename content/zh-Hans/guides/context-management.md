@@ -226,26 +226,28 @@ pleasantries. Return only the summary — no preamble.
 
 一个 68 条消息的会话，`trigger_messages: 60`、`keep_recent: 8`：
 
-```
-压缩前：                                    压缩后：
+```mermaid
+flowchart LR
+    subgraph Before["Before Compression (68 messages)"]
+        B1["msg[0..59]: Older Turns (60 messages)"]
+        B2["msg[60..67]: Recent Verbatim Tail (8 messages)"]
+    end
 
-┌──────────────────────────┐              ┌──────────────────────────────┐
-│ msg[0]  user             │              │ msg[0]  user（合成）         │
-│ msg[1]  assistant        │              │   [rousseau-compressed]      │
-│ msg[2]  user             │              │   （前 60 条消息的摘要）：… │
-│  …  （60 条消息）        │      →       │                              │
-│ msg[59] assistant        │              ├──────────────────────────────┤
-├──────────────────────────┤              │ msg[1]  user       —— 原样   │
-│ msg[60] user   原样      │              │ msg[2]  assistant  —— 原样   │
-│ msg[61] assistant        │              │ msg[3]  user       —— 原样   │
-│  …                       │              │ msg[4]  assistant  —— 原样   │
-│ msg[67] assistant        │              │ msg[5]  user       —— 原样   │
-└──────────────────────────┘              │ msg[6]  assistant  —— 原样   │
-                                          │ msg[7]  user       —— 原样   │
-                                          │ msg[8]  assistant  —— 原样   │
-                                          └──────────────────────────────┘
-总消息数：68                              总消息数：9
-每轮输入 token：~5000                     每轮输入 token：~800
+    subgraph Engine["LLMCompressor.Compress"]
+        Sum["Summarise Older Window"]
+        Keep["Preserve Full History in Schema-v2 Store"]
+    end
+
+    subgraph After["After Compression (9 active messages)"]
+        A1["msg[0]: Synthetic [rousseau-compressed] Summary"]
+        A2["CacheableMessages Prompt-Cache Boundary"]
+        A3["msg[1..8]: Verbatim Tail (8 messages)"]
+    end
+
+    B1 --> Sum --> A1 --> A2
+    B1 -.->|"never deleted"| Keep
+    B2 --> A3
+    A2 --> A3
 ```
 
 ## 标记

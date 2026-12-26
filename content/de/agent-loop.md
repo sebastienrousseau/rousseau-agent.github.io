@@ -196,49 +196,26 @@ Jeder exportierte Identifier trägt einen godoc-Kommentar. `pkg.go.dev/github.co
 
 Die Funktion `Agent.Turn` ist in `internal/agent/agent.go` definiert. In Prosa führt ein Turn Folgendes aus:
 
-```
-Turn(ctx, session)
-  │
-  ├── 1. Session guard: empty session → ErrEmptySession
-  │
-  ├── 2. Compressor.Compress(ctx, session)
-  │     • If enabled and len(messages) > TriggerMessages, summarise older
-  │       messages in place. Sets CacheableMessages on next Request.
-  │
-  ├── 3. registry.Definitions() → toolDefs
-  │
-  └── loop up to MaxIterations (default 32) times:
-        │
-        ├── a. Build Request{
-        │       SessionID:         session.ID,
-        │       System:            systemPrompt(session),
-        │       Messages:          session.Messages,
-        │       Tools:             toolDefs,
-        │       CacheableMessages: <hint from compressor>,
-        │     }
-        │
-        ├── b. resp = provider.Complete(ctx, req)
-        │
-        ├── c. session.Append(resp.Message)
-        │
-        ├── d. Switch on resp.StopReason:
-        │       • StopEndTurn → return resp.Message (success)
-        │       • StopMaxTokens / StopOther → return resp.Message
-        │       • StopToolUse → continue to (e)
-        │
-        ├── e. runTools(ctx, resp.Message, sessionID):
-        │       For each tool_use block:
-        │         • registry.Get(name) → tool or ErrToolNotFound
-        │         • approver.Approve(...)
-        │             DecisionDeny → tool_result with is_error=true and reason
-        │             DecisionAllow → tool.Execute(ctx, input)
-        │               err → tool_result with is_error=true and err.Error()
-        │               ok  → tool_result with output
-        │
-        └── f. session.Append(Message{Role: user, Content: []tool_result})
-              Loop.
-
-  MaxIterations exhausted → ErrMaxIterations
+```mermaid
+flowchart TD
+    Start["Turn(ctx, session)"] --> Guard{"Session empty?"}
+    Guard -->|"yes"| ErrEmpty["Return ErrEmptySession"]
+    Guard -->|"no"| Recall["Single O(1) FTS5 Recall & Skills Load"]
+    Recall --> Comp["LLMCompressor.Compress (optional, sets CacheableMessages)"]
+    Comp --> Budget{"Daily per-sender budget OK?"}
+    Budget -->|"exceeded"| ErrBudget["Return ErrBudgetExceeded"]
+    Budget -->|"within limit"| Iter["Build Request (System + Messages + ToolDefs)"]
+    Iter --> Call["provider.Complete(ctx, req)"]
+    Call --> Append["session.Append(resp.Message)"]
+    Append --> Stop{"resp.StopReason"}
+    Stop -->|"StopEndTurn"| Save["Append-Only Schema-v2 Save + HMAC Audit"]
+    Save --> Done["Return Response"]
+    Stop -->|"StopToolUse"| Policy{"OPA + Approver + Toolgate"}
+    Policy -->|"denied"| Deny["Append Tool Denial Result"] --> NextIter
+    Policy -->|"approved"| Exec["Execute Tools (Bounded Parallel Read-Only / nsjail + gVisor)"] --> NextIter
+    NextIter{"Iterations < MaxIterations?"}
+    NextIter -->|"yes"| Iter
+    NextIter -->|"no"| ErrLoop["Return ErrMaxIterations / ErrToolLoop"]
 ```
 
 ### Backpressure und Abbruch

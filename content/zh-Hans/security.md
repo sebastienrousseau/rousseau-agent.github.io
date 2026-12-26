@@ -188,54 +188,22 @@ fr_current: ""
 
 ## 威胁模型图
 
-```
-                          ┌──────────────────────────────────┐
-                          │        Chat transport user       │
-                          │   (WhatsApp / Slack / Discord)   │
-                          └──────────────────┬───────────────┘
-                                             │ E2EE (WhatsApp)
-                                             │ TLS   (Slack / Discord / …)
-                        ─────────────────────┴─────────────────────
-                                             │
-                                             ▼
-      ┌─────────────── rousseau-agent container ────────────────┐
-      │                                                          │
-      │   ┌─────────────┐    inbound     ┌──────────────────┐   │
-      │   │  Transport  │ ───────────▶   │  Router          │   │
-      │   │  adapter    │                │  + allowlist     │   │
-      │   └─────────────┘                └────────┬─────────┘   │
-      │                                           │             │
-      │                                           ▼             │
-      │                                   ┌─────────────┐       │
-      │                                   │   Agent     │       │
-      │                                   │  Turn loop  │       │
-      │                                   └──────┬──────┘       │
-      │                                          │              │
-      │                            approver     │              │
-      │                          ◀───────────────┤              │
-      │                                          ▼              │
-      │                                   ┌─────────────┐       │
-      │                                   │  Registry   │       │
-      │                                   │ read/edit/  │       │
-      │                                   │ bash/…      │       │
-      │                                   └──────┬──────┘       │
-      │                                          │              │
-      │  ROOTFS  ReadOnly=true  ─────────────────┤              │
-      │  CAPS    DropCapability=all              │              │
-      │  UID     1000, keep-id                   │              │
-      │  SECCOMP default filter                  │              │
-      │                                          │              │
-      │            outbound TLS                  ▼              │
-      └──────────────────┬───────────────────────┬──────────────┘
-                         │                       │
-                         ▼                       ▼
-                ┌────────────────┐    ┌─────────────────────┐
-                │  LLM provider  │    │  bind mounts        │
-                │  (Anthropic /  │    │  ~/.local/share/    │
-                │   Bedrock /    │    │    rousseau/  RW    │
-                │   Vertex / …)  │    │  workspace/   RW    │
-                └────────────────┘    │  ~/.claude/   RW    │
-                                      └─────────────────────┘
+```mermaid
+flowchart TB
+    User["Chat Transport User (WhatsApp / Slack / Discord / Signal / Matrix / Telegram / iMessage / Email / SMS)"]
+    User -->|"E2EE or TLS"| Transport
+
+    subgraph Container["Rootless Podman Container (ReadOnly=true · DropCapability=all · UID 1000 · Seccomp)"]
+        Transport["Transport Adapter"] -->|"inbound message"| Router["Router + Allowlist + Daily Budget"]
+        Router -->|"per-sender supervisor"| Agent["Agent Turn Loop"]
+        Agent <-->|"fail-closed policy"| Gate["OPA Policy + Approver + Toolgate"]
+        Agent -->|"approved call"| Sandbox["Tool Registry + nsjail / gVisor Sandbox"]
+        Agent -->|"append-only v2"| Audit["SQLite / Postgres Store + HMAC-SHA256 Audit Chain"]
+    end
+
+    Agent -->|"outbound TLS"| LLM["6 LLM Providers (Anthropic · Bedrock · Vertex · OpenAI · Ollama · claudecli)"]
+    Sandbox -->|"RW bind mount (:Z)"| Workspace["/workspace & ~/.local/share/rousseau"]
+    Audit -.->|"optional Enterprise SIEM"| SIEM["SIEM Audit Egress (Splunk / Datadog / OTLP)"]
 ```
 
 容器边界内的一切都在 rousseau 控制之下。聊天传输入口到达时已完成 E2EE 加密（WhatsApp）或 TLS 加密（Slack、Discord、Matrix、Telegram、Email、SMS）。LLM 提供方出站为 TLS。绑定挂载是守护进程访问宿主文件系统的唯一途径。

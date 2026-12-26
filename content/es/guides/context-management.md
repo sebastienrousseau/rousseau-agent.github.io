@@ -226,26 +226,28 @@ Definido como `defaultSummaryPrompt` en `internal/agent/compressor.go`. Sobrescr
 
 Una sesión de 68 mensajes, `trigger_messages: 60`, `keep_recent: 8`:
 
-```
-Antes de la compresión:                    Después de la compresión:
+```mermaid
+flowchart LR
+    subgraph Before["Before Compression (68 messages)"]
+        B1["msg[0..59]: Older Turns (60 messages)"]
+        B2["msg[60..67]: Recent Verbatim Tail (8 messages)"]
+    end
 
-┌──────────────────────────┐              ┌──────────────────────────────┐
-│ msg[0]  user             │              │ msg[0]  user (sintético)     │
-│ msg[1]  assistant        │              │   [rousseau-compressed]      │
-│ msg[2]  user             │              │   (resumen de los 60         │
-│  …  (60 mensajes)        │      →       │    mensajes previos): …      │
-│ msg[59] assistant        │              ├──────────────────────────────┤
-├──────────────────────────┤              │ msg[1]  user       — literal │
-│ msg[60] user   literal   │              │ msg[2]  assistant  — literal │
-│ msg[61] assistant        │              │ msg[3]  user       — literal │
-│  …                       │              │ msg[4]  assistant  — literal │
-│ msg[67] assistant        │              │ msg[5]  user       — literal │
-└──────────────────────────┘              │ msg[6]  assistant  — literal │
-                                          │ msg[7]  user       — literal │
-                                          │ msg[8]  assistant  — literal │
-                                          └──────────────────────────────┘
-Total de mensajes: 68                     Total de mensajes: 9
-Tokens de entrada: ~5000 por turno        Tokens de entrada: ~800 por turno
+    subgraph Engine["LLMCompressor.Compress"]
+        Sum["Summarise Older Window"]
+        Keep["Preserve Full History in Schema-v2 Store"]
+    end
+
+    subgraph After["After Compression (9 active messages)"]
+        A1["msg[0]: Synthetic [rousseau-compressed] Summary"]
+        A2["CacheableMessages Prompt-Cache Boundary"]
+        A3["msg[1..8]: Verbatim Tail (8 messages)"]
+    end
+
+    B1 --> Sum --> A1 --> A2
+    B1 -.->|"never deleted"| Keep
+    B2 --> A3
+    A2 --> A3
 ```
 
 ## El marcador

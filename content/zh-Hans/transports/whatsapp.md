@@ -327,18 +327,15 @@ Volume=%h/.local/share/rousseau:/home/rousseau/.local/share/rousseau:rw,Z
 
 当语音消息到达时，标准解析器返回 `SkipEmptyText`（无文本内容）。`Dispatch` 会针对音频消息专门检测此情况——若配置了 `Transcriber`——按下列路径处理：
 
-```
-入站音频消息
-  │
-  ├── Downloader.Download(ctx, audioMsg)
-  │     • bytes []byte, mimetype string, err error
-  │     • 成功时记录 whatsapp.audio_downloaded
-  │
-  ├── Transcriber.Transcribe(ctx, audio, mimetype)
-  │     • 返回纯文本转录
-  │     • 记录 whatsapp.transcribed 与耗时
-  │
-  └── 以转录结果作为 `Body` 重新进入 handleTextMessage
+```mermaid
+flowchart TD
+    In["Inbound WhatsApp Audio Message (E2EE via whatsmeow)"] --> DL["Downloader.Download(ctx, audioMsg)"]
+    DL -->|"bytes + mimetype · log whatsapp.audio_downloaded"| TR["Local whisper.cpp Transcriber.Transcribe"]
+    TR -->|"plain text · log whatsapp.transcribed"| Text["Re-enter handleTextMessage(Body = transcript)"]
+    Text --> Allow{"JID on allowlist?"}
+    Allow -->|"no"| Drop["Reject & log router.transport.rejected"]
+    Allow -->|"yes"| Turn["Per-Sender Supervisor -> Governed Agent Turn"]
+    Turn --> Reply["Deliver E2EE WhatsApp Reply"]
 ```
 
 若未配置转录器，守护进程会记录 `whatsapp.audio_ignored reason=transcriber_not_configured` 并丢弃消息。语音消息不会触发"静默"回复——空入站产生空出站。

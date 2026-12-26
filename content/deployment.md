@@ -186,6 +186,20 @@ fr_current: ""
 
 <aside class="admonition" data-type="tip"><span class="admonition-title">What you'll learn</span><p>The three deployment topologies rousseau supports — rootless Podman + Quadlet (reference), plain Docker, and Kubernetes — plus secrets management via Vault, AWS Secrets Manager, and GCP Secret Manager. Source of truth for the reference Quadlet: <code>docker/rousseau-agent.container</code>.</p></aside>
 
+## Rootless Quadlet runtime topology
+
+```mermaid
+flowchart TB
+    Systemd["systemd --user (Quadlet Unit)"] --> Podman["Rootless Podman (UID 1000 keep-id · Network=pasta)"]
+    subgraph Hardened["Hardened Runtime Boundary"]
+        Podman --> Bin["Static rousseau Binary (CGO_ENABLED=0)"]
+        Bin --> RO["ReadOnly=true Rootfs · DropCapability=all · NoNewPrivileges=true · Seccomp"]
+        Bin --> Tmp["/tmp tmpfs (64 MB)"]
+        Bin --> Ready["/readyz File-Heartbeat Healthcheck"]
+    end
+    Bin --> Mounts["Bind Mounts (:Z): /workspace & ~/.local/share/rousseau"]
+```
+
 ## Reference posture
 
 The reference deployment is a rootless Podman container managed by a systemd Quadlet unit — one-node, no Kubernetes dependency, survives reboots, no root privileges required.

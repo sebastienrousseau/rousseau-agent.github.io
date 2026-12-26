@@ -184,6 +184,20 @@ fr_current: ""
 # End of theme chrome.
 ---
 
+## Model-agnostic provider & routing architecture
+
+```mermaid
+flowchart LR
+    Loop["Agent Turn Loop (Provider + StructuredCompleter)"] --> Router["Semantic Router (53.3% cost savings · 0pp quality drop)"]
+    Router --> Retry["Circuit Breaker + Jittered Exponential Backoff"]
+    Retry --> P1["claudecli (local subprocess)"]
+    Retry --> P2["Anthropic API (prompt caching)"]
+    Retry --> P3["AWS Bedrock (IAM / STS)"]
+    Retry --> P4["Google Vertex AI (ADC)"]
+    Retry --> P5["OpenAI-Compatible (OpenAI · OpenRouter · vLLM)"]
+    Retry --> P6["Ollama (air-gapped local inference)"]
+```
+
 ## The Provider interface
 
 Every LLM backend implements `agent.Provider`:

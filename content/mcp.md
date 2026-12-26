@@ -186,6 +186,16 @@ fr_current: ""
 
 <aside class="admonition" data-type="tip"><span class="admonition-title">What you'll learn</span><p>The full JSON-RPC 2.0 wire format rousseau speaks, every method rousseau's MCP server implements with example request/response pairs, error-code semantics, and how to configure Claude Desktop / Cursor / IDE MCP hosts to reach the server. Read <code>internal/mcp/protocol.go</code> and <code>internal/mcp/server.go</code> alongside this page.</p></aside>
 
+## Dual MCP 2026-07-28 architecture
+
+```mermaid
+flowchart LR
+    Clients["External MCP Hosts (Claude Desktop · IDEs)"] -->|"stdio / Streamable HTTP"| Server["rousseau mcp Server (2026-07-28 + fallback)"]
+    Server --> Gate["Fail-Closed OPA & Toolgate"]
+    Gate --> Builtins["Built-In Tools & Workspace"]
+    Agent["rousseau Agent Loop"] -->|"Streamable HTTP + OAuth 2.1 PKCE"| Ext["External MCP Tool Servers (mcp.clients.*)"]
+```
+
 ## Wire format
 
 `rousseau mcp` starts an MCP server that speaks JSON-RPC 2.0 over stdio, per the [Model Context Protocol](https://modelcontextprotocol.io) specification revision **2026-07-28 (with fallback to 2024-11-05)** (declared in `ProtocolVersion` in `internal/mcp/protocol.go`).

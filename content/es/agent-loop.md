@@ -196,49 +196,26 @@ Cada identificador exportado tiene un comentario godoc. `pkg.go.dev/github.com/s
 
 La función `Agent.Turn` está definida en `internal/agent/agent.go`. En prosa, un turno hace lo siguiente:
 
-```
-Turn(ctx, session)
-  │
-  ├── 1. Guardia de sesión: sesión vacía → ErrEmptySession
-  │
-  ├── 2. Compressor.Compress(ctx, session)
-  │     • Si está habilitado y len(messages) > TriggerMessages, resume los
-  │       mensajes más antiguos in situ. Fija CacheableMessages en la próxima Request.
-  │
-  ├── 3. registry.Definitions() → toolDefs
-  │
-  └── bucle hasta MaxIterations (32 por defecto) veces:
-        │
-        ├── a. Construye Request{
-        │       SessionID:         session.ID,
-        │       System:            systemPrompt(session),
-        │       Messages:          session.Messages,
-        │       Tools:             toolDefs,
-        │       CacheableMessages: <pista del compressor>,
-        │     }
-        │
-        ├── b. resp = provider.Complete(ctx, req)
-        │
-        ├── c. session.Append(resp.Message)
-        │
-        ├── d. Switch sobre resp.StopReason:
-        │       • StopEndTurn → devuelve resp.Message (éxito)
-        │       • StopMaxTokens / StopOther → devuelve resp.Message
-        │       • StopToolUse → continúa a (e)
-        │
-        ├── e. runTools(ctx, resp.Message, sessionID):
-        │       Por cada bloque tool_use:
-        │         • registry.Get(name) → tool o ErrToolNotFound
-        │         • approver.Approve(...)
-        │             DecisionDeny → tool_result con is_error=true y razón
-        │             DecisionAllow → tool.Execute(ctx, input)
-        │               err → tool_result con is_error=true y err.Error()
-        │               ok  → tool_result con la salida
-        │
-        └── f. session.Append(Message{Role: user, Content: []tool_result})
-              Bucle.
-
-  MaxIterations agotadas → ErrMaxIterations
+```mermaid
+flowchart TD
+    Start["Turn(ctx, session)"] --> Guard{"Session empty?"}
+    Guard -->|"yes"| ErrEmpty["Return ErrEmptySession"]
+    Guard -->|"no"| Recall["Single O(1) FTS5 Recall & Skills Load"]
+    Recall --> Comp["LLMCompressor.Compress (optional, sets CacheableMessages)"]
+    Comp --> Budget{"Daily per-sender budget OK?"}
+    Budget -->|"exceeded"| ErrBudget["Return ErrBudgetExceeded"]
+    Budget -->|"within limit"| Iter["Build Request (System + Messages + ToolDefs)"]
+    Iter --> Call["provider.Complete(ctx, req)"]
+    Call --> Append["session.Append(resp.Message)"]
+    Append --> Stop{"resp.StopReason"}
+    Stop -->|"StopEndTurn"| Save["Append-Only Schema-v2 Save + HMAC Audit"]
+    Save --> Done["Return Response"]
+    Stop -->|"StopToolUse"| Policy{"OPA + Approver + Toolgate"}
+    Policy -->|"denied"| Deny["Append Tool Denial Result"] --> NextIter
+    Policy -->|"approved"| Exec["Execute Tools (Bounded Parallel Read-Only / nsjail + gVisor)"] --> NextIter
+    NextIter{"Iterations < MaxIterations?"}
+    NextIter -->|"yes"| Iter
+    NextIter -->|"no"| ErrLoop["Return ErrMaxIterations / ErrToolLoop"]
 ```
 
 ### Contrapresión y cancelación

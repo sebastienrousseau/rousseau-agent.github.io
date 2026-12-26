@@ -327,18 +327,15 @@ Volume=%h/.local/share/rousseau:/home/rousseau/.local/share/rousseau:rw,Z
 
 ボイスノートが到着すると、標準リゾルバは `SkipEmptyText`（テキスト内容なし）を返します。`Dispatch` は音声メッセージについてこれを特別に検知し、`Transcriber` が設定されていれば次の経路を進みます。
 
-```
-Inbound audio message
-  │
-  ├── Downloader.Download(ctx, audioMsg)
-  │     • bytes []byte, mimetype string, err error
-  │     • Logs whatsapp.audio_downloaded on success
-  │
-  ├── Transcriber.Transcribe(ctx, audio, mimetype)
-  │     • Returns plain-text transcription
-  │     • Logs whatsapp.transcribed with duration
-  │
-  └── Re-enter handleTextMessage with the transcription as `Body`
+```mermaid
+flowchart TD
+    In["Inbound WhatsApp Audio Message (E2EE via whatsmeow)"] --> DL["Downloader.Download(ctx, audioMsg)"]
+    DL -->|"bytes + mimetype · log whatsapp.audio_downloaded"| TR["Local whisper.cpp Transcriber.Transcribe"]
+    TR -->|"plain text · log whatsapp.transcribed"| Text["Re-enter handleTextMessage(Body = transcript)"]
+    Text --> Allow{"JID on allowlist?"}
+    Allow -->|"no"| Drop["Reject & log router.transport.rejected"]
+    Allow -->|"yes"| Turn["Per-Sender Supervisor -> Governed Agent Turn"]
+    Turn --> Reply["Deliver E2EE WhatsApp Reply"]
 ```
 
 文字起こしツールが設定されていない場合、デーモンは `whatsapp.audio_ignored reason=transcriber_not_configured` をログに記録しメッセージを破棄します。ボイスノートは決して「無音」返信を引き起こしません。空の受信は空の送信を生じます。
