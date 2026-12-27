@@ -22,18 +22,39 @@
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 import html as html_lib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1] / "public"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = REPO_ROOT / "public"
 BASE = "https://rousseau-agent.com"
 OG_IMAGE = "https://cloudcdn.pro/rousseau/v1/og/card.png"
-MODIFIED_DATE = "2026-12-26"
-MODIFIED_ISO = "2026-12-26T00:00:00Z"
+
+
+def _build_modified_iso() -> str:
+    """Return a deterministic UTC ISO-8601 timestamp from HEAD commit time."""
+    try:
+        raw = subprocess.check_output(
+            ["git", "-C", str(REPO_ROOT), "log", "-1", "--format=%cI"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if raw:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+            return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (OSError, subprocess.SubprocessError, ValueError):
+        pass
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+MODIFIED_ISO = _build_modified_iso()
+MODIFIED_DATE = MODIFIED_ISO
 BRAND_SHORT = " | rousseau-agent"
 BRAND_LONG = " | rousseau-agent Documentation"
 LOCALE_PREFIXES = ("fr", "de", "es", "ja", "pt-BR", "zh-Hans")
