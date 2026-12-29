@@ -3,7 +3,7 @@
 // assets). The top level deploys a preview to workers.dev only; the
 // production environment also takes over rousseau-agent.com.
 {
-  "name": "rousseau-agent-preview",
+  "name": "rousseau-agent-site-preview",
   "compatibility_date": "2026-11-30",
   "main": "worker/notFound.js",
   "assets": {
@@ -18,7 +18,7 @@
   "preview_urls": false,
   "env": {
     "production": {
-      "name": "rousseau-agent",
+      "name": "rousseau-agent-site",
       "workers_dev": false,
       "routes": [
         { "pattern": "rousseau-agent.com/*", "zone_name": "rousseau-agent.com" }

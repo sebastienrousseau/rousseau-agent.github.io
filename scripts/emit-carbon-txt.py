@@ -27,7 +27,7 @@ def main() -> None:
 
 [upstream]
 # The hosting provider(s) upstream of this domain.
-# Cloudflare Workers static assets (Workers `rousseau-agent`, route
+# Cloudflare Workers static assets (Workers `rousseau-agent-site`, route
 # rousseau-agent.com/*).
 
 [org]

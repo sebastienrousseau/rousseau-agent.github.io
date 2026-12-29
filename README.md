@@ -258,7 +258,7 @@ Served from Cloudflare Workers static assets (`wrangler.jsonc`):
 
 | Push to | Worker | Host |
 | :--- | :--- | :--- |
-| `feat/**` | `rousseau-agent-preview` | `rousseau-agent-preview.team-rousseau-account.workers.dev` |
+| `feat/**` | `rousseau-agent-site-preview` | `rousseau-agent-site-preview.team-rousseau-account.workers.dev` |
 | `main` | `rousseau-agent` | `rousseau-agent.com/*` (route in the `rousseau-agent.com` zone) |
 
 A missing path returns `404.html` with status 404, and

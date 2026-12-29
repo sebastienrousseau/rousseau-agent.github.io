@@ -11,6 +11,9 @@ Retired paths: none. The zone changes below are applied by the owner's
 zone script, `/tmp/rousseau-agent.github.io/zone-rousseau-agent.sh`.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `rousseau-agent` is now `rousseau-agent-site` and `rousseau-agent-preview` is now
+  `rousseau-agent-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route rousseau-agent.com/*
   (`wrangler.jsonc`; `wrangler deploy --dry-run` for both environments
   passed locally on 2026-12-08 with wrangler 4.168.0).
