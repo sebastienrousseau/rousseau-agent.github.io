@@ -15,7 +15,7 @@ curl -q -4 -sI https://rousseau-agent.com/ | grep -iE '^HTTP|x-github-request-id
 curl -q -4 -s -o /dev/null -w '%{http_code}\n' https://rousseau-agent.com/no-such-page
 
 # The preview Worker (last feat/** push).
-curl -q -4 -sI https://rousseau-agent-preview.team-rousseau-account.workers.dev/ | head -1
+curl -q -4 -sI https://rousseau-agent-site-preview.team-rousseau-account.workers.dev/ | head -1
 ```
 
 If any of these is wrong, jump to the matching section below.
@@ -25,7 +25,7 @@ If any of these is wrong, jump to the matching section below.
 ```
 rousseau-agent.com (proxied DNS record in the Cloudflare zone)
         ↓
-Worker route rousseau-agent.com/*  → Worker `rousseau-agent`
+Worker route rousseau-agent.com/*  → Worker `rousseau-agent-site`
         ↓
 Workers static assets: public/ as built by `make build` on main
 ```
@@ -40,7 +40,7 @@ token and account id are the repository secrets
 | Symptom | Likely cause | First-line fix |
 | :--- | :--- | :--- |
 | Old content after a merge | The main deploy run failed or is still running | Read the latest `Deploy Cloudflare` run on `main`; re-run it once the cause is fixed. |
-| `x-github-request-id` header on the apex | The Worker route is missing, so the request reached the old GitHub Pages origin | Check the route `rousseau-agent.com/*` on the `rousseau-agent` Worker; re-run the main deploy. |
+| `x-github-request-id` header on the apex | The Worker route is missing, so the request reached the old GitHub Pages origin | Check the route `rousseau-agent.com/*` on the `rousseau-agent-site` Worker; re-run the main deploy. |
 | Cloudflare `522`/`523` on the apex | No route and an origin record that points nowhere | Same as above: the route must exist. |
 | `200` on `/no-such-page` | `not_found_handling` changed in `wrangler.jsonc`, or `404.html` missing from the build | Restore `"404-page"`; `make build` must leave `public/404.html`. |
 | Deploy fails at authentication | The API token expired or lost a permission | Owner: issue a new token scoped to the account's Workers and the zone's routes, store it as `CLOUDFLARE_API_TOKEN`. |
